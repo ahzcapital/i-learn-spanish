@@ -1,3 +1,5 @@
+import { lesson28 } from './lesson28.mjs';
+
 export default {
   n: 5,
   name: 'Everyday life',
@@ -429,6 +431,7 @@ export default {
     },
 
     /* ---------------------------------------------------------------- 21 */
+    lesson28,
     {
       slug: '21',
       title: 'Shopping, prices and clothes',
