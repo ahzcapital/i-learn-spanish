@@ -151,7 +151,7 @@
     }
     var search = document.getElementById('vocab-search');
     if (search) {
-      var rows = document.querySelectorAll('#vocab-body tr');
+      var rows = document.querySelectorAll('#vocab-body tr[data-unit]');
       var chips = document.querySelectorAll('[data-unit-filter]');
       var active = 'all';
       var countEl = document.getElementById('vocab-count');
@@ -168,7 +168,7 @@
         });
         Array.prototype.forEach.call(document.querySelectorAll('[data-group]'), function (g) {
           var any = false;
-          Array.prototype.forEach.call(g.querySelectorAll('tr'), function (r) { if (r.style.display !== 'none') any = true; });
+          Array.prototype.forEach.call(g.querySelectorAll('tr[data-unit]'), function (r) { if (r.style.display !== 'none') any = true; });
           g.style.display = any ? '' : 'none';
         });
         if (countEl) countEl.textContent = shown + ' words';
