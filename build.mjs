@@ -703,7 +703,8 @@ function placementPage() {
     else { level = 'A2'; why = 'A1 is behind you and A2 is the right place to start: the story past, the imperfect, the imperative and comparison.'; }
     var box = document.getElementById('pl-result');
     var link = level === 'A1' ? '<a class="btn btn--sm" href="/a1/" style="margin-top:10px">Start A1 →</a>'
-      : '<p class="small" style="margin:10px 0 0">A2 is being written now and is not open yet. Until it is, the A1 review lessons and the A1 practice test are the closest thing; the day A2 lands it will be at /a2/.</p>';
+      : level === 'A2' ? '<p class="small" style="margin:10px 0 0">A2 is being written now and is not open yet. Until it is, the A1 review lessons and the A1 practice test are the closest thing; the day A2 opens it will be at /a2/.</p>'
+      : '<p class="small" style="margin:10px 0 0">B1 is not open yet either: A2 is being written first, then B1. Nothing here can place you at B2, so the honest answer is to wait for B1, or use the A1 test as a warm-up in the meantime.</p>';
     box.innerHTML = '<b>Start at ' + level + '.</b><p style="margin:6px 0 0">' + why + '</p>' + link;
     box.hidden = false;
     box.scrollIntoView({ behavior: 'smooth', block: 'center' });
