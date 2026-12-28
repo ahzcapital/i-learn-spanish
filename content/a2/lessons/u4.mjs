@@ -379,7 +379,7 @@ export default {
         { q: 'Where does the pronoun go with a negative command?', opts: ['before the verb', 'attached to the end', 'either way', 'at the end of the sentence'], a: 0 },
         { q: 'Which is correct?', opts: ['Cómpralo.', 'Compralo.', 'Lo compra.', 'Lo cómpralo.'], a: 0 },
         { q: 'Which is correct?', opts: ['No lo compres.', 'No cómpralo.', 'No compreslo.', 'Lo no compres.'], a: 0 },
-        { q: 'Which is correct?', opts: ['Dámelo.', 'Dame lo.', 'Me lo da.', 'Dame lo'], a: 0 },
+        { q: 'Which is correct?', opts: ['Dámelo.', 'Dame lo.', 'Me lo da.', 'Lo dame.'], a: 0 },
         { q: 'Which command needs no accent when the pronoun is added?', opts: ['haz → hazlo', 'compra → cómpralo', 'di → dímelo', 'levanta → levántate'], a: 0 },
         { q: 'Complete: ___ la sal, por favor. (pasar + me)', opts: ['Pásame', 'Pasame', 'Me pasa', 'Pasa me'], a: 0 },
         { q: 'Complete: No ___ digas a nadie. (se lo)', opts: ['se lo', 'lo se', 'selo', 'se'], a: 0, e: 'Two pronouns: se lo, in that order, before a negative command.' },

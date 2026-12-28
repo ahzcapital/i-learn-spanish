@@ -392,7 +392,7 @@ export default {
         { q: 'Complete: Si llego tarde, te ___. (avisar, yo)', opts: ['aviso', 'avisaré', 'avisaba', 'avisé'], a: 0 },
         { q: 'What does <em>¿te va bien el jueves?</em> mean?', opts: ['does Thursday work for you?', 'are you going on Thursday?', 'is Thursday good weather?', 'do you like Thursdays?'], a: 0 },
         { q: 'Type: <em>I will call you tomorrow</em>:', a: ['te llamaré mañana', 'te llamare manana'] },
-        { q: 'Complete: ___ a las ocho en el bar. (quedar, nosotros)', opts: ['Quedamos', 'Quedaríamos', 'Quedábamos', 'Quedábamos'], a: 0 },
+        { q: 'Complete: ___ a las ocho en el bar. (quedar, nosotros)', opts: ['Quedamos', 'Quedaríamos', 'Quedábamos', 'Quedaron'], a: 0 },
         { q: 'What does <em>pasado mañana</em> mean?', opts: ['the day after tomorrow', 'yesterday', 'tomorrow', 'next week'], a: 0 },
         { q: 'Which is wrong?', opts: ['Dentro dos días', 'Dentro de dos días', 'La semana que viene', 'Pasado mañana'], a: 0 },
         { q: 'Complete: No está en este momento. ¿Quiere ___ un mensaje?', opts: ['dejar', 'deja', 'dejo', 'dejando'], a: 0 },

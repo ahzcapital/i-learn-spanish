@@ -251,7 +251,7 @@ export default {
         { q: 'Complete: Ellos ___ que volver. (tener)', opts: ['tuvieron', 'tienen', 'tenían', 'tendrán'], a: 0 },
         { q: 'What does <em>conocí a Marta</em> mean?', opts: ['I met Marta', 'I knew Marta', 'I know Marta', 'I will meet Marta'], a: 0 },
         { q: 'Complete: Nosotros ___ la compra juntos. (hacer)', opts: ['hicimos', 'hacemos', 'hacíamos', 'haremos'], a: 0 },
-        { q: 'Type: <em>I tried to call you</em>:', a: ['quise llamarte', 'quise llamar te', 'intenté llamarte', 'intente llamarte'] },
+        { q: 'Type: <em>I tried to call you</em>:', a: ['quise llamarte', 'intenté llamarte', 'intente llamarte'] },
         { q: 'Complete: ___ un mensaje y lo perdí. (traer, yo)', opts: ['Traje', 'Traigo', 'Traía', 'Traeré'], a: 0 },
         { q: 'Complete: Ella ___ la noticia ayer. (saber)', opts: ['supo', 'sabe', 'sabía', 'sabrá'], a: 0 },
         { q: 'Which sentence is wrong?', opts: ['Ayer tuvé que salir.', 'Ayer tuve que salir.', 'Ayer no pude salir.', 'Ayer hice la compra.'], a: 0, e: 'Tuve has no accent. Tuvé does not exist.' }
