@@ -34,7 +34,7 @@ export default {
               ['ellos / ustedes', 'hablarán', 'comerán', 'vivirán']
             ]
           },
-          note: { kind: 'tip', title: 'Every form carries an accent except nosotros', body: 'Hablaré, hablarás, hablará, hablarán all have one. Hablaremos and hablaremos do not. If you are writing an accent on nosotros, it is wrong.' }
+          note: { kind: 'tip', title: 'Every form carries an accent except nosotros', body: 'Hablaré, hablarás, hablará, hablarán all have one. Hablaremos does not. If you are writing an accent on nosotros, it is wrong.' }
         },
         {
           h: 'The irregulars change the stem, not the endings',

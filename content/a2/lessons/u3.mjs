@@ -320,7 +320,7 @@ export default {
           p: ['Write a hundred words about one of these, in Spanish, without looking anything up first. Then check it against the four parts and the five mistakes above.'],
           examples: [
             ['Un día que empezó mal y terminó bien.', 'A day that started badly and ended well.'],
-            ['Un viaje que no olvidarás.', 'A trip you will not forget.'],
+            ['Un viaje que nunca olvidaste.', 'A trip you never forgot.'],
             ['La primera vez que hiciste algo.', 'The first time you did something.'],
             ['Un día en el que conociste a alguien importante.', 'A day you met someone important.'],
             ['Una comida con tu familia.', 'A meal with your family.']

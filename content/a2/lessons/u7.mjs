@@ -63,7 +63,7 @@ export default {
           table: {
             head: ['Form', 'Use', 'Example'],
             rows: [
-              ['el que / la que / los que / las que', 'when the thing is not named twice', 'El que llegue tarde no entra.'],
+              ['el que / la que / los que / las que', 'when the thing is not named twice', 'El que llega tarde no entra.'],
               ['lo que', 'the thing that, what', 'No entiendo lo que dices.'],
               ['lo que más', 'the thing that most', 'Lo que más me gusta es viajar.']
             ]
