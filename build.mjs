@@ -26,6 +26,12 @@ units.forEach((u) => u.lessons.forEach((l, i) => {
 const TOTAL = lessons.length;
 const bySlug = Object.fromEntries(lessons.map((l) => [l.slug, l]));
 
+const uniqueVocab = (() => {
+  const seen = new Set();
+  for (const l of lessons) for (const v of (l.vocab || [])) seen.add(v.es.toLowerCase() + '|' + v.en.toLowerCase());
+  return seen.size;
+})();
+
 /* ---------------- shell ---------------- */
 function page({ title, description, body, bodyClass = '', unit, canonical, jsonld }) {
   const u = unit ? `--unit:var(${COLORS[unit.color] || '--red'});--unit-tint:${unit.tint || 'rgba(201,60,28,.13)'};` : '';
@@ -197,7 +203,7 @@ function home() {
       <div class="hero-meta">
         <span><b>${TOTAL}</b> lessons</span>
         <span><b>${units.length}</b> unit${units.length === 1 ? '' : 's'}</span>
-        <span><b>${lessons.reduce((a, l) => a + (l.vocab ? l.vocab.length : 0), 0)}+</b> words</span>
+        <span><b>${uniqueVocab}</b> words</span>
         <span><b>1</b> A1 practice test</span>
       </div>
     </div>
