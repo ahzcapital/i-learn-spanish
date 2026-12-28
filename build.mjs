@@ -4,6 +4,7 @@ import { units, site } from './content/course.mjs';
 import { testSections } from './content/test.mjs';
 import { practice } from './content/practice/index.mjs';
 import { questions as placementQs } from './content/placement.mjs';
+import { a2units } from './content/a2/course.mjs';
 import { reviews } from './content/review/index.mjs';
 
 const OUT = 'dist';
@@ -44,7 +45,7 @@ const uniqueVocab = (() => {
 })();
 
 /* ---------------- shell ---------------- */
-function page({ title, description, body, bodyClass = '', unit, canonical, jsonld, simple = false }) {
+function page({ title, description, body, bodyClass = '', unit, canonical, jsonld, simple = false, noindex = false }) {
   const u = unit ? `--unit:var(${COLORS[unit.color] || '--red'});--unit-tint:${unit.tint || 'rgba(201,60,28,.13)'};` : '';
   return `<!doctype html>
 <html lang="en" data-total="${TOTAL}">
@@ -54,6 +55,7 @@ function page({ title, description, body, bodyClass = '', unit, canonical, jsonl
 <title>${esc(title)}</title>
 <meta name="description" content="${esc(description)}">
 <meta name="color-scheme" content="light">
+${noindex ? '<meta name="robots" content="noindex">' : ''}
 <meta name="theme-color" content="#FBF3E4">
 <link rel="icon" href="/assets/favicon.svg" type="image/svg+xml">
 <link rel="canonical" href="https://i-learn-spanish.vercel.app${canonical || '/'}">
@@ -339,9 +341,12 @@ function unitBlock(u) {
 }
 
 /* ---------------- lesson ---------------- */
-function lessonPage(l) {
-  const prev = lessons[lessons.indexOf(l) - 1];
-  const next = lessons[lessons.indexOf(l) + 1];
+function lessonPage(l, ctx = {}) {
+  const list = ctx.list || lessons;
+  const total = ctx.total || TOTAL;
+  const prefix = ctx.prefix || '';
+  const prev = list[list.indexOf(l) - 1];
+  const next = list[list.indexOf(l) + 1];
   const sections = l.sections.map(renderSection).join('\n');
   const toc = l.sections.filter((s) => s.h).map((s, i) => {
     const id = s.id || slugify(s.h || 'part-' + i);
@@ -353,14 +358,14 @@ function lessonPage(l) {
   <div class="lesson-head">
     <nav class="crumbs" aria-label="Breadcrumb">
       <a href="/">Course</a><span aria-hidden="true">/</span>
-      <a href="/#unit-${l.unit.n}">Unit ${l.unit.n}: ${l.unit.name}</a><span aria-hidden="true">/</span>
+      <a href="${prefix}/#unit-${l.unit.n}">Unit ${l.unit.n}: ${l.unit.name}</a><span aria-hidden="true">/</span>
       <span>Lesson ${l.pos}</span>
     </nav>
     <h1>${l.title}</h1>
     <p class="es">${l.es}</p>
     <div class="lesson-meta">
       <span class="tag tag--unit">Unit ${l.unit.n}</span>
-      <span class="tag">Lesson ${l.n} of ${TOTAL}</span>
+      <span class="tag">Lesson ${l.n} of ${total}</span>
       <span class="tag">${l.mins} min</span>
       <span class="tag">Video ${l.video.len}</span>
     </div>
@@ -408,8 +413,8 @@ function lessonPage(l) {
       </div>
 
       <div class="pager">
-        ${prev ? `<a href="/lesson/${prev.slug}/"><span>← Lesson ${prev.pos}</span>${prev.title}</a>` : `<a href="/"><span>← Back</span>Course home</a>`}
-        ${next ? `<a href="/lesson/${next.slug}/" style="text-align:right"><span>Lesson ${next.pos} →</span>${next.title}</a>` : `<a href="/test/" style="text-align:right"><span>Next →</span>The A1 practice test</a>`}
+        ${prev ? `<a href="${prefix}/lesson/${prev.slug}/"><span>← Lesson ${prev.pos}</span>${prev.title}</a>` : `<a href="${prefix}/"><span>← Back</span>Course home</a>`}
+        ${next ? `<a href="${prefix}/lesson/${next.slug}/" style="text-align:right"><span>Lesson ${next.pos} →</span>${next.title}</a>` : (ctx.noTest ? `<a href="${prefix}/" style="text-align:right"><span>Back</span>Course home</a>` : `<a href="${prefix}/test/" style="text-align:right"><span>Next →</span>The A1 practice test</a>`)}
       </div>
     </div>
 
@@ -437,11 +442,13 @@ function lessonPage(l) {
 </main>`;
 
   return page({
-    title: `${l.title} — I Learn Spanish A1, lesson ${l.n}`,
+    title: `${l.title} — I Learn Spanish ${ctx.level || 'A1'}, lesson ${l.n}`,
     description: `${l.es}. ${l.can[0]}. A1 Spanish lesson explained in English, with video and practice.`,
     body,
     unit: l.unit,
-    canonical: `/lesson/${l.slug}/`
+    canonical: `${prefix}/lesson/${l.slug}/`,
+    noindex: !!ctx.noindex,
+    simple: !!ctx.simple
   });
 }
 
@@ -600,7 +607,7 @@ function picker() {
     { code: 'A1', name: 'Beginner', live: true, color: '--red', tint: 'rgba(201,60,28,.13)',
       blurb: 'Sounds and spelling, greetings and introductions, the present tense, the past week, food and shopping, the city and travel. The whole of CEFR A1, in ' + TOTAL + ' lessons, with a review lesson after every unit and a practice test at the end.' },
     { code: 'A2', name: 'Elementary', live: false, color: '--gold', tint: 'rgba(240,169,59,.16)',
-      blurb: 'The story past, the imperfect and the contrast between them, the full imperative, comparison, the future. Being written now, unit by unit.' },
+      blurb: 'The story past, the imperfect and the contrast between them, the full imperative, comparison, the future. Being written now: ' + a2units.length + ' of ' + A2_UNITS_PLANNED + ' units written.' },
     { code: 'B1', name: 'Intermediate', live: false, color: '--green', tint: 'rgba(42,101,83,.12)',
       blurb: 'The subjunctive, the compound tenses, reported speech, and the longer functions: arguing a point, narrating at length, explaining a problem.' },
     { code: 'B2', name: 'Upper intermediate', live: false, color: '--blue', tint: 'rgba(43,86,127,.12)',
@@ -723,6 +730,45 @@ function placementPage() {
   });
 }
 
+
+/* ---------------- A2 (in build) ---------------- */
+const A2_UNITS_PLANNED = 7;
+const a2Lessons = [];
+a2units.forEach((u) => u.lessons.forEach((l, i) => {
+  l.unit = u;
+  l.indexInUnit = i + 1;
+  l.n = a2Lessons.length + 1;
+  l.pos = l.n;
+  a2Lessons.push(l);
+}));
+const A2TOTAL = a2Lessons.length;
+const a2ctx = { list: a2Lessons, total: A2TOTAL, prefix: '/a2', level: 'A2', noTest: true, noindex: true, simple: true };
+
+function a2Home() {
+  const body = `<main id="main">
+<div class="wrap" style="padding:40px 22px 70px;max-width:860px">
+  <p class="kicker" style="--unit:var(--gold)">CEFR A2 · in build</p>
+  <h1 style="font-size:clamp(2rem,4.5vw,3rem);margin-bottom:10px">A2 is being written</h1>
+  <p class="lede">${a2units.length} of ${A2_UNITS_PLANNED} units written, ${A2TOTAL} lessons so far. The level opens on the picker when all ${A2_UNITS_PLANNED} units are done, not before: a course half written is worse than no course.</p>
+  ${a2units.map((u) => `<div style="margin:30px 0 0">
+    <h2 style="font-size:1.2rem;margin-bottom:10px">Unit ${u.n} · ${u.name}</h2>
+    <ul class="lessons">
+      ${u.lessons.map((l) => `<li><a href="/a2/lesson/${l.slug}/"><span class="ln">${l.slug}</span><span class="lt">${l.title}<em>${l.es}</em></span><span class="lm">${l.mins} min</span></a></li>`).join('\n      ')}
+    </ul>
+  </div>`).join('\n  ')}
+  <p class="small" style="margin-top:30px"><a href="/">← Back to the levels</a></p>
+</div>
+</main>`;
+  return page({
+    title: 'A2 — in build — I Learn Spanish',
+    description: 'The A2 Spanish course is being written. Unit 1 is live for review.',
+    body,
+    simple: true,
+    canonical: '/a2/',
+    noindex: true
+  });
+}
+
 /* ---------------- write ---------------- */
 fs.rmSync(OUT, { recursive: true, force: true });
 fs.mkdirSync(path.join(OUT, 'assets', 'fonts'), { recursive: true });
@@ -764,6 +810,11 @@ for (const l of lessons) {
 }
 
 // simple 404
+/* A2 is in build: pages exist so the work can be reviewed, but nothing links
+   here from the picker and every page is noindex until the level opens. */
+write('a2/index.html', a2Home());
+for (const l of a2Lessons) write(`a2/lesson/${l.slug}/index.html`, lessonPage(l, a2ctx));
+
 write('404.html', page({
   title: 'Page not found — I Learn Spanish',
   description: 'That page does not exist.',
