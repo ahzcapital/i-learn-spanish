@@ -145,7 +145,8 @@ function renderSection(s, idx) {
 </table></div>`;
   }
   if (s.examples) {
-    inner += `<ul class="pairs">${s.examples.map(([es, en]) => `<li><span class="es">${es}</span><span class="en">${en}</span></li>`).join('')}</ul>`;
+    const bold = (t) => String(t).replace(/\*\*(.+?)\*\*/g, '<strong>$1</strong>');
+    inner += `<ul class="pairs">${s.examples.map(([es, en]) => `<li><span class="es">${bold(es)}</span><span class="en">${bold(en)}</span></li>`).join('')}</ul>`;
   }
   if (s.dialogue) {
     inner += `<div class="dialogue">${s.dialogue.map((d) => `<div class="line"><div class="who">${d.who}</div><div><div class="es">${d.es}</div><div class="en">${d.en}</div></div></div>`).join('')}</div>`;
