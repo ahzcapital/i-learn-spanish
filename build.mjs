@@ -628,8 +628,8 @@ function picker() {
         <p>A1 is live and complete. A2 is being written now. B1 and B2 follow it.</p>
       </div>
     </div>
-    <div class="cando">
-      ${levels.map((l) => `<div style="--unit:var(${l.color});background:${l.tint};border-color:var(--line)">
+    <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(232px,1fr));gap:16px">
+      ${levels.map((l) => `<div style="--unit:var(${l.color});background:${l.tint};border:1.5px solid var(--line);border-radius:14px;padding:18px 18px 16px;box-shadow:var(--shadow-sm)">
         <div style="display:flex;align-items:baseline;justify-content:space-between;gap:10px;margin-bottom:6px">
           <strong style="font-family:var(--font-display);font-size:1.5rem">${l.code}</strong>
           <span class="tag">${l.live ? 'Live' : 'In build'}</span>
