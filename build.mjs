@@ -1,0 +1,599 @@
+import fs from 'node:fs';
+import path from 'node:path';
+import { units, site } from './content/course.mjs';
+import { testSections } from './content/test.mjs';
+
+const OUT = 'dist';
+const WORDS = { 1: 'One', 2: 'Two', 3: 'Three', 4: 'Four', 5: 'Five', 6: 'Six', 7: 'Seven', 8: 'Eight' };
+const COLORS = { red: '--red', gold: '--gold', green: '--green', blue: '--blue', plum: '--plum', teal: '--teal' };
+
+/* ---------------- helpers ---------------- */
+const esc = (s) => String(s ?? '')
+  .replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;')
+  .replace(/"/g, '&quot;').replace(/'/g, '&#39;');
+
+const slugify = (s) => String(s).toLowerCase()
+  .normalize('NFD').replace(/[\u0300-\u036f]/g, '')
+  .replace(/[^a-z0-9]+/g, '-').replace(/^-|-$/g, '');
+
+const lessons = [];
+units.forEach((u) => u.lessons.forEach((l, i) => {
+  l.unit = u;
+  l.indexInUnit = i + 1;
+  l.n = lessons.length + 1;
+  lessons.push(l);
+}));
+const TOTAL = lessons.length;
+const bySlug = Object.fromEntries(lessons.map((l) => [l.slug, l]));
+
+/* ---------------- shell ---------------- */
+function page({ title, description, body, bodyClass = '', unit, canonical, jsonld }) {
+  const u = unit ? `--unit:var(${COLORS[unit.color] || '--red'});--unit-tint:${unit.tint || 'rgba(201,60,28,.13)'};` : '';
+  return `<!doctype html>
+<html lang="en" data-total="${TOTAL}">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>${esc(title)}</title>
+<meta name="description" content="${esc(description)}">
+<meta name="color-scheme" content="light">
+<meta name="theme-color" content="#FBF3E4">
+<link rel="icon" href="/assets/favicon.svg" type="image/svg+xml">
+<link rel="canonical" href="https://i-learn-spanish.vercel.app${canonical || '/'}">
+<meta property="og:title" content="${esc(title)}">
+<meta property="og:description" content="${esc(description)}">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="I Learn Spanish">
+<link rel="preload" href="/assets/fonts/bricolage-grotesque.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="/assets/fonts/inter-tight.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="/assets/style.css">
+${jsonld ? `<script type="application/ld+json">${JSON.stringify(jsonld)}</script>` : ''}
+</head>
+<body class="${bodyClass}" style="${u}">
+<a class="skip" href="#main">Skip to content</a>
+${header()}
+${body}
+${footer()}
+<script src="/assets/app.js" defer></script>
+</body>
+</html>`;
+}
+
+function header() {
+  return `<header class="site-head">
+  <div class="wrap">
+    <a class="brand" href="/">
+      <svg class="sun" viewBox="0 0 32 32" aria-hidden="true"><circle cx="16" cy="16" r="6.4" fill="#C93C1C"/><g stroke="#241F1A" stroke-width="2" stroke-linecap="round"><path d="M16 2.6v3.4M16 26v3.4M2.6 16H6M26 16h3.4M6.9 6.9l2.4 2.4M22.7 22.7l2.4 2.4M25.1 6.9l-2.4 2.4M9.3 22.7l-2.4 2.4"/></g></svg>
+      <span>I Learn <b>Spanish</b></span>
+    </a>
+    <nav class="nav" aria-label="Main">
+      <a href="/#course">Course</a>
+      <a href="/vocabulary/">Vocabulary</a>
+      <a href="/grammar/" class="hide-sm">Grammar</a>
+      <a href="/test/">A1 test</a>
+      <span class="progress-chip" title="Lessons marked done in this browser"><span class="dot"></span><span class="n"><span data-count>0</span>/${TOTAL}</span></span>
+    </nav>
+  </div>
+</header>`;
+}
+
+function footer() {
+  return `<footer class="site-foot">
+  <div class="wrap">
+    <div class="foot-grid">
+      <div>
+        <p class="foot-brand">I Learn Spanish</p>
+        <p class="small" style="color:rgba(251,243,228,.7);max-width:34ch">A complete CEFR A1 course in English, from the alphabet to your first conversation. ${TOTAL} lessons, ${units.length} unit${units.length === 1 ? '' : 's'}, one practice test.</p>
+      </div>
+      <div>
+        <h4>Course</h4>
+        <ul>
+          <li><a href="/#course">All ${TOTAL} lessons</a></li>
+          <li><a href="/vocabulary/">Vocabulary</a></li>
+          <li><a href="/grammar/">Grammar reference</a></li>
+          <li><a href="/test/">A1 practice test</a></li>
+        </ul>
+      </div>
+      <div>
+        <h4>About</h4>
+        <ul>
+          <li>Level: CEFR A1 (breakthrough)</li>
+          <li>Syllabus follows the CEFR A1 descriptors and the Instituto Cervantes <em>Plan curricular</em></li>
+          <li>Videos: embedded from YouTube, made and owned by their channels</li>
+        </ul>
+      </div>
+    </div>
+    <p class="foot-note">Every video on this site is a public YouTube video by a Spanish teacher, embedded with YouTube's own player and credited on the lesson page. Nothing is re-uploaded. Your progress is kept in this browser only: no account, no tracking, no email.</p>
+  </div>
+</footer>`;
+}
+
+/* ---------------- section renderers ---------------- */
+function renderSection(s, idx) {
+  const id = s.id || slugify(s.h || 'part-' + idx);
+  const head = s.h ? `<h2 id="${id}">${s.h}</h2>` : '';
+  let inner = '';
+  if (s.p) {
+    const ps = Array.isArray(s.p) ? s.p : [s.p];
+    inner += ps.map((t) => `<p>${t}</p>`).join('\n');
+  }
+  if (s.list) inner += `<ul>${s.list.map((li) => `<li>${li}</li>`).join('')}</ul>`;
+  if (s.ol) inner += `<ol>${s.ol.map((li) => `<li>${li}</li>`).join('')}</ol>`;
+  if (s.table) {
+    inner += `<div class="table-wrap"><table>
+<thead><tr>${s.table.head.map((h) => `<th scope="col">${h}</th>`).join('')}</tr></thead>
+<tbody>${s.table.rows.map((r) => `<tr>${r.map((c) => `<td>${String(c).replace(/ · /g, '<br>')}</td>`).join('')}</tr>`).join('\n')}</tbody>
+</table></div>`;
+  }
+  if (s.examples) {
+    inner += `<ul class="pairs">${s.examples.map(([es, en]) => `<li><span class="es">${es}</span><span class="en">${en}</span></li>`).join('')}</ul>`;
+  }
+  if (s.dialogue) {
+    inner += `<div class="dialogue">${s.dialogue.map((d) => `<div class="line"><div class="who">${d.who}</div><div><div class="es">${d.es}</div><div class="en">${d.en}</div></div></div>`).join('')}</div>`;
+  }
+  if (s.note) {
+    const kind = s.note.kind === 'warn' ? ' note--warn' : s.note.kind === 'tip' ? ' note--tip' : '';
+    inner += `<div class="note${kind}"><b>${s.note.title}</b><p>${s.note.body}</p></div>`;
+  }
+  return `<section>${head}${inner}</section>`;
+}
+
+function renderVocab(vocab) {
+  if (!vocab || !vocab.length) return '';
+  return `<div class="vocab-head">
+  <h2 id="vocabulary">Words in this lesson</h2>
+  <button class="toggle" id="hide-en" aria-pressed="false">Hide English</button>
+</div>
+<div class="table-wrap"><table class="vocab-table">
+<thead><tr><th scope="col">Spanish</th><th scope="col">English</th><th scope="col">Say it</th></tr></thead>
+<tbody>${vocab.map((v) => `<tr><td>${v.es}</td><td class="en">${v.en}</td><td class="say">${v.say || ''}</td></tr>`).join('')}</tbody>
+</table></div>`;
+}
+
+function renderExercises(ex, prefix) {
+  if (!ex || !ex.length) return '';
+  return `<div class="ex-wrap" id="practice">
+  <h2 style="margin:0 0 4px">Practice</h2>
+  <p class="small" style="margin:0 0 16px">Answer from memory. Every answer explains itself.</p>
+  ${ex.map((q, i) => {
+    const n = `<span class="qn">${prefix || ''}${i + 1}</span>`;
+    if (q.opts) {
+      return `<div class="ex" data-type="choice">
+  <p class="ex-q">${n}<span>${q.q}</span></p>
+  <div class="opts">${q.opts.map((o, j) => `<button class="opt" data-correct="${j === q.a ? '1' : '0'}"><span class="mark-letter">${'ABCD'[j]}</span><span>${o}</span></button>`).join('')}</div>
+  <div class="ex-fb" data-why="${esc(q.e || '')}"></div>
+</div>`;
+    }
+    const answers = Array.isArray(q.a) ? q.a : [q.a];
+    return `<div class="ex" data-type="type" data-answers="${esc(answers.join('|'))}">
+  <p class="ex-q">${n}<span>${q.q}</span></p>
+  <input class="type-in" type="text" autocomplete="off" autocapitalize="off" spellcheck="false" aria-label="Your answer">
+  <div class="ex-actions"><button class="btn btn--sm ex-check">Check</button><button class="toggle ex-reveal" type="button">Show answer</button></div>
+  <div class="ex-fb" data-why="${esc(q.e || '')}"></div>
+</div>`;
+  }).join('\n')}
+</div>`;
+}
+
+/* ---------------- home ---------------- */
+function home() {
+  const can = [
+    ['Introduce yourself', 'Say your name, where you are from, what you do, and ask the same back.'],
+    ['Handle the basics', 'Numbers, prices, the time, dates, and the words for please and thank you.'],
+    ['Get around', 'Order food, shop, ask where something is and understand the answer.'],
+    ['Talk about now', 'What you do every day, what you like, what you are going to do next.']
+  ];
+  const body = `<main id="main">
+<section class="hero">
+  <div class="wrap hero-grid">
+    <div>
+      <p class="kicker" style="--unit:var(--red)">CEFR A1 · ${TOTAL} lessons · taught in English</p>
+      <h1>Spanish,<br><span class="outline">from zero.</span></h1>
+      <p class="lede">A complete A1 course you can actually finish. Every point explained in plain English, every lesson with a teacher on video, and something to practise before you move on.</p>
+      <div class="hero-actions">
+        <a class="btn" href="/lesson/01/">Start with lesson 1 →</a>
+        <a class="btn btn--ghost" href="#course">See the whole syllabus</a>
+      </div>
+      <div class="hero-meta">
+        <span><b>${TOTAL}</b> lessons</span>
+        <span><b>${units.length}</b> unit${units.length === 1 ? '' : 's'}</span>
+        <span><b>${lessons.reduce((a, l) => a + (l.vocab ? l.vocab.length : 0), 0)}+</b> words</span>
+        <span><b>1</b> A1 practice test</span>
+      </div>
+    </div>
+    <div class="hero-card">
+      <p class="greet">¿Qué tal?</p>
+      <p class="greet-en">How's it going? — the first thing you will learn to answer.</p>
+      <div class="row"><span>Level</span><b>A1 / breakthrough</b></div>
+      <div class="row"><span>Explained in</span><b>English</b></div>
+      <div class="row"><span>Ends with</span><b>A1 practice test</b></div>
+      <div class="row"><span>Cost</span><b>Nothing</b></div>
+      <div class="stamp">A1<br>COMPLETE</div>
+    </div>
+  </div>
+</section>
+
+<section class="section section--tight">
+  <div class="wrap">
+    <div class="cando">
+      ${can.map(([t, d]) => `<div><b>You will</b>${t}. <span style="color:var(--ink-50)">${d}</span></div>`).join('\n      ')}
+    </div>
+  </div>
+</section>
+
+<section class="section" id="course">
+  <div class="wrap">
+    <div class="section-head">
+      <div>
+        <p class="kicker" style="--unit:var(--red)">The syllabus</p>
+        <h2>${WORDS[units.length] || units.length} units, one small step at a time</h2>
+        <p>Ordered so each lesson only uses what came before it. The last unit is the A1 test.</p>
+      </div>
+      <div class="small">${TOTAL} lessons · about 15–25 minutes each</div>
+    </div>
+    ${units.map((u) => unitBlock(u)).join('\n')}
+  </div>
+</section>
+
+<section class="section" style="background:rgba(244,232,211,.45);border-top:1.5px solid var(--line);border-bottom:1.5px solid var(--line)">
+  <div class="wrap">
+    <p class="kicker" style="--unit:var(--green)">How to work through it</p>
+    <h2 style="margin-bottom:18px">Watch, read, then say it out loud</h2>
+    <div class="cando" style="grid-template-columns:repeat(3,1fr)">
+      <div><b>1 · Watch</b>One video per lesson, by a teacher who explains it in English. Watch it once before you read anything.</div>
+      <div><b>2 · Read</b>The lesson below the video is the part you keep: the rule, the table, the words, and the mistakes to avoid.</div>
+      <div><b>3 · Practise</b>Answer the questions, then do the speaking prompt out loud. Tick the lesson done and move on.</div>
+    </div>
+    <p class="small" style="margin-top:18px;max-width:70ch">A lesson a day finishes the course in ${TOTAL} days. Two a day finishes it in two weeks. The order matters more than the speed.</p>
+  </div>
+</section>
+
+<section class="section">
+  <div class="wrap" style="display:grid;grid-template-columns:1.2fr .8fr;gap:40px;align-items:center">
+    <div>
+      <p class="kicker" style="--unit:var(--blue)">What A1 actually means</p>
+      <h2 style="margin-bottom:12px">You can survive, and be understood.</h2>
+      <p>At A1 you understand and use familiar everyday expressions and very basic phrases: introduce yourself and others, ask and answer questions about personal details such as where you live, people you know and things you have, and interact in a simple way provided the other person talks slowly and is prepared to help.</p>
+      <p style="margin-bottom:0">That is the whole target. Not fluency. Enough Spanish that a conversation can happen, and enough grammar that you are not guessing.</p>
+    </div>
+    <div class="side-card" style="box-shadow:var(--shadow)">
+      <h3>Test yourself</h3>
+      <p class="small" style="margin-bottom:12px">${testSections.reduce((a, s) => a + s.questions.length, 0)} questions across vocabulary, grammar, reading and translation, marked as you go.</p>
+      <a class="btn btn--sm" href="/test/">Open the A1 practice test</a>
+    </div>
+  </div>
+</section>
+</main>`;
+  return page({
+    title: 'I Learn Spanish — a complete CEFR A1 Spanish course in English',
+    description: `Learn Spanish from zero to CEFR A1: ${TOTAL} lessons across ${units.length} units, every grammar point explained in English, every lesson with a teaching video and practice.`,
+    body,
+    canonical: '/',
+    jsonld: {
+      '@context': 'https://schema.org',
+      '@type': 'Course',
+      name: 'I Learn Spanish — CEFR A1',
+      description: `A complete CEFR A1 Spanish course taught in English: ${TOTAL} lessons, ${units.length} units, practice test.`,
+      provider: { '@type': 'Organization', name: 'I Learn Spanish' },
+      educationalLevel: 'CEFR A1',
+      inLanguage: 'en',
+      teaches: 'Spanish (CEFR A1)',
+      numberOfLessons: TOTAL
+    }
+  });
+}
+
+function unitBlock(u) {
+  const colorVar = COLORS[u.color] || '--red';
+  return `<div class="unit" style="--unit:var(${colorVar});--unit-tint:${u.tint}">
+  <div class="unit-top">
+    <div class="unit-num">${u.n}</div>
+    <div>
+      <h3>${u.name}</h3>
+      <div class="es">${u.es}</div>
+      <p>${u.blurb}</p>
+    </div>
+    <div class="unit-badge">${u.lessons.length} lessons</div>
+  </div>
+  <ul class="lessons">
+    ${u.lessons.map((l) => `<li data-lesson-slug="${l.slug}"><a href="/lesson/${l.slug}/">
+      <span class="ln">${l.slug}</span>
+      <span class="lt">${l.title}<em>${l.es}</em></span>
+      <span class="lm">${l.mins} min</span>
+    </a></li>`).join('\n    ')}
+  </ul>
+</div>`;
+}
+
+/* ---------------- lesson ---------------- */
+function lessonPage(l) {
+  const prev = lessons[lessons.indexOf(l) - 1];
+  const next = lessons[lessons.indexOf(l) + 1];
+  const sections = l.sections.map(renderSection).join('\n');
+  const toc = l.sections.filter((s) => s.h).map((s, i) => {
+    const id = s.id || slugify(s.h || 'part-' + i);
+    return `<li><a href="#${id}" data-jump>${s.h}</a></li>`;
+  }).join('');
+
+  const body = `<main id="main">
+<div class="wrap">
+  <div class="lesson-head">
+    <nav class="crumbs" aria-label="Breadcrumb">
+      <a href="/">Course</a><span aria-hidden="true">/</span>
+      <a href="/#unit-${l.unit.n}">Unit ${l.unit.n}: ${l.unit.name}</a><span aria-hidden="true">/</span>
+      <span>Lesson ${l.slug}</span>
+    </nav>
+    <h1>${l.title}</h1>
+    <p class="es">${l.es}</p>
+    <div class="lesson-meta">
+      <span class="tag tag--unit">Unit ${l.unit.n}</span>
+      <span class="tag">Lesson ${l.n} of ${TOTAL}</span>
+      <span class="tag">${l.mins} min</span>
+      <span class="tag">Video ${l.video.len}</span>
+    </div>
+  </div>
+
+  <div class="lesson-grid">
+    <div>
+      <ul class="cando-list">
+        ${l.can.map((c) => `<li>${c}</li>`).join('\n        ')}
+      </ul>
+
+      <div class="video-card">
+        <div class="video-frame">
+          <iframe src="https://www.youtube-nocookie.com/embed/${l.video.id}?rel=0&amp;modestbranding=1"
+            title="${esc(l.video.title)} — ${esc(l.video.channel)}"
+            loading="lazy" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share"
+            referrerpolicy="strict-origin-when-cross-origin" allowfullscreen></iframe>
+        </div>
+        <div class="video-meta">
+          <span class="vt">${l.video.title}</span>
+          <span class="vc">${l.video.channel} · ${l.video.len}</span>
+          <a href="https://www.youtube.com/watch?v=${l.video.id}" target="_blank" rel="noopener">Watch on YouTube ↗</a>
+        </div>
+      </div>
+      ${l.video2 ? `<div class="video-card">
+        <div class="video-frame">
+          <iframe src="https://www.youtube-nocookie.com/embed/${l.video2.id}?rel=0&amp;modestbranding=1"
+            title="${esc(l.video2.title)} — ${esc(l.video2.channel)}"
+            loading="lazy" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share"
+            referrerpolicy="strict-origin-when-cross-origin" allowfullscreen></iframe>
+        </div>
+        <div class="video-meta">
+          <span class="vt">${l.video2.title}</span>
+          <span class="vc">${l.video2.channel} · ${l.video2.len}</span>
+          <a href="https://www.youtube.com/watch?v=${l.video2.id}" target="_blank" rel="noopener">Watch on YouTube ↗</a>
+        </div>
+      </div>` : ''}
+      <p class="small" style="margin:6px 0 0">Video by ${l.video.channel}. If it will not play here, the link opens it on YouTube.</p>
+
+      <div class="prose">
+        ${sections}
+        ${renderVocab(l.vocab)}
+        ${renderExercises(l.ex, '')}
+        ${l.speak ? `<div class="speak"><b>Say it out loud</b><p style="margin:0">${l.speak}</p></div>` : ''}
+      </div>
+
+      <div class="pager">
+        ${prev ? `<a href="/lesson/${prev.slug}/"><span>← Lesson ${prev.slug}</span>${prev.title}</a>` : `<a href="/"><span>← Back</span>Course home</a>`}
+        ${next ? `<a href="/lesson/${next.slug}/" style="text-align:right"><span>Lesson ${next.slug} →</span>${next.title}</a>` : `<a href="/test/" style="text-align:right"><span>Next →</span>The A1 practice test</a>`}
+      </div>
+    </div>
+
+    <aside class="side">
+      <div class="side-card punch-card">
+        <h3>Your progress</h3>
+        <div class="punch">
+          ${lessons.map((x) => `<i data-slug="${x.slug}" class="${x.slug === l.slug ? 'now' : ''}" title="Lesson ${x.slug}"></i>`).join('')}
+        </div>
+        <p class="small" style="margin:0 0 10px"><span data-count>0</span> of ${TOTAL} done</p>
+        <button class="btn btn--sm btn--block done-btn" id="mark-done" data-slug="${l.slug}" aria-pressed="false">Mark this lesson done</button>
+      </div>
+      <div class="side-card">
+        <h3>In this lesson</h3>
+        <ol>${toc}</ol>
+      </div>
+      <div class="side-card">
+        <h3>Video</h3>
+        <p class="small" style="margin:0 0 8px">${l.video.channel}<br>${l.video.len}</p>
+        <a class="small" href="https://www.youtube.com/watch?v=${l.video.id}" target="_blank" rel="noopener">Open on YouTube ↗</a>
+      </div>
+    </aside>
+  </div>
+</div>
+</main>`;
+
+  return page({
+    title: `${l.title} — I Learn Spanish A1, lesson ${l.n}`,
+    description: `${l.es}. ${l.can[0]}. A1 Spanish lesson explained in English, with video and practice.`,
+    body,
+    unit: l.unit,
+    canonical: `/lesson/${l.slug}/`
+  });
+}
+
+/* ---------------- vocabulary ---------------- */
+function vocabPage() {
+  const seen = new Set();
+  const groups = [];
+  units.forEach((u) => u.lessons.forEach((l) => {
+    const rows = (l.vocab || []).filter((v) => {
+      const k = v.es.toLowerCase() + '|' + v.en.toLowerCase();
+      if (seen.has(k)) return false;
+      seen.add(k);
+      return true;
+    });
+    if (rows.length) groups.push({ u, l, rows });
+  }));
+  const total = groups.reduce((a, g) => a + g.rows.length, 0);
+
+  const body = `<main id="main">
+<div class="wrap" style="padding-top:40px">
+  <p class="kicker" style="--unit:var(--blue)">Reference</p>
+  <h1 style="font-size:clamp(2rem,4.5vw,3rem);margin-bottom:10px">The words, all of them</h1>
+  <p class="lede">Every word taught in the course, in the order you meet it. Search in Spanish or English, or filter by unit. Hide the English column and use it as a self-test.</p>
+
+  <div class="tools">
+    <input class="search" id="vocab-search" type="search" placeholder="Search a word…" aria-label="Search vocabulary">
+    <button class="chip" data-unit-filter="all" aria-pressed="true">All</button>
+    ${units.map((u) => `<button class="chip" data-unit-filter="${u.n}" aria-pressed="false">Unit ${u.n}</button>`).join('')}
+    <button class="toggle" id="hide-en" aria-pressed="false">Hide English</button>
+    <span class="count" id="vocab-count">${total} words</span>
+  </div>
+
+  <div id="vocab-body">
+  ${groups.map((g) => `<div class="vocab-group" data-group style="margin-bottom:30px">
+    <h3 style="margin:0 0 8px;font-size:1.02rem"><span style="color:var(--ink-50);font-weight:600">${g.u.n}.${g.l.indexInUnit}</span> ${g.l.title}</h3>
+    <div class="table-wrap"><table class="vocab-table">
+      <thead><tr><th scope="col">Spanish</th><th scope="col">English</th><th scope="col">Say it</th></tr></thead>
+      <tbody>
+      ${g.rows.map((v) => `<tr data-unit="${g.u.n}" data-search="${esc((v.es + ' ' + v.en).toLowerCase())}"><td>${v.es}</td><td class="en">${v.en}</td><td class="say">${v.say || ''}</td></tr>`).join('\n      ')}
+      </tbody>
+    </table></div>
+  </div>`).join('\n  ')}
+  </div>
+</div>
+</main>`;
+  return page({
+    title: 'Spanish A1 vocabulary — every word in the course',
+    description: `All ${total} Spanish words taught in the A1 course, grouped by lesson, searchable, with pronunciation.`,
+    body,
+    unit: { color: 'blue', tint: 'rgba(43,86,127,.12)' },
+    canonical: '/vocabulary/'
+  });
+}
+
+/* ---------------- grammar ---------------- */
+function grammarPage() {
+  const body = `<main id="main">
+<div class="wrap" style="padding-top:40px">
+  <p class="kicker" style="--unit:var(--plum)">Reference</p>
+  <h1 style="font-size:clamp(2rem,4.5vw,3rem);margin-bottom:10px">Grammar, in the order you learn it</h1>
+  <p class="lede">The rules from every lesson, compressed to the lines worth remembering. Each one links back to the lesson that explains it properly.</p>
+  ${units.map((u) => `<div style="margin:34px 0 0">
+    <h2 style="font-size:1.3rem;margin-bottom:12px">Unit ${u.n} · ${u.name}</h2>
+    ${u.lessons.map((l) => `<div class="grammar-item" style="border-left:6px solid var(${COLORS[u.color] || '--red'})">
+      <h3><a href="/lesson/${l.slug}/">${l.slug} · ${l.title}</a></h3>
+      <ul>${l.key.map((k) => `<li>${k}</li>`).join('')}</ul>
+    </div>`).join('\n    ')}
+  </div>`).join('\n  ')}
+</div>
+</main>`;
+  return page({
+    title: 'Spanish A1 grammar reference',
+    description: 'Every grammar rule in the A1 course, summarised by unit and lesson, with links to the full explanations.',
+    body,
+    unit: { color: 'plum', tint: 'rgba(116,66,92,.12)' },
+    canonical: '/grammar/'
+  });
+}
+
+/* ---------------- test ---------------- */
+function testPage() {
+  const totalQ = testSections.reduce((a, s) => a + s.questions.length, 0);
+  const body = `<main id="main">
+<div class="wrap" style="padding-top:40px">
+  <p class="kicker" style="--unit:var(--green)">A1 practice test</p>
+  <h1 style="font-size:clamp(2rem,4.5vw,3rem);margin-bottom:10px">Could you pass A1?</h1>
+  <p class="lede">${totalQ} questions in five parts, in the shape of a real A1 exam: vocabulary, grammar, reading, translation and a short writing task. Answer them without looking anything up, then check the score at the top.</p>
+
+  <div class="test-score" id="test-score">
+    <b><span data-score-n>0</span>/<span data-score-total>${totalQ}</span></b>
+    <span class="bar"><i></i></span>
+    <span class="small" style="color:rgba(251,243,228,.75)">Score updates as you answer</span>
+  </div>
+
+  ${testSections.map((s, si) => `<div class="test-section">
+    <h2>Part ${si + 1} · ${s.title}</h2>
+    <p class="small" style="margin-bottom:16px">${s.intro || ''}</p>
+    ${s.passage ? `<div class="dialogue" style="margin-bottom:18px">${s.passage.map((p) => `<p style="margin:0 0 8px">${p}</p>`).join('')}</div>` : ''}
+    ${s.questions.map((q, i) => {
+      const n = `<span class="qn">${si + 1}.${i + 1}</span>`;
+      if (q.opts) {
+        return `<div class="ex" data-type="choice">
+      <p class="ex-q">${n}<span>${q.q}</span></p>
+      <div class="opts">${q.opts.map((o, j) => `<button class="opt" data-correct="${j === q.a ? '1' : '0'}"><span class="mark-letter">${'ABCD'[j]}</span><span>${o}</span></button>`).join('')}</div>
+      <div class="ex-fb" data-why="${esc(q.e || '')}"></div>
+    </div>`;
+      }
+      const answers = Array.isArray(q.a) ? q.a : [q.a];
+      return `<div class="ex" data-type="type" data-answers="${esc(answers.join('|'))}">
+      <p class="ex-q">${n}<span>${q.q}</span></p>
+      <input class="type-in" type="text" autocomplete="off" autocapitalize="off" spellcheck="false" aria-label="Your answer">
+      <div class="ex-actions"><button class="btn btn--sm ex-check">Check</button><button class="toggle ex-reveal" type="button">Show answer</button></div>
+      <div class="ex-fb" data-why="${esc(q.e || '')}"></div>
+    </div>`;
+    }).join('\n    ')}
+  </div>`).join('\n  ')}
+
+  <div class="speak" style="margin-top:40px">
+    <b>The speaking part</b>
+    <p style="margin:0 0 8px">No app can mark this, so mark it yourself. Record yourself on your phone and listen back. You are at A1 if you can do all six without reading:</p>
+    <ol style="margin:0;padding-left:20px">
+      <li>Say your name, your age, where you are from and where you live.</li>
+      <li>Describe your family: how many people, who they are, one thing about each.</li>
+      <li>Describe your normal day, from waking up to going to bed, with times.</li>
+      <li>Order a coffee and a sandwich, ask the price, and ask for the bill.</li>
+      <li>Ask where the station is, and understand the answer: right, left, straight on.</li>
+      <li>Say what you are going to do next weekend, and what the weather will be like.</li>
+    </ol>
+  </div>
+
+  <div class="speak" style="margin-top:20px;border-color:var(--blue);background:rgba(43,86,127,.06)">
+    <b style="color:var(--blue)">The writing part</b>
+    <p style="margin:0 0 8px">Write a short message to a friend (60–80 words) telling them: where you live, what you do, what you did this week, and what you are going to do at the weekend. Use at least one <em>hay</em>, one <em>estar</em>, one <em>tener</em> and one <em>ir a</em>.</p>
+    <details>
+      <summary>Show a model answer</summary>
+      <p style="margin:10px 0 0">Hola Ana: ¿Qué tal? Vivo en un piso pequeño en el centro, cerca de la estación. Hay dos habitaciones y una cocina grande. Trabajo en un banco de lunes a viernes. Esta semana he trabajado mucho y el jueves he ido al médico. El sábado voy a ir al mercado por la mañana y por la tarde vamos a cenar en casa de mis padres. ¿Quieres venir? Un abrazo.</p>
+    </details>
+  </div>
+
+  <p class="small" style="margin-top:26px;max-width:70ch">A rough guide: ${Math.round(totalQ * 0.8)}+ correct is comfortable A1, ${Math.round(totalQ * 0.6)}+ is close, and below that pick the units you missed and work through them again. The test is a self-check, not a certificate.</p>
+</div>
+</main>`;
+  return page({
+    title: 'Spanish A1 practice test',
+    description: `${totalQ} questions in five parts: vocabulary, grammar, reading, translation and writing. Marked as you answer.`,
+    body,
+    unit: { color: 'green', tint: 'rgba(42,101,83,.12)' },
+    canonical: '/test/'
+  });
+}
+
+/* ---------------- write ---------------- */
+fs.rmSync(OUT, { recursive: true, force: true });
+fs.mkdirSync(path.join(OUT, 'assets', 'fonts'), { recursive: true });
+for (const f of fs.readdirSync('assets')) {
+  const p = path.join('assets', f);
+  if (fs.statSync(p).isFile()) fs.copyFileSync(p, path.join(OUT, 'assets', f));
+}
+for (const f of fs.readdirSync('assets/fonts')) {
+  fs.copyFileSync(path.join('assets/fonts', f), path.join(OUT, 'assets', 'fonts', f));
+}
+// inline the font faces at the top of the stylesheet (one less request, no FOUT flash)
+const fontsCss = fs.readFileSync('assets/fonts/fonts.css', 'utf8');
+const styleCss = fs.readFileSync(path.join(OUT, 'assets', 'style.css'), 'utf8');
+fs.writeFileSync(path.join(OUT, 'assets', 'style.css'), fontsCss + '\n' + styleCss);
+
+const write = (rel, html) => {
+  const p = path.join(OUT, rel);
+  fs.mkdirSync(path.dirname(p), { recursive: true });
+  fs.writeFileSync(p, html);
+  return p;
+};
+
+write('index.html', home());
+write('vocabulary/index.html', vocabPage());
+write('grammar/index.html', grammarPage());
+write('test/index.html', testPage());
+for (const l of lessons) write(`lesson/${l.slug}/index.html`, lessonPage(l));
+
+// simple 404
+write('404.html', page({
+  title: 'Page not found — I Learn Spanish',
+  description: 'That page does not exist.',
+  body: `<main id="main"><div class="wrap" style="padding:80px 22px"><p class="kicker">404</p><h1>No está aquí.</h1><p class="lede">That page does not exist. The course starts at lesson 1.</p><a class="btn" href="/">Back to the course</a></div></main>`,
+  canonical: '/404'
+}));
+
+console.log(`built ${lessons.length} lessons, ${units.length} units → ${OUT}/`);

@@ -1,0 +1,32 @@
+import fs from 'node:fs';
+const UA = 'Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/120.0 Safari/537.36';
+const dir = 'content/lessons';
+const found = [];
+for (const f of fs.readdirSync(dir).sort()) {
+  const src = fs.readFileSync(dir + '/' + f, 'utf8');
+  const lessonBlocks = src.split(/slug: '/).slice(1);
+  for (const b of lessonBlocks) {
+    const slug = b.slice(0, 2);
+    const re = /video2?: \{ id: '([^']+)', title: '([^']*)', channel: '([^']*)'/g;
+    let m;
+    while ((m = re.exec(b))) found.push({ slug, id: m[1], title: m[2], channel: m[3] });
+  }
+}
+const rows = [];
+for (const v of found) {
+  let status = 'ERR', title = '', author = '';
+  try {
+    const r = await fetch(`https://www.youtube.com/oembed?url=https://www.youtube.com/watch?v=${v.id}&format=json`, { headers: { 'User-Agent': UA } });
+    status = r.status;
+    if (r.ok) { const j = await r.json(); title = j.title; author = j.author_name; }
+  } catch (e) {}
+  const ok = status === 200 && author.trim().toLowerCase().indexOf(v.channel.trim().toLowerCase().slice(0,14)) === 0;
+  rows.push({ ...v, status, liveTitle: title, liveAuthor: author, ok });
+  await new Promise((r) => setTimeout(r, 120));
+}
+const bad = rows.filter((r) => !r.ok);
+console.log(`checked ${rows.length} videos: ${rows.length - bad.length} embeddable and channel-matched, ${bad.length} problems`);
+for (const b of bad) console.log('PROBLEM', b.slug, b.id, b.status, b.channel, '->', b.liveAuthor || '(no data)');
+console.log('\nall:');
+for (const r of rows) console.log(`${r.slug} ${r.id} ${r.status} ${r.ok ? 'OK ' : 'BAD'} ${r.liveAuthor || r.channel} | ${r.liveTitle || r.title}`);
+fs.writeFileSync('/tmp/video-check.json', JSON.stringify(rows, null, 1));
