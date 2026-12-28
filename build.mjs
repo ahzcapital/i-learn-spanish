@@ -608,7 +608,9 @@ function picker() {
     { code: 'A1', name: 'Beginner', live: true, color: '--red', tint: 'rgba(201,60,28,.13)',
       blurb: 'Sounds and spelling, greetings and introductions, the present tense, the past week, food and shopping, the city and travel. The whole of CEFR A1, in ' + TOTAL + ' lessons, with a review lesson after every unit and a practice test at the end.' },
     { code: 'A2', name: 'Elementary', live: false, color: '--gold', tint: 'rgba(240,169,59,.16)',
-      blurb: 'The story past, the imperfect and the contrast between them, the full imperative, comparison, the future. Being written now: ' + a2units.length + ' of ' + A2_UNITS_PLANNED + ' units written.' },
+      blurb: a2units.length >= A2_UNITS_PLANNED
+        ? 'The story past, the imperfect and the contrast, the imperative, comparison, the future and conditional, relatives and por and para. All ' + A2_UNITS_PLANNED + ' units written; the practice test is next, and the level opens when it is done.'
+        : 'The story past, the imperfect and the contrast between them, the full imperative, comparison, the future. Being written now: ' + a2units.length + ' of ' + A2_UNITS_PLANNED + ' units written.' },
     { code: 'B1', name: 'Intermediate', live: false, color: '--green', tint: 'rgba(42,101,83,.12)',
       blurb: 'The subjunctive, the compound tenses, reported speech, and the longer functions: arguing a point, narrating at length, explaining a problem.' },
     { code: 'B2', name: 'Upper intermediate', live: false, color: '--blue', tint: 'rgba(43,86,127,.12)',
