@@ -522,6 +522,29 @@ export default {
           ]
         },
         {
+          h: 'se: the impersonal way',
+          p: ['You will see <strong>se</strong> on signs, doors and menus all over Spain and Latin America. It is the way Spanish says what people do in general, or what is allowed, without naming anyone. The verb stays in the third person: singular for one thing, plural for several.'],
+          table: {
+            head: ['Spanish', 'English', 'Where you see it'],
+            rows: [
+              ['Se habla español.', 'Spanish is spoken.', 'shop windows, hotels'],
+              ['Aquí se compra pan.', 'Bread is sold here.', 'bakeries'],
+              ['Se puede pagar con tarjeta.', 'You can pay by card.', 'tills, restaurants'],
+              ['No se puede fumar.', 'You cannot smoke.', 'bars, stations'],
+              ['¿Se puede probar?', 'Can you try it on?', 'clothes shops'],
+              ['Se venden billetes aquí.', 'Tickets are sold here.', 'stations'],
+              ['Se ruega silencio.', 'Silence, please.', 'waiting rooms']
+            ]
+          },
+          examples: [
+            ['En esta tienda se habla inglés.', 'English is spoken in this shop.'],
+            ['¿Se puede pagar con tarjeta? — Sí, se puede.', 'Can I pay by card? — Yes, you can.'],
+            ['Aquí no se puede aparcar.', 'You cannot park here.'],
+            ['Se venden flores en la plaza.', 'Flowers are sold in the square.']
+          ],
+          note: { kind: 'tip', title: 'One se, three jobs', body: 'This is the third use of <em>se</em> you have met: it is the reflexive pronoun (se levanta, lesson 19), it replaces <em>le</em> before <em>lo</em> (se lo doy, lesson 14), and here it makes a sentence impersonal. Context always tells you which one it is.' }
+        },
+        {
           h: 'In a shop',
           dialogue: [
             { who: 'Tú', es: 'Buenas, ¿cuánto cuesta esta camisa?', en: 'Hello, how much is this shirt?' },
@@ -569,7 +592,12 @@ export default {
         { es: 'pagar con tarjeta', en: 'to pay by card', say: 'pah-GAR kohn tar-HEH-tah' },
         { es: 'en efectivo', en: 'in cash', say: 'en eh-fek-TEE-boh' },
         { es: 'las rebajas', en: 'the sales', say: 'lahs reh-BAH-hahs' },
-        { es: 'el dependiente, la dependienta', en: 'shop assistant', say: 'deh-pen-DYEN-teh' }
+        { es: 'el dependiente, la dependienta', en: 'shop assistant', say: 'deh-pen-DYEN-teh' },
+        { es: 'se habla español', en: 'Spanish is spoken', say: 'seh AH-blah es-pah-NYOL' },
+        { es: 'se puede', en: 'you can, one can', say: 'seh PWEH-deh' },
+        { es: 'no se puede', en: 'you cannot', say: 'noh seh PWEH-deh' },
+        { es: 'se vende', en: 'for sale', say: 'seh BEHN-deh' },
+        { es: 'se ruega', en: 'please (formal notice)', say: 'seh RWEH-gah' }
       ],
       ex: [
         { q: 'You want the price of one shirt. You ask:', opts: ['¿Cuánto cuestan?', '¿Cuánto cuesta?', '¿Cuántos son?', '¿Cuánto es la camisa?'], a: 1, e: 'One thing: ¿cuánto cuesta?' },
@@ -578,7 +606,10 @@ export default {
         { q: 'How do you ask to try something on?', opts: ['¿Puedo probármelo?', '¿Puedo pagarlo?', '¿Puedo comerlo?', '¿Puedo verlo?'], a: 0, e: 'Probarse = to try on.' },
         { q: 'Type: <em>How much do the shoes cost?</em>:', a: ['¿cuánto cuestan los zapatos?', 'cuanto cuestan los zapatos'], e: 'Plural: ¿cuánto cuestan los zapatos?' },
         { q: '<strong>La talla</strong> is the size for:', opts: ['shoes', 'clothes', 'hats', 'rings'], a: 1, e: 'Clothes take la talla; shoes take el número.' },
-        { q: 'How do you say <em>I would like to pay by card</em>?', opts: ['Quiero pagar con tarjeta.', 'Quiero pagar en efectivo.', 'Quiero pagar la cuenta.', 'Quiero pagar con dinero.'], a: 0, e: 'Con tarjeta = by card.' }
+        { q: 'How do you say <em>I would like to pay by card</em>?', opts: ['Quiero pagar con tarjeta.', 'Quiero pagar en efectivo.', 'Quiero pagar la cuenta.', 'Quiero pagar con dinero.'], a: 0, e: 'Con tarjeta = by card.' },
+        { q: 'What does <strong>Se habla español</strong> mean on a shop door?', opts: ['I speak Spanish', 'Spanish is spoken here', 'Do you speak Spanish?', 'We speak Spanish to you'], a: 1, e: 'Impersonal se: Spanish is spoken here, by them, in general.' },
+        { q: 'Complete: No ___ puede fumar aquí.', opts: ['se', 'le', 'lo', 'te'], a: 0, e: 'No se puede fumar: the impersonal se.' },
+        { q: 'Complete: ___ venden flores en la plaza. (plural)', opts: ['Se', 'Es', 'Hay', 'Le'], a: 0, e: 'Se venden flores: plural thing, plural verb.' }
       ],
       speak: 'Shop out loud: ask the price of three items, say one is too expensive, ask for a smaller size, ask to try it on, and pay by card.'
     },

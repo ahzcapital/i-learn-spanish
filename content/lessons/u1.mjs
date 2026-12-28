@@ -517,6 +517,32 @@ export default {
           ]
         },
         {
+          h: 'Ordinal numbers: first to tenth',
+          p: ['Ordinals say where something is in an order: the first floor, the second street on the right, the third time. They behave like adjectives, so they agree with the noun, and <strong>primero</strong> and <strong>tercero</strong> drop the -o in front of a masculine singular noun.'],
+          table: {
+            head: ['Ordinal', 'English', 'Example'],
+            rows: [
+              ['primero / primer', 'first', 'el primer día, la primera vez'],
+              ['segundo / segunda', 'second', 'el segundo piso'],
+              ['tercero / tercer', 'third', 'el tercer piso, la tercera calle'],
+              ['cuarto / cuarta', 'fourth', 'la cuarta planta'],
+              ['quinto / quinta', 'fifth', 'el quinto intento'],
+              ['sexto / sexta', 'sixth', 'la sexta vez'],
+              ['séptimo / séptima', 'seventh', 'el séptimo piso'],
+              ['octavo / octava', 'eighth', 'la octava calle'],
+              ['noveno / novena', 'ninth', 'el noveno día'],
+              ['décimo / décima', 'tenth', 'la décima pregunta']
+            ]
+          },
+          examples: [
+            ['Vivo en el tercer piso.', 'I live on the third floor.'],
+            ['Es la primera vez en España.', 'It is my first time in Spain.'],
+            ['La farmacia es la segunda calle a la derecha.', 'The pharmacy is the second street on the right.'],
+            ['Es mi segundo café del día.', 'It is my second coffee of the day.']
+          ],
+          note: { kind: 'tip', title: 'Ground floor is not the first floor', body: 'In Spain the street-level floor is <strong>la planta baja</strong> and the one above it is <strong>el primer piso</strong>. In much of Latin America street level is <strong>la planta baja</strong> too, but <em>el primer piso</em> can mean the ground floor. If you are meeting someone in a building, ask which one they mean.' }
+        },
+        {
           h: 'Phone numbers',
           p: ['Phone numbers are read in pairs, not digit by digit. 0102 2535 6 would be said "cero uno, cero dos, veinticinco, treinta y cinco, seis". Ask for a number with <strong>¿Cuál es tu número de teléfono?</strong>'],
           dialogue: [
@@ -574,7 +600,18 @@ export default {
         { es: 'el teléfono', en: 'the telephone', say: 'teh-LEH-foh-noh' },
         { es: '¿Cuál es tu número?', en: 'what is your number?', say: 'kwahl es too NOO-meh-roh' },
         { es: 'el apellido', en: 'the surname', say: 'ah-peh-YEE-doh' },
-        { es: '¿Cuántos?', en: 'how many?', say: 'KWAHN-tohs' }
+        { es: '¿Cuántos?', en: 'how many?', say: 'KWAHN-tohs' },
+        { es: 'primero, primer', en: 'first', say: 'pree-MEH-roh' },
+        { es: 'segundo, segunda', en: 'second', say: 'seh-GOON-doh' },
+        { es: 'tercero, tercer', en: 'third', say: 'tehr-SEH-roh' },
+        { es: 'cuarto, cuarta', en: 'fourth', say: 'KWAHR-toh' },
+        { es: 'quinto, quinta', en: 'fifth', say: 'KEEN-toh' },
+        { es: 'sexto, sexta', en: 'sixth', say: 'SEHS-toh' },
+        { es: 'séptimo, séptima', en: 'seventh', say: 'SEHP-tee-moh' },
+        { es: 'octavo, octava', en: 'eighth', say: 'ok-TAH-boh' },
+        { es: 'noveno, novena', en: 'ninth', say: 'noh-BEH-noh' },
+        { es: 'décimo, décima', en: 'tenth', say: 'DEH-see-moh' },
+        { es: 'la planta baja', en: 'the ground floor', say: 'lah PLAHN-tah BAH-hah' }
       ],
       ex: [
         { q: 'How do you write 16?', opts: ['diez y seis', 'dieciséis', 'dieciseis', 'diez y séis'], a: 1, e: 'One word, with an accent: dieciséis.' },
@@ -585,7 +622,12 @@ export default {
         { q: 'In Spain, a phone number is usually read:', opts: ['one digit at a time', 'in pairs', 'backwards', 'as one big number'], a: 1, e: 'In pairs: cero uno, cero dos, veinticinco…' },
         { q: 'How would you spell the letter <strong>h</strong>?', opts: ['hache', 'hache doble', 'jota', 'ache'], a: 0, e: 'Hache, and it is silent in every word.' },
         { q: 'Type <em>I am 21 years old</em>:', a: ['tengo veintiún años', 'tengo veintiun anos'], e: 'Tengo veintiún años. Age uses tener, which you will meet properly in unit 3.' },
-        { q: 'Which is 100?', opts: ['cien', 'ciento', 'cien uno', 'mil'], a: 0, e: 'Cien before a noun or alone; ciento only inside a bigger number, like ciento veinte.' }
+        { q: 'Which is 100?', opts: ['cien', 'ciento', 'cien uno', 'mil'], a: 0, e: 'Cien before a noun or alone; ciento only inside a bigger number, like ciento veinte.' },
+        { q: 'Complete: Vivo en el ___ piso. (third)', opts: ['tercero', 'tercer', 'tercera', 'terceros'], a: 1, e: 'Before a masculine singular noun, tercero drops the -o: el tercer piso.' },
+        { q: 'Complete: Es la ___ vez. (first)', opts: ['primer', 'primera', 'primero', 'primeras'], a: 1, e: 'Vez is feminine: la primera vez.' },
+        { q: 'Which is correct?', opts: ['el primero piso', 'el primer piso', 'la primer piso', 'el primera piso'], a: 1, e: 'Primero becomes primer before a masculine singular noun.' },
+        { q: 'Type the ordinal for <em>tenth</em> (masculine):', a: ['décimo', 'decimo'], e: 'Décimo, with an accent on the first syllable.' },
+        { q: 'What is <strong>la planta baja</strong>?', opts: ['the basement', 'the ground floor', 'the top floor', 'the roof'], a: 1, e: 'Street level. In Spain the floor above it is el primer piso.' }
       ],
       speak: 'Say your phone number out loud in pairs, then your year of birth, then count backwards from 20 to 0. Finish by spelling your surname letter by letter.'
     }

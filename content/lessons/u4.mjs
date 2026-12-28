@@ -89,6 +89,28 @@ export default {
           ]
         },
         {
+          h: 'Joining sentences: y, o, pero, porque, que',
+          p: ['A conversation is not a list of separate sentences. These five words are how you connect them, and each one has one job.'],
+          table: {
+            head: ['Word', 'Meaning', 'Example'],
+            rows: [
+              ['y', 'and', 'Estudio español y trabajo en un banco.'],
+              ['o', 'or', '¿Prefieres té o café?'],
+              ['pero', 'but', 'Es caro, pero es muy bueno.'],
+              ['porque', 'because', 'Estudio español porque trabajo con españoles.'],
+              ['que', 'that, which, who', 'El libro que leo es difícil.']
+            ]
+          },
+          examples: [
+            ['Hablo inglés y un poco de español.', 'I speak English and a little Spanish.'],
+            ['Vivo en El Cairo, pero soy de Alejandría.', 'I live in Cairo, but I am from Alexandria.'],
+            ['No me gusta el té ni el café.', 'I like neither tea nor coffee.'],
+            ['La chica que trabaja aquí es mi hermana.', 'The girl who works here is my sister.'],
+            ['El piso que quiero es pequeño.', 'The flat I want is small.']
+          ],
+          note: { kind: 'tip', title: 'que does two jobs', body: 'As a question word it asks <em>what</em>: <em>¿Qué quieres?</em> As a connector it means <em>that</em>, <em>which</em> or <em>who</em>, and it never takes an accent: <em>el libro que leo</em>. Same word, two jobs, and the accent is what tells them apart in writing.' }
+        },
+        {
           h: 'An interview',
           dialogue: [
             { who: 'Ana', es: '¿Cómo te llamas y de dónde eres?', en: 'What is your name, and where are you from?' },
@@ -130,7 +152,13 @@ export default {
         { es: 'esto', en: 'this (thing)', say: 'ES-toh' },
         { es: 'preferir', en: 'to prefer', say: 'preh-feh-REER' },
         { es: 'la pregunta', en: 'the question', say: 'lah preh-GOON-tah' },
-        { es: 'la respuesta', en: 'the answer', say: 'lah res-PWES-tah' }
+        { es: 'la respuesta', en: 'the answer', say: 'lah res-PWES-tah' },
+        { es: 'y', en: 'and', say: 'ee' },
+        { es: 'o', en: 'or', say: 'oh' },
+        { es: 'pero', en: 'but', say: 'PEH-roh' },
+        { es: 'porque', en: 'because', say: 'POR-keh' },
+        { es: 'que', en: 'that, which, who', say: 'keh' },
+        { es: 'ni… ni', en: 'neither… nor', say: 'nee… nee' }
       ],
       ex: [
         { q: 'Complete: ¿___ vives? (where)', opts: ['Dónde', 'Cuando', 'Quién', 'Cuál'], a: 0, e: '¿Dónde vives?' },
@@ -140,7 +168,11 @@ export default {
         { q: 'Type: <em>How old are you?</em> (informal):', a: ['¿cuántos años tienes?', 'cuantos años tienes', '¿cuantos años tienes?'], e: '¿Cuántos años tienes? Age uses tener.' },
         { q: 'Which question is asking for a definition?', opts: ['¿Cuál es tu nombre?', '¿Qué es esto?', '¿Cuál prefieres?', '¿Cuál es tu número?'], a: 1, e: 'Qué asks what something is; cuál picks from a set.' },
         { q: 'Complete: ¿___ quién vives? (with)', opts: ['Con', 'De', 'A', 'En'], a: 0, e: '¿Con quién vives?' },
-        { q: 'A natural answer to <strong>¿Dónde vives?</strong> is:', opts: ['Vivo en el centro, sí.', 'En el centro.', 'Soy el centro.', 'Dónde el centro.'], a: 1, e: 'Drop the verb: en el centro.' }
+        { q: 'A natural answer to <strong>¿Dónde vives?</strong> is:', opts: ['Vivo en el centro, sí.', 'En el centro.', 'Soy el centro.', 'Dónde el centro.'], a: 1, e: 'Drop the verb: en el centro.' },
+        { q: 'Complete: Es caro, ___ es muy bueno.', opts: ['pero', 'porque', 'y', 'que'], a: 0, e: 'Contrast takes pero: but.' },
+        { q: 'Complete: Estudio español ___ trabajo con españoles.', opts: ['porque', 'pero', 'o', 'que'], a: 0, e: 'Reason takes porque.' },
+        { q: 'Which sentence is correct?', opts: ['El libro qué leo es difícil.', 'El libro que leo es difícil.', 'El libro que leo es difícil?', 'El libro, que, leo es difícil.'], a: 1, e: 'As a connector, que has no accent.' },
+        { q: 'Type: <em>I like neither tea nor coffee</em>:', a: ['no me gusta el té ni el café', 'no me gusta ni el té ni el café', 'no me gusta el te ni el cafe'], e: 'No me gusta el té ni el café.' }
       ],
       speak: 'Ask eight questions out loud, one with each question word, as if interviewing a new neighbour. Then answer them all yourself in the short way.'
     },

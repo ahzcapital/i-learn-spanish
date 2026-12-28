@@ -235,6 +235,7 @@ em{font-style:italic}
 }
 .video-card::before{left:18px;transform:rotate(-3deg)}
 .video-card::after{right:18px;transform:rotate(2.5deg)}
+.video-card + .video-card{margin-top:22px}
 .video-frame{position:relative;aspect-ratio:16/9;border-radius:9px;overflow:hidden;background:#1c1a17}
 .video-frame iframe{position:absolute;inset:0;width:100%;height:100%;border:0}
 .video-meta{display:flex;justify-content:space-between;gap:14px;align-items:baseline;padding:11px 6px 2px;flex-wrap:wrap}
