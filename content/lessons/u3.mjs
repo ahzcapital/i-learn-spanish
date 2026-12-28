@@ -602,7 +602,7 @@ export default {
               ['les', 'to them, you all', 'les gusta']
             ]
           },
-          note: { kind: 'tip', title: 'Clarify le and les', body: 'Since <em>le</em> could be him, her or usted, Spanish often adds the person: <em>a Juan le gusta</em>, <em>a ella le gusta</em>, <em>a mis padres les gusta</em>. The pronoun stays; the clarification is optional but common.' }
+          note: { kind: 'tip', title: 'Clarify le and les', body: 'Since <em>le</em> could be him, her or usted, Spanish often adds the person: <em>a Juan le gusta</em>, <em>a ella le gusta</em>, <em>a mis padres les gusta</em>. The pronoun stays; the clarification is optional but common. These are the same pronouns that mark the indirect object in lesson 14, where they get a lesson of their own.' }
         },
         {
           h: 'Grading it: mucho, poco, nada',

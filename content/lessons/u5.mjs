@@ -347,7 +347,8 @@ export default {
               ['¿Tienen algo sin carne?', 'Do you have anything without meat?'],
               ['Una ración de queso, por favor.', 'A portion of cheese, please.'],
               ['Sin sal, por favor.', 'No salt, please.'],
-              ['La cuenta, por favor.', 'The bill, please.']
+              ['La cuenta, por favor.', 'The bill, please.'],
+              ['¿Me trae la cuenta?', 'Could you bring me the bill?']
             ]
           }
         },
@@ -510,11 +511,13 @@ export default {
               ['el probador', 'fitting room', 'las rebajas', 'the sales']
             ]
           },
+          note: { kind: 'tip', title: 'The little words in a shop', body: 'Se la lleva and probármela carry the pronouns from lesson 14. <em>Se</em> is <em>le</em> turned into <em>se</em> before <em>la</em>, and <em>-mela</em> is <em>me</em> plus <em>la</em> attached to the infinitive: <em>probar + me + la</em>.' },
           examples: [
             ['¿Puedo probármelo?', 'Can I try it on?'],
             ['¿Tiene una talla más?', 'Do you have a bigger size?'],
             ['¿Dónde está el probador?', 'Where is the fitting room?'],
             ['Me queda bien / mal.', 'It fits me well / badly.'],
+            ['Se la lleva.', 'You are taking it. (literally: you take it for yourself)'],
             ['¿Puedo pagar con tarjeta?', 'Can I pay by card?']
           ]
         },
