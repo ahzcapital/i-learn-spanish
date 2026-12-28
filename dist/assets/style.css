@@ -130,7 +130,7 @@ em{font-style:italic}
 /* the "passport card" on the right */
 .hero-card{
   position:relative;background:var(--card);border:1.5px solid var(--line);
-  border-radius:var(--radius);box-shadow:var(--shadow);padding:24px 24px 84px;transform:rotate(1.4deg)
+  border-radius:var(--radius);box-shadow:var(--shadow);padding:24px 24px 108px;transform:rotate(1.4deg)
 }
 .hero-card::before{
   content:"";position:absolute;left:50%;top:-11px;transform:translateX(-50%) rotate(-2deg);
@@ -141,7 +141,7 @@ em{font-style:italic}
 .hero-card .row b{font-weight:600}
 .hero-card .row span{color:var(--ink-50)}
 .stamp{
-  position:absolute;right:16px;bottom:16px;width:80px;height:80px;border-radius:50%;
+  position:absolute;right:16px;bottom:14px;width:78px;height:78px;border-radius:50%;
   border:2px dashed var(--red);color:var(--red);display:grid;place-items:center;text-align:center;
   font-family:var(--font-display);font-weight:800;font-size:.82rem;line-height:1.05;
   transform:rotate(-11deg);opacity:.9;letter-spacing:.02em
@@ -230,7 +230,7 @@ em{font-style:italic}
   padding:12px;box-shadow:var(--shadow);margin:0 0 10px
 }
 .video-card::before,.video-card::after{
-  content:"";position:absolute;top:-13px;width:70px;height:19px;background:rgba(240,169,59,.62);
+  content:"";position:absolute;top:-16px;width:70px;height:17px;background:rgba(240,169,59,.62);
   border:1px solid rgba(36,31,26,.12);z-index:2
 }
 .video-card::before{left:18px;transform:rotate(-3deg)}
@@ -412,10 +412,11 @@ td .say{display:inline;font-weight:400;font-style:italic;color:var(--ink-50);fon
 }
 @media (max-width:640px){
   body{font-size:16px}
-  .site-head .wrap{height:60px;gap:10px}
-  .nav a{padding:6px 8px;font-size:.86rem}
+  .site-head .wrap{height:60px;gap:8px;padding:0 16px}
+  .nav a{padding:6px 7px;font-size:.84rem}
   .nav a.hide-sm{display:none}
-  .progress-chip{margin-left:0}
+  .nav a[href="/#course"]{display:none}
+  .progress-chip{display:none}
   .hero{padding:34px 0 20px}
   .cando{grid-template-columns:1fr}
   .unit-top{flex-wrap:wrap;gap:12px;padding:18px}
