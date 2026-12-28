@@ -122,7 +122,7 @@ export default {
         { q: 'Type: <em>The house where we live has a garden</em>:', a: ['la casa donde vivimos tiene un jardín', 'la casa donde vivimos tiene un jardin'] },
         { q: 'Which is a relative clause?', opts: ['el profesor que tuve', 'el profesor es bueno', 'el profesor y yo', 'el profesor de Madrid'], a: 0 },
         { q: 'Complete: La persona a ___ escribí no contestó.', opts: ['quien', 'que', 'donde', 'lo que'], a: 0 },
-        { q: 'Which means <em>the one that arrives late</em>?', opts: ['el que llegue tarde', 'que llegue tarde', 'lo que llegue tarde', 'quien llegue tarde'], a: 0 },
+        { q: 'Which means <em>the one that arrives late</em>?', opts: ['el que llega tarde', 'que llega tarde', 'lo que llega tarde', 'quien llega tarde'], a: 0 },
         { q: 'Type: <em>The film that I saw won a prize</em>:', a: ['la película que vi ganó un premio', 'la pelicula que vi gano un premio'] }
       ],
       speak: 'Describe three people, three places and three things you know, out loud, each with a relative clause: the friend who…, the bar where…, the book that… Then say three things with lo que: lo que más me gusta, lo que no entiendo, lo que quiero hacer.'
