@@ -419,14 +419,14 @@ function lessonPage(l, ctx = {}) {
     </div>
 
     <aside class="side">
-      <div class="side-card punch-card">
+      ${ctx.noindex ? '' : `<div class="side-card punch-card">
         <h3>Your progress</h3>
         <div class="punch">
           ${lessons.map((x) => `<i data-slug="${x.slug}" class="${x.slug === l.slug ? 'now' : ''}" title="Lesson ${x.slug}"></i>`).join('')}
         </div>
         <p class="small" style="margin:0 0 10px"><span data-count>0</span> of ${TOTAL} done</p>
         <button class="btn btn--sm btn--block done-btn" id="mark-done" data-slug="${l.slug}" aria-pressed="false">Mark this lesson done</button>
-      </div>
+      </div>`}
       <div class="side-card">
         <h3>In this lesson</h3>
         <ol>${toc}</ol>
