@@ -42,7 +42,7 @@ export default {
               ['ellos / ustedes', 'hablaban', 'comían / vivían']
             ]
           },
-          note: { kind: 'warn', title: 'The yo form and the él form are the same', body: 'Hablaba is I was speaking and he was speaking. Context, or a pronoun, decides: <em>yo hablaba</em>, <em>él hablaba</em>. The same happens in the preterite with hablo, and it is the reason Spanish speakers use pronouns far less than beginners expect.' }
+          note: { kind: 'warn', title: 'The yo form and the él form are the same', body: 'Hablaba is I was speaking and he was speaking. Context, or a pronoun, decides: <em>yo hablaba</em>, <em>él hablaba</em>. The same is true of the other pasts: hablaba covers both, and even in the preterite only the accent separates <em>hablé</em> from <em>habló</em>. It is the reason Spanish speakers use pronouns far less than beginners expect.' }
         },
         {
           h: 'The three irregulars',

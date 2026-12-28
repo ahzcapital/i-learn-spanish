@@ -413,7 +413,7 @@ export default {
             ['No tuve tiempo.', 'I did not have time.'],
             ['No me dijiste nada.', 'You did not tell me anything.'],
             ['No lo vi.', 'I did not see it.'],
-            ['Nunca estuve en Sevilla.', 'I have never been to Seville.']
+            ['Nunca estuve en Sevilla.', 'I was never in Seville.']
           ]
         },
         {
