@@ -3,11 +3,13 @@ import path from 'node:path';
 import { units, site } from './content/course.mjs';
 import { testSections } from './content/test.mjs';
 import { practice } from './content/practice/index.mjs';
+import { questions as placementQs } from './content/placement.mjs';
 import { reviews } from './content/review/index.mjs';
 
 const OUT = 'dist';
 const WORDS = { 1: 'One', 2: 'Two', 3: 'Three', 4: 'Four', 5: 'Five', 6: 'Six', 7: 'Seven', 8: 'Eight' };
 const COLORS = { red: '--red', gold: '--gold', green: '--green', blue: '--blue', plum: '--plum', teal: '--teal' };
+const P = '/a1';   // A1 lives under /a1/. The old paths stay as copies so nothing breaks.
 
 /* ---------------- helpers ---------------- */
 const esc = (s) => String(s ?? '')
@@ -42,7 +44,7 @@ const uniqueVocab = (() => {
 })();
 
 /* ---------------- shell ---------------- */
-function page({ title, description, body, bodyClass = '', unit, canonical, jsonld }) {
+function page({ title, description, body, bodyClass = '', unit, canonical, jsonld, simple = false }) {
   const u = unit ? `--unit:var(${COLORS[unit.color] || '--red'});--unit-tint:${unit.tint || 'rgba(201,60,28,.13)'};` : '';
   return `<!doctype html>
 <html lang="en" data-total="${TOTAL}">
@@ -66,7 +68,7 @@ ${jsonld ? `<script type="application/ld+json">${JSON.stringify(jsonld)}</script
 </head>
 <body class="${bodyClass}" style="${u}">
 <a class="skip" href="#main">Skip to content</a>
-${header()}
+${header(simple)}
 ${body}
 ${footer()}
 <script src="/assets/app.js" defer></script>
@@ -74,7 +76,7 @@ ${footer()}
 </html>`;
 }
 
-function header() {
+function header(simple) {
   return `<header class="site-head">
   <div class="wrap">
     <a class="brand" href="/">
@@ -82,11 +84,11 @@ function header() {
       <span>I Learn <b>Spanish</b></span>
     </a>
     <nav class="nav" aria-label="Main">
-      <a href="/#course">Course</a>
-      <a href="/vocabulary/">Vocabulary</a>
+      ${simple ? '<a href="/start/">Placement</a><a href="/a1/">A1 course</a>' : `<a href="/#course">Course</a>`}
+      ${simple ? '' : `<a href="/vocabulary/">Vocabulary</a>
       <a href="/grammar/" class="hide-sm">Grammar</a>
       <a href="/test/">A1 test</a>
-      <span class="progress-chip" title="Lessons marked done in this browser"><span class="dot"></span><span class="n"><span data-count>0</span>/${TOTAL}</span></span>
+      <span class="progress-chip" title="Lessons marked done in this browser"><span class="dot"></span><span class="n"><span data-count>0</span>/${TOTAL}</span></span>`}
     </nav>
   </div>
 </header>`;
@@ -190,7 +192,23 @@ function renderExercises(ex, prefix) {
 </div>`;
 }
 
-/* ---------------- home ---------------- */
+
+/* A1 pages are generated twice: once under /a1/ (the real home of the course,
+   with every internal link pointing inside /a1/) and once at the original path,
+   so a bookmark or a link somebody already saved still opens the same lesson.
+   Progress lives in localStorage per origin and is keyed by slug, so neither
+   the copy nor the move touches what a learner has already ticked. */
+const relink = (html) => html
+  .replace(/href="\/(lesson|vocabulary|grammar|test)(\/|")/g, 'href="' + P + '/$1$2')
+  .replace(/href="\/"/g, 'href="' + P + '/"')
+  .replace(/href="\/#/g, 'href="' + P + '/#');
+
+const canonicalA1 = (html) => html.replace(
+  /(<link rel="canonical" href="https:\/\/i-learn-spanish\.vercel\.app)\/(lesson|vocabulary|grammar|test)/,
+  '$1' + P + '/$2'
+);
+
+/* ---------------- course home ---------------- */
 function home() {
   const can = [
     ['Introduce yourself', 'Say your name, where you are from, what you do, and ask the same back.'],
@@ -575,6 +593,135 @@ function testPage() {
   });
 }
 
+
+/* ---------------- level picker ---------------- */
+function picker() {
+  const levels = [
+    { code: 'A1', name: 'Beginner', live: true, color: '--red', tint: 'rgba(201,60,28,.13)',
+      blurb: 'Sounds and spelling, greetings and introductions, the present tense, the past week, food and shopping, the city and travel. The whole of CEFR A1, in ' + TOTAL + ' lessons, with a review lesson after every unit and a practice test at the end.' },
+    { code: 'A2', name: 'Elementary', live: false, color: '--gold', tint: 'rgba(240,169,59,.16)',
+      blurb: 'The story past, the imperfect and the contrast between them, the full imperative, comparison, the future. Being written now, unit by unit.' },
+    { code: 'B1', name: 'Intermediate', live: false, color: '--green', tint: 'rgba(42,101,83,.12)',
+      blurb: 'The subjunctive, the compound tenses, reported speech, and the longer functions: arguing a point, narrating at length, explaining a problem.' },
+    { code: 'B2', name: 'Upper intermediate', live: false, color: '--blue', tint: 'rgba(43,86,127,.12)',
+      blurb: 'Nuance and register: the whole subjunctive system, passive and impersonal constructions, and writing that sounds like a person rather than a textbook.' }
+  ];
+
+  const body = `<main id="main">
+<section class="hero">
+  <div class="wrap">
+    <p class="kicker" style="--unit:var(--red)">Spanish · CEFR A1 to B2 · taught in English</p>
+    <h1>Four courses,<br><span class="outline">one language.</span></h1>
+    <p class="lede">Each level is a complete course, not a sampler: every grammar point explained in plain English, a teacher on video for every lesson, and enough practice to actually drill it. Start where you are.</p>
+    <div class="hero-actions">
+      <a class="btn" href="/start/">Where do I start? Take the placement test →</a>
+      <a class="btn btn--ghost" href="${P}/">Go straight to A1</a>
+    </div>
+  </div>
+</section>
+
+<section class="section">
+  <div class="wrap">
+    <div class="section-head">
+      <div>
+        <h2 style="margin:0">The four levels</h2>
+        <p>A1 is live and complete. A2 is being written now. B1 and B2 follow it.</p>
+      </div>
+    </div>
+    <div class="cando">
+      ${levels.map((l) => `<div style="--unit:var(${l.color});background:${l.tint};border-color:var(--line)">
+        <div style="display:flex;align-items:baseline;justify-content:space-between;gap:10px;margin-bottom:6px">
+          <strong style="font-family:var(--font-display);font-size:1.5rem">${l.code}</strong>
+          <span class="tag">${l.live ? 'Live' : 'In build'}</span>
+        </div>
+        <div style="font-weight:600;margin-bottom:6px">${l.name}</div>
+        <p style="margin:0 0 12px;font-size:.9rem;color:var(--ink-50)">${l.blurb}</p>
+        ${l.live ? `<a class="btn btn--sm" href="${P}/">Start ${l.code} →</a>` : `<span class="small" style="color:var(--ink-50)">Not open yet</span>`}
+      </div>`).join('\n      ')}
+    </div>
+  </div>
+</section>
+
+<section class="section section--tight">
+  <div class="wrap">
+    <div class="note note--tip">
+      <b>How the levels work</b>
+      <p style="margin:6px 0 0">Each level is self-contained: its own lessons, vocabulary, grammar reference and test. Progress is kept separately for each level, in this browser only. Nothing is uploaded and there is no account.</p>
+    </div>
+  </div>
+</section>
+</main>`;
+
+  return page({
+    title: 'I Learn Spanish — complete Spanish courses, A1 to B2',
+    description: 'Four complete Spanish courses, A1 to B2, taught in English: every grammar point explained, a teacher on video for every lesson, and practice that drills it.',
+    body,
+    simple: true,
+    canonical: '/'
+  });
+}
+
+/* ---------------- placement test ---------------- */
+function placementPage() {
+  const qs = placementQs;
+  const body = `<main id="main">
+<div class="wrap" style="padding:40px 22px 80px;max-width:860px">
+  <p class="kicker" style="--unit:var(--blue)">Placement</p>
+  <h1 style="font-size:clamp(2rem,4.5vw,3rem);margin-bottom:10px">Where do I start?</h1>
+  <p class="lede">${qs.length} questions, no time limit, nothing recorded. Answer them without looking anything up, and you get a level to start at. Guessing is fine: a wrong answer only tells you where to begin.</p>
+
+  <div id="pl-result" class="note note--tip" hidden></div>
+
+  <div class="ex-wrap" id="placement">
+    <h2 style="margin:0 0 4px">The questions</h2>
+    <p class="small" style="margin:0 0 16px">Every answer explains itself as you go.</p>
+    ${qs.map((q, i) => `<div class="ex pl" data-band="${q.band}" data-type="choice">
+      <p class="ex-q"><span class="qn">${i + 1}</span><span>${q.q}</span></p>
+      <div class="opts">${q.opts.map((o, j) => `<button class="opt" data-correct="${j === q.a ? '1' : '0'}"><span class="mark-letter">${'ABCD'[j]}</span><span>${o}</span></button>`).join('')}</div>
+      <div class="ex-fb" data-why="${esc(q.e || '')}"></div>
+    </div>`).join('\n    ')}
+  </div>
+</div>
+<script>
+(function () {
+  var done = false;
+  function tally() {
+    var all = document.querySelectorAll('.ex.pl');
+    if (document.querySelectorAll('.ex.pl[data-answered="1"]').length !== all.length) return;
+    if (done) return;
+    done = true;
+    var a1 = 0, a2 = 0, c = 0;
+    Array.prototype.forEach.call(all, function (ex) {
+      if (ex.getAttribute('data-right') !== '1') return;
+      var b = ex.getAttribute('data-band');
+      if (b === 'A1') a1++; else if (b === 'A2') a2++; else c++;
+    });
+    var level, why;
+    if (a1 < 6) { level = 'A1'; why = 'Start at the beginning of A1. That is not a bad place to be: the first four lessons will feel easy and the rest will not.'; }
+    else if (a2 < 4) { level = 'A1'; why = 'You have the basics. Start at A1 and move quickly: units 1 to 4 will be revision, and unit 5 onwards is where the course starts earning its keep.'; }
+    else if (a2 >= 8 && c >= 4) { level = 'B1'; why = 'You are past A1 and A2 on paper. B1 is where you should start. A written test cannot tell B1 from B2 honestly, so treat the first few B1 lessons as the real test.'; }
+    else { level = 'A2'; why = 'A1 is behind you and A2 is the right place to start: the story past, the imperfect, the imperative and comparison.'; }
+    var box = document.getElementById('pl-result');
+    var link = level === 'A1' ? '<a class="btn btn--sm" href="/a1/" style="margin-top:10px">Start A1 →</a>'
+      : '<p class="small" style="margin:10px 0 0">A2 is being written now and is not open yet. Until it is, the A1 review lessons and the A1 practice test are the closest thing; the day A2 lands it will be at /a2/.</p>';
+    box.innerHTML = '<b>Start at ' + level + '.</b><p style="margin:6px 0 0">' + why + '</p>' + link;
+    box.hidden = false;
+    box.scrollIntoView({ behavior: 'smooth', block: 'center' });
+  }
+  document.addEventListener('click', function () { setTimeout(tally, 80); });
+})();
+</script>
+</main>`;
+
+  return page({
+    title: 'Where do I start? — I Learn Spanish placement test',
+    description: 'A short placement test that tells you which Spanish level to start at, A1 or A2, or whether to begin at B1.',
+    body,
+    simple: true,
+    canonical: '/start/'
+  });
+}
+
 /* ---------------- write ---------------- */
 fs.rmSync(OUT, { recursive: true, force: true });
 fs.mkdirSync(path.join(OUT, 'assets', 'fonts'), { recursive: true });
@@ -597,11 +744,23 @@ const write = (rel, html) => {
   return p;
 };
 
-write('index.html', home());
-write('vocabulary/index.html', vocabPage());
-write('grammar/index.html', grammarPage());
-write('test/index.html', testPage());
-for (const l of lessons) write(`lesson/${l.slug}/index.html`, lessonPage(l));
+/* The picker is the front door. A1 lives under /a1/ and is also written at its
+   original paths, so an old link still opens the same page. */
+write('index.html', picker());
+write('start/index.html', placementPage());
+const homeA1 = (html) => html.replace('i-learn-spanish.vercel.app/"', 'i-learn-spanish.vercel.app/a1/"');
+write('a1/index.html', homeA1(relink(home())));
+write('a1/vocabulary/index.html', canonicalA1(relink(vocabPage())));
+write('a1/grammar/index.html', canonicalA1(relink(grammarPage())));
+write('a1/test/index.html', canonicalA1(relink(testPage())));
+write('vocabulary/index.html', canonicalA1(vocabPage()));
+write('grammar/index.html', canonicalA1(grammarPage()));
+write('test/index.html', canonicalA1(testPage()));
+for (const l of lessons) {
+  const html = lessonPage(l);
+  write(`a1/lesson/${l.slug}/index.html`, canonicalA1(relink(html)));
+  write(`lesson/${l.slug}/index.html`, canonicalA1(html));
+}
 
 // simple 404
 write('404.html', page({
