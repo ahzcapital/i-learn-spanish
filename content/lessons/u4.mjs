@@ -55,7 +55,7 @@ export default {
             head: ['Spanish', 'English'],
             rows: [
               ['¿De dónde eres?', 'Where are you from?'],
-              ['¿A dónde vas?', 'Where are you going (to)?'],
+              ['¿Adónde vas?', 'Where are you going (to)?'],
               ['¿Con quién vives?', 'Who do you live with?'],
               ['¿Para qué estudias español?', 'What do you study Spanish for?'],
               ['¿Por qué no vienes?', 'Why are you not coming?'],
@@ -135,7 +135,7 @@ export default {
       ex: [
         { q: 'Complete: ¿___ vives? (where)', opts: ['Dónde', 'Cuando', 'Quién', 'Cuál'], a: 0, e: '¿Dónde vives?' },
         { q: 'Complete: ¿___ es tu número de teléfono?', opts: ['Qué', 'Cuál', 'Quién', 'Cómo'], a: 1, e: 'Cuál before ser when asking for one specific item.' },
-        { q: 'How do you ask <em>where are you from?</em>', opts: ['¿Dónde eres?', '¿De dónde eres?', '¿A dónde eres?', '¿Cómo eres?'], a: 1, e: 'The preposition comes first: ¿de dónde?' },
+        { q: 'How do you ask <em>where are you from?</em>', opts: ['¿Dónde eres?', '¿De dónde eres?', '¿Adónde eres?', '¿Cómo eres?'], a: 1, e: 'The preposition comes first: ¿de dónde?' },
         { q: '<strong>Porque</strong> means:', opts: ['why', 'because', 'for', 'what'], a: 1, e: 'Por qué asks, porque answers.' },
         { q: 'Type: <em>How old are you?</em> (informal):', a: ['¿cuántos años tienes?', 'cuantos años tienes', '¿cuantos años tienes?'], e: '¿Cuántos años tienes? Age uses tener.' },
         { q: 'Which question is asking for a definition?', opts: ['¿Cuál es tu nombre?', '¿Qué es esto?', '¿Cuál prefieres?', '¿Cuál es tu número?'], a: 1, e: 'Qué asks what something is; cuál picks from a set.' },

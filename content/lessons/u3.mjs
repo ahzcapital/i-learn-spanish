@@ -483,7 +483,8 @@ export default {
               ['No puedo hoy.', 'I cannot today.'],
               ['¿Puedes hablar más despacio?', 'Can you speak more slowly?'],
               ['Podemos esperar.', 'We can wait.'],
-              ['Quiero, pero no puedo.', 'I want to, but I cannot.']
+              ['Quiero, pero no puedo.', 'I want to, but I cannot.'],
+              ['Me gustaría, pero no puedo.', 'I would like to, but I cannot. (a set phrase; the conditional is above A1)']
             ]
           },
           note: { kind: 'tip', title: 'The politeness trick', body: '<em>¿Puedo…?</em> asks permission: <em>¿puedo pasar?</em> (may I come in?). <em>¿Puedes…?</em> asks someone to do something, and adding <em>por favor</em> makes it a request rather than an order.' }
@@ -544,7 +545,7 @@ export default {
         { es: 'nada', en: 'nothing', say: 'NAH-dah' },
         { es: 'esta noche', en: 'tonight', say: 'ES-tah NOH-cheh' },
         { es: 'mañana', en: 'tomorrow', say: 'mah-NYAH-nah' },
-        { es: 'me gustaría', en: 'I would like', say: 'meh goos-tah-REE-ah' }
+        { es: 'me gustaría', en: 'I would like (set phrase: the conditional is above A1, but people say it constantly)', say: 'meh goos-tah-REE-ah' }
       ],
       ex: [
         { q: 'Complete: Yo ___ al trabajo en metro. (ir)', opts: ['voy', 'vas', 'va', 'vamos'], a: 0, e: 'Ir is irregular: yo voy.' },

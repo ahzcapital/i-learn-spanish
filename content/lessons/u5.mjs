@@ -326,7 +326,7 @@ export default {
               ['la carne', 'meat', 'la cerveza', 'beer'],
               ['el pollo', 'chicken', 'el café', 'coffee'],
               ['el pescado', 'fish', 'el té', 'tea'],
-              ['el arroz', 'rice', 'el zumo', 'juice'],
+              ['el arroz', 'rice', 'el zumo / el jugo', 'juice'],
               ['las verduras', 'vegetables', 'la leche', 'milk'],
               ['la ensalada', 'salad', 'la cuenta', 'the bill'],
               ['la sopa', 'soup', 'el postre', 'dessert'],
@@ -400,7 +400,7 @@ export default {
         { es: 'el agua', en: 'water', say: 'el AH-gwah' },
         { es: 'el vino', en: 'wine', say: 'el BEE-noh' },
         { es: 'la cerveza', en: 'beer', say: 'lah sehr-BEH-sah' },
-        { es: 'el zumo', en: 'juice', say: 'el SOO-moh' },
+        { es: 'el zumo', en: 'juice (Latin America: el jugo)', say: 'el SOO-moh' },
         { es: 'la leche', en: 'milk', say: 'lah LEH-cheh' },
         { es: 'el postre', en: 'dessert', say: 'el POHS-treh' },
         { es: 'la carta', en: 'the menu (list)', say: 'lah KAR-tah' },
@@ -502,10 +502,10 @@ export default {
             head: ['Spanish', 'English', 'Spanish', 'English'],
             rows: [
               ['la camisa', 'shirt', 'los zapatos', 'shoes'],
-              ['la camiseta', 'T-shirt', 'las zapatillas', 'trainers'],
+              ['la camiseta', 'T-shirt', 'las zapatillas / los tenis', 'trainers'],
               ['el pantalón', 'trousers', 'el abrigo', 'coat'],
               ['la falda', 'skirt', 'la chaqueta', 'jacket'],
-              ['el vestido', 'dress', 'el jersey', 'jumper'],
+              ['el vestido', 'dress', 'el jersey / el suéter', 'jumper'],
               ['la talla', 'size (clothes)', 'el número', 'size (shoes)'],
               ['el probador', 'fitting room', 'las rebajas', 'the sales']
             ]
@@ -637,6 +637,7 @@ export default {
             ['En primavera hace buen tiempo.', 'In spring the weather is good.'],
             ['En otoño llueve bastante.', 'In autumn it rains quite a lot.']
           ],
+          note: { kind: 'tip', title: 'Two ways to give the temperature', body: 'Estamos a veinticinco grados reports the reading on a thermometer, and it is the usual form in Spain. Hace veinticinco grados says how the weather feels, and it is the more common form in much of Latin America. Both are correct, and you will hear both in Spain.' },
           table: {
             head: ['Season', 'Spanish', 'Typical weather'],
             rows: [

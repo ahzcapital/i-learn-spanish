@@ -111,7 +111,7 @@ export default {
         { es: 'el libro', en: 'the book', say: 'el LEE-broh' },
         { es: 'la mesa', en: 'the table', say: 'lah MEH-sah' },
         { es: 'la casa', en: 'the house', say: 'lah KAH-sah' },
-        { es: 'el coche', en: 'the car', say: 'el KOH-cheh' },
+        { es: 'el coche', en: 'the car (Latin America: el carro, el auto)', say: 'el KOH-cheh' },
         { es: 'la ciudad', en: 'the city', say: 'lah syoo-DAHD' },
         { es: 'el día', en: 'the day', say: 'el DEE-ah' },
         { es: 'el mapa', en: 'the map', say: 'el MAH-pah' },
