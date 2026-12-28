@@ -71,6 +71,29 @@ export default {
           note: { kind: 'warn', title: 'The imperative is the tú form minus the s', body: '<em>Seguir → sigue</em>, <em>girar → gira</em>, <em>cruzar → cruza</em>, <em>tomar → toma</em>. For a stranger you would use the usted form: <em>siga</em>, <em>gire</em>, <em>crucen</em>. Learn the tú forms first; they are what people will say to you.' }
         },
         {
+          h: 'Asking a favour, and being told no',
+          p: ['Asking a stranger for help is its own small script. The polite version uses <em>poder</em>, and the refusal is just as formulaic.'],
+          table: {
+            head: ['Spanish', 'English', 'Register'],
+            rows: [
+              ['¿Me puede ayudar?', 'Can you help me?', 'formal, to a stranger'],
+              ['¿Me ayudas?', 'Can you help me?', 'informal'],
+              ['¿Me dice dónde está…?', 'Can you tell me where … is?', 'formal'],
+              ['Claro, cómo no.', 'Of course.', 'yes'],
+              ['Por supuesto.', 'Of course.', 'yes, slightly formal'],
+              ['Lo siento, no puedo.', 'Sorry, I cannot.', 'no'],
+              ['Lo siento, no sé.', 'Sorry, I do not know.', 'no, and honest'],
+              ['No hay problema.', 'No problem.', 'after a yes']
+            ]
+          },
+          examples: [
+            ['Perdón, ¿me puede ayudar? Busco la estación.', 'Excuse me, can you help me? I am looking for the station.'],
+            ['¿Me dice dónde está el baño? — Claro, al fondo a la derecha.', 'Can you tell me where the toilet is? — Of course, at the back on the right.'],
+            ['¿Me ayudas con la maleta? — Lo siento, no puedo.', 'Can you help me with the suitcase? — Sorry, I cannot.']
+          ],
+          note: { kind: 'warn', title: 'poder is also permission', body: '<em>¿Puedo pasar?</em> asks permission, <em>¿Me puedes ayudar?</em> asks a favour, and <em>¿Puedes abrir la ventana?</em> is a request. The same verb, three jobs, and the pronoun tells you which one: <em>me</em> means the help is for you.' }
+        },
+        {
           h: 'Getting to the museum',
           dialogue: [
             { who: 'Tú', es: 'Perdón, ¿cómo llego al museo?', en: 'Excuse me, how do I get to the museum?' },
@@ -195,6 +218,30 @@ export default {
             ['La habitación está en el tercer piso.', 'The room is on the third floor.'],
             ['¿Puedo dejar la maleta aquí?', 'Can I leave the suitcase here?']
           ]
+        },
+        {
+          h: 'On the phone',
+          p: ['Phone Spanish is short and formulaic, and it is the one place where you cannot point at anything. Four exchanges cover booking a table, calling a hotel and leaving a message.'],
+          table: {
+            head: ['Spanish', 'English'],
+            rows: [
+              ['¿Diga? / ¿Sí?', 'Hello? (answering)'],
+              ['Hola, buenos días. Llamo para reservar una mesa.', 'Hello, good morning. I am calling to book a table.'],
+              ['¿De parte de quién?', 'Who is calling?'],
+              ['Un momento, por favor.', 'One moment, please.'],
+              ['¿Puedo hablar con Ana?', 'Can I speak to Ana?'],
+              ['No está en este momento.', 'She is not here at the moment.'],
+              ['¿Quiere dejar un mensaje?', 'Would you like to leave a message?'],
+              ['Sí, que me llame, por favor.', 'Yes, ask her to call me, please.'],
+              ['Se ha cortado.', 'The line dropped.']
+            ]
+          },
+          examples: [
+            ['¿Diga? — Hola, llamo del hotel. ¿Puedo hablar con el señor Haddad?', 'Hello? — Hello, I am calling from the hotel. Can I speak to Mr Haddad?'],
+            ['Un momento, por favor. — Gracias.', 'One moment, please. — Thank you.'],
+            ['Lo siento, no está. ¿Quiere dejar un mensaje?', 'Sorry, he is not here. Would you like to leave a message?']
+          ],
+          note: { kind: 'tip', title: 'llamar and llamar por teléfono', body: '<em>Llamar</em> alone means to call on the phone in everyday use: <em>te llamo luego</em> is "I will call you later". <em>Llamar a la puerta</em> is to knock at the door, which is the one place the verb means something else.' }
         },
         {
           h: 'Buying a ticket',
@@ -460,6 +507,22 @@ export default {
             ]
           },
           note: { kind: 'warn', title: 'Latin America prefers the simple past', body: 'In much of Latin America, <em>hoy comí</em> is more common than <em>hoy he comido</em>. Both are understood everywhere. In Spain the perfect is the everyday form for today; use it and you will sound natural there.' }
+        },
+        {
+          h: 'Remembering and forgetting',
+          p: ['Two phrases that go naturally with the perfect: what you have forgotten, and what you remember. Both are built on a reflexive verb, so the pronoun changes with the person.'],
+          table: {
+            head: ['Spanish', 'English'],
+            rows: [
+              ['Me he olvidado.', 'I have forgotten.'],
+              ['Me he olvidado de las llaves.', 'I have forgotten the keys.'],
+              ['Me acuerdo.', 'I remember.'],
+              ['No me acuerdo.', 'I do not remember.'],
+              ['¿Te acuerdas de Ana?', 'Do you remember Ana?'],
+              ['No me acuerdo de su nombre.', 'I do not remember his name.']
+            ]
+          },
+          note: { kind: 'warn', title: 'acordarse takes de', body: '<em>Me acuerdo <strong>de</strong> Ana</em>, never <em>me acuerdo Ana</em>. And <em>olvidarse</em> takes <em>de</em> too: <em>me he olvidado de las llaves</em>. Both verbs need the pronoun: <em>me acuerdo</em>, <em>te acuerdas</em>, <em>se acuerda</em>.' }
         },
         {
           h: 'What have you done today?',

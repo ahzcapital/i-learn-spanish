@@ -631,6 +631,32 @@ export default {
           ]
         },
         {
+          h: 'Giving an opinion, agreeing, disagreeing',
+          p: ['Liking something is the beginning of a conversation. Saying what you think about it is the rest, and these are the phrases that do it. All of them sit on the present tense you already have.'],
+          table: {
+            head: ['Spanish', 'English', 'Note'],
+            rows: [
+              ['¿Qué te parece?', 'What do you think of it?', 'the standard question'],
+              ['Creo que sí. / Creo que no.', 'I think so. / I think not.', 'creo que + a statement'],
+              ['Creo que es muy caro.', 'I think it is very expensive.', ''],
+              ['Me parece bien.', 'It seems good to me.', 'softer than creo'],
+              ['Estoy de acuerdo.', 'I agree.', ''],
+              ['No estoy de acuerdo.', 'I do not agree.', ''],
+              ['Tienes razón.', 'You are right.', ''],
+              ['No sé.', 'I do not know.', ''],
+              ['A lo mejor. / Quizá.', 'Maybe. / Perhaps.', 'both take the indicative at this level'],
+              ['Claro. / Por supuesto.', 'Of course.', '']
+            ]
+          },
+          examples: [
+            ['¿Te gusta el cine? — Sí, me encanta. ¿Y a ti?', 'Do you like the cinema? — Yes, I love it. And you?'],
+            ['¿Qué te parece este restaurante? — Creo que es caro, pero me gusta.', 'What do you think of this restaurant? — I think it is expensive, but I like it.'],
+            ['Es muy bueno. — Tienes razón.', 'It is very good. — You are right.'],
+            ['No me gusta nada madrugar. — Estoy de acuerdo.', 'I hate getting up early. — I agree.']
+          ],
+          note: { kind: 'tip', title: 'Disagree without saying no', body: 'Spanish disagreement is usually softened: <em>creo que no</em>, <em>no estoy seguro</em>, <em>a lo mejor</em>, or a <em>pero</em> in the middle. A flat <em>no</em> is for facts, not opinions.' }
+        },
+        {
           h: 'A conversation about tastes',
           dialogue: [
             { who: 'Ana', es: '¿Te gusta la comida picante?', en: 'Do you like spicy food?' },

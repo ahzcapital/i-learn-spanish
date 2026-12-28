@@ -524,6 +524,27 @@ export default {
           ]
         },
         {
+          h: 'Wishes and congratulations',
+          p: ['The birthday lesson is the one place these belong, because a date is usually an occasion. Four phrases cover almost every one.'],
+          table: {
+            head: ['Spanish', 'English', 'When'],
+            rows: [
+              ['¡Feliz cumpleaños!', 'Happy birthday!', 'the day itself'],
+              ['¡Felicidades!', 'Congratulations!', 'birthdays, graduations, good news'],
+              ['¡Enhorabuena!', 'Congratulations!', 'a promotion, a wedding, a baby'],
+              ['Que cumplas muchos más.', 'Many happy returns.', 'after feliz cumpleaños'],
+              ['¡Que tengas un buen día!', 'Have a good day!', 'any occasion'],
+              ['¡Salud!', 'Cheers! / Bless you!', 'a toast, or a sneeze']
+            ]
+          },
+          examples: [
+            ['¡Feliz cumpleaños! Que cumplas muchos más.', 'Happy birthday! Many happy returns.'],
+            ['Mi cumpleaños es el veinte de septiembre. — ¡Felicidades!', 'My birthday is the twentieth of September. — Congratulations!'],
+            ['He aprobado el examen. — ¡Enhorabuena!', 'I passed the exam. — Congratulations!']
+          ],
+          note: { kind: 'tip', title: 'felicidades or enhorabuena', body: 'Both mean congratulations. <em>Felicidades</em> is the everyday one and covers birthdays and Christmas; <em>enhorabuena</em> is for an achievement. Using <em>felicidades</em> for a promotion is fine; using <em>enhorabuena</em> for a birthday sounds slightly formal but is not wrong.' }
+        },
+        {
           h: 'Birthdays',
           dialogue: [
             { who: 'Ana', es: '¿Cuándo es tu cumpleaños?', en: 'When is your birthday?' },

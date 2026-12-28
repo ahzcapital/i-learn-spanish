@@ -10,7 +10,6 @@ export const lesson28 = {
     'Handle a pharmacy, and ask for a doctor'
   ],
   video: { id: 'b8l7ThHka2Q', title: 'Spanish Health Vocabulary for Total Beginners', channel: 'The Language Tutor - Spanish', len: '12 min' },
-  video2: { id: 'mEi2ec4uxeA', title: 'Me duele, me duelen', channel: 'Teacher Catalina', len: '8 min' },
   sections: [
     {
       h: 'The body',
