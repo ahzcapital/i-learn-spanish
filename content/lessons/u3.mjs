@@ -1,3 +1,5 @@
+import { lesson27 } from './lesson27.mjs';
+
 export default {
   n: 3,
   name: 'The present tense',
@@ -686,6 +688,7 @@ export default {
         { q: 'Type: <em>I do not like football at all</em>:', a: ['no me gusta nada el fútbol', 'no me gusta el fútbol nada', 'no me gusta nada el futbol'], e: 'No me gusta nada el fútbol.' }
       ],
       speak: 'Say five things you like, three you do not like, and two you love, then react to each one as if a friend had said it: <em>a mí también</em> or <em>a mí tampoco</em>.'
-    }
+    },
+    lesson27
   ]
 };

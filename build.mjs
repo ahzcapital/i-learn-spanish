@@ -21,6 +21,7 @@ units.forEach((u) => u.lessons.forEach((l, i) => {
   l.unit = u;
   l.indexInUnit = i + 1;
   l.n = lessons.length + 1;
+  l.pos = l.n;
   lessons.push(l);
 }));
 const TOTAL = lessons.length;
@@ -303,7 +304,7 @@ function unitBlock(u) {
   </div>
   <ul class="lessons">
     ${u.lessons.map((l) => `<li data-lesson-slug="${l.slug}"><a href="/lesson/${l.slug}/">
-      <span class="ln">${l.slug}</span>
+      <span class="ln">${String(l.pos).padStart(2, '0')}</span>
       <span class="lt">${l.title}<em>${l.es}</em></span>
       <span class="lm">${l.mins} min</span>
     </a></li>`).join('\n    ')}
@@ -327,7 +328,7 @@ function lessonPage(l) {
     <nav class="crumbs" aria-label="Breadcrumb">
       <a href="/">Course</a><span aria-hidden="true">/</span>
       <a href="/#unit-${l.unit.n}">Unit ${l.unit.n}: ${l.unit.name}</a><span aria-hidden="true">/</span>
-      <span>Lesson ${l.slug}</span>
+      <span>Lesson ${l.pos}</span>
     </nav>
     <h1>${l.title}</h1>
     <p class="es">${l.es}</p>
@@ -381,8 +382,8 @@ function lessonPage(l) {
       </div>
 
       <div class="pager">
-        ${prev ? `<a href="/lesson/${prev.slug}/"><span>← Lesson ${prev.slug}</span>${prev.title}</a>` : `<a href="/"><span>← Back</span>Course home</a>`}
-        ${next ? `<a href="/lesson/${next.slug}/" style="text-align:right"><span>Lesson ${next.slug} →</span>${next.title}</a>` : `<a href="/test/" style="text-align:right"><span>Next →</span>The A1 practice test</a>`}
+        ${prev ? `<a href="/lesson/${prev.slug}/"><span>← Lesson ${prev.pos}</span>${prev.title}</a>` : `<a href="/"><span>← Back</span>Course home</a>`}
+        ${next ? `<a href="/lesson/${next.slug}/" style="text-align:right"><span>Lesson ${next.pos} →</span>${next.title}</a>` : `<a href="/test/" style="text-align:right"><span>Next →</span>The A1 practice test</a>`}
       </div>
     </div>
 
