@@ -1,12 +1,12 @@
 import fs from 'node:fs';
 const UA = 'Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/120.0 Safari/537.36';
-const dir = 'content/lessons';
+const dirs = ['content/lessons', 'content/review'];
 const found = [];
-for (const f of fs.readdirSync(dir).sort()) {
+for (const dir of dirs) for (const f of fs.readdirSync(dir).sort()) {
   const src = fs.readFileSync(dir + '/' + f, 'utf8');
-  const lessonBlocks = src.split(/slug: '/).slice(1);
+  const lessonBlocks = dir.includes('review') ? [src] : src.split(/slug: '/).slice(1);
   for (const b of lessonBlocks) {
-    const slug = b.slice(0, 2);
+    const slug = dir.includes('review') ? f.replace('.mjs', '') : b.slice(0, 2);
     const re = /video2?: \{ id: '([^']+)', title: '([^']*)', channel: '([^']*)'/g;
     let m;
     while ((m = re.exec(b))) found.push({ slug, id: m[1], title: m[2], channel: m[3] });

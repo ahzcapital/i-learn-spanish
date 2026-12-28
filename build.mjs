@@ -2,6 +2,8 @@ import fs from 'node:fs';
 import path from 'node:path';
 import { units, site } from './content/course.mjs';
 import { testSections } from './content/test.mjs';
+import { practice } from './content/practice/index.mjs';
+import { reviews } from './content/review/index.mjs';
 
 const OUT = 'dist';
 const WORDS = { 1: 'One', 2: 'Two', 3: 'Three', 4: 'Four', 5: 'Five', 6: 'Six', 7: 'Seven', 8: 'Eight' };
@@ -16,6 +18,9 @@ const slugify = (s) => String(s).toLowerCase()
   .normalize('NFD').replace(/[\u0300-\u036f]/g, '')
   .replace(/[^a-z0-9]+/g, '-').replace(/^-|-$/g, '');
 
+/* A review lesson closes its unit, if one exists for that unit. */
+units.forEach((u) => { if (reviews[u.n]) u.lessons.push(reviews[u.n]); });
+
 const lessons = [];
 units.forEach((u) => u.lessons.forEach((l, i) => {
   l.unit = u;
@@ -24,6 +29,9 @@ units.forEach((u) => u.lessons.forEach((l, i) => {
   l.pos = l.n;
   lessons.push(l);
 }));
+/* Extra drill merged in from content/practice/. */
+for (const l of lessons) if (practice[l.slug]?.length) l.ex = [...(l.ex || []), ...practice[l.slug]];
+
 const TOTAL = lessons.length;
 const bySlug = Object.fromEntries(lessons.map((l) => [l.slug, l]));
 
@@ -479,7 +487,7 @@ function grammarPage() {
   <p class="lede">The rules from every lesson, compressed to the lines worth remembering. Each one links back to the lesson that explains it properly.</p>
   ${units.map((u) => `<div style="margin:34px 0 0">
     <h2 style="font-size:1.3rem;margin-bottom:12px">Unit ${u.n} · ${u.name}</h2>
-    ${u.lessons.map((l) => `<div class="grammar-item" style="border-left:6px solid var(${COLORS[u.color] || '--red'})">
+    ${u.lessons.filter((l) => l.key && l.key.length).map((l) => `<div class="grammar-item" style="border-left:6px solid var(${COLORS[u.color] || '--red'})">
       <h3><a href="/lesson/${l.slug}/">${l.slug} · ${l.title}</a></h3>
       <ul>${l.key.map((k) => `<li>${k}</li>`).join('')}</ul>
     </div>`).join('\n    ')}
