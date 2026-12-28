@@ -266,7 +266,7 @@ export default {
         { q: 'Complete: ___ una pastilla cada ocho horas. (tomar, usted)', opts: ['Tome', 'Toma', 'Tomas', 'Tomen'], a: 0 },
         { q: 'Which is wrong?', opts: ['No hablas en clase.', 'No hables en clase.', 'No comas eso.', 'No vayas allí.'], a: 0 },
         { q: 'Type: <em>Do not go</em> (tú):', a: ['no vayas'] },
-        { q: 'Complete: ___ aquí, por favor. (esperar, ustedes)', opts: ['Esperen', 'Esperan', 'Esperen? no', 'Espera'], a: 0 },
+        { q: 'Complete: ___ aquí, por favor. (esperar, ustedes)', opts: ['Esperen', 'Esperan', 'Espero', 'Espera'], a: 0 },
         { q: 'Which do you use with a stranger in the street?', opts: ['usted', 'tú', 'vosotros', 'vos'], a: 0 },
         { q: 'Complete: No ___ así. (ser, tú)', opts: ['seas', 'eres', 'sé', 'sea'], a: 0 }
       ],
@@ -377,9 +377,9 @@ export default {
       ex: [
         { q: 'Where does the pronoun go with an affirmative command?', opts: ['attached to the end', 'before the verb', 'either way', 'after the subject'], a: 0 },
         { q: 'Where does the pronoun go with a negative command?', opts: ['before the verb', 'attached to the end', 'either way', 'at the end of the sentence'], a: 0 },
-        { q: 'Which is correct?', opts: ['Cómpralo.', 'Compralo.', 'Lo compra.', 'Cómpralo? no'], a: 0 },
+        { q: 'Which is correct?', opts: ['Cómpralo.', 'Compralo.', 'Lo compra.', 'Lo cómpralo.'], a: 0 },
         { q: 'Which is correct?', opts: ['No lo compres.', 'No cómpralo.', 'No compreslo.', 'Lo no compres.'], a: 0 },
-        { q: 'Which is correct?', opts: ['Dámelo.', 'Dame lo.', 'Me lo da.', 'Dámelo? no'], a: 0 },
+        { q: 'Which is correct?', opts: ['Dámelo.', 'Dame lo.', 'Me lo da.', 'Dame lo'], a: 0 },
         { q: 'Which command needs no accent when the pronoun is added?', opts: ['haz → hazlo', 'compra → cómpralo', 'di → dímelo', 'levanta → levántate'], a: 0 },
         { q: 'Complete: ___ la sal, por favor. (pasar + me)', opts: ['Pásame', 'Pasame', 'Me pasa', 'Pasa me'], a: 0 },
         { q: 'Complete: No ___ digas a nadie. (se lo)', opts: ['se lo', 'lo se', 'selo', 'se'], a: 0, e: 'Two pronouns: se lo, in that order, before a negative command.' },
@@ -392,9 +392,9 @@ export default {
         { q: 'Complete: ___ en la esquina. (dejar + me)', opts: ['Déjame', 'Dejame', 'Me deja', 'Deja me'], a: 0 },
         { q: 'Type: <em>Do not tell me</em>:', a: ['no me lo digas', 'no me digas'] },
         { q: 'Which pronoun comes first when there are two?', opts: ['the indirect one', 'the direct one', 'either', 'the reflexive only'], a: 0 },
-        { q: 'Complete: ___ cómodo. (ponerse, tú)', opts: ['Ponte', 'Pónte', 'Te pon', 'Ponte? no'], a: 0 },
+        { q: 'Complete: ___ cómodo. (ponerse, tú)', opts: ['Ponte', 'Pónte', 'Te pon', 'Te pones'], a: 0 },
         { q: 'Type: <em>Do it</em>:', a: ['hazlo'] },
-        { q: 'Which means <em>follow me</em>?', opts: ['sígueme', 'me sigue', 'sigue me', 'sígueme? no'], a: 0 }
+        { q: 'Which means <em>follow me</em>?', opts: ['sígueme', 'me sigue', 'sigue me', 'Seguirme'], a: 0 }
       ],
       speak: 'Give someone five instructions for a recipe out loud, with the pronoun attached where it belongs: cut it, add it, put it in the oven, do not salt it, taste it. Then say the five again as negatives, and put the pronoun in its other place.'
     }

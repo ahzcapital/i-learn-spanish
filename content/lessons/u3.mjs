@@ -552,7 +552,7 @@ export default {
       ex: [
         { q: 'Complete: Yo ___ al trabajo en metro. (ir)', opts: ['voy', 'vas', 'va', 'vamos'], a: 0, e: 'Ir is irregular: yo voy.' },
         { q: 'Complete: ¿___ venir? (do you want)', opts: ['Quieres', 'Quiere', 'Quiero', 'Querer'], a: 0, e: 'Tú quieres.' },
-        { q: 'Which is correct?', opts: ['Quiero aprendo español.', 'Quiero aprender español.', 'Quiero aprendiendo español.', 'Quiero aprender español? no'], a: 1, e: 'The second verb stays in the infinitive.' },
+        { q: 'Which is correct?', opts: ['Quiero aprendo español.', 'Quiero aprender español.', 'Quiero aprendiendo español.', 'Quiero a aprender español.'], a: 1, e: 'The second verb stays in the infinitive.' },
         { q: 'Complete: No ___ ir hoy. (I cannot)', opts: ['puedo', 'puedes', 'puede', 'podemos'], a: 0, e: 'Yo puedo.' },
         { q: 'Type: <em>We are going to the cinema</em>:', a: ['vamos al cine'], e: 'Vamos al cine: a + el = al.' },
         { q: 'Which verb is used for the weather?', opts: ['ser', 'estar', 'hacer', 'tener'], a: 2, e: 'Hace frío, hace calor, hace sol.' },
