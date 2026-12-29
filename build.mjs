@@ -7,6 +7,7 @@ import { questions as placementQs } from './content/placement.mjs';
 import { a2units } from './content/a2/course.mjs';
 import { a2TestSections } from './content/a2/test.mjs';
 import { reviews } from './content/review/index.mjs';
+import { balanceAnswerPositions } from './answer-order.mjs';
 
 const OUT = 'dist';
 const WORDS = { 1: 'One', 2: 'Two', 3: 'Three', 4: 'Four', 5: 'Five', 6: 'Six', 7: 'Seven', 8: 'Eight' };
@@ -38,6 +39,16 @@ for (const l of lessons) if (practice[l.slug]?.length) l.ex = [...(l.ex || []), 
 
 const TOTAL = lessons.length;
 const bySlug = Object.fromEntries(lessons.map((l) => [l.slug, l]));
+
+/* Where the right answer sits. Every item was written with the right answer in
+   the first slot, so the key was the same in every quiz. answer-order.mjs moves
+   it, at build time and per quiz unit, so the position is fixed between deploys
+   and neither a whole level nor a single lesson shows a run of the same letter.
+   Content is untouched: same questions, same options, same explanations.
+   `node audit-answers.mjs` prints the result. */
+for (const l of lessons) if (l.ex) balanceAnswerPositions(l.ex, `es|a1|${l.slug}`);
+for (const s of testSections) balanceAnswerPositions(s.questions, `es|a1|test|${s.title}`);
+balanceAnswerPositions(placementQs, 'es|placement');
 
 const uniqueVocab = (() => {
   const seen = new Set();
@@ -745,6 +756,10 @@ a2units.forEach((u) => u.lessons.forEach((l, i) => {
   a2Lessons.push(l);
 }));
 const A2TOTAL = a2Lessons.length;
+
+/* The same, for A2. */
+for (const l of a2Lessons) if (l.ex) balanceAnswerPositions(l.ex, `es|a2|${l.slug}`);
+for (const s of a2TestSections) if (s.questions) balanceAnswerPositions(s.questions, `es|a2|test|${s.title}`);
 const a2ctx = { list: a2Lessons, total: A2TOTAL, prefix: '/a2', level: 'A2', noTest: false, noindex: false, simple: true };
 
 function a2Home() {

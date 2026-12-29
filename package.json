@@ -3,6 +3,6 @@
   "version": "1.0.0",
   "private": true,
   "description": "I Learn Spanish — a complete CEFR A1 Spanish course taught in English.",
-  "scripts": { "build": "node build.mjs" },
+  "scripts": { "build": "node build.mjs", "audit": "node audit-answers.mjs" },
   "engines": { "node": "22.x" }
 }
