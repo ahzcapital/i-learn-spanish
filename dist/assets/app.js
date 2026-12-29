@@ -27,8 +27,14 @@
   /* ---------- progress ---------- */
   function paintProgress() {
     var done = readDone();
+    var punch = document.querySelectorAll('.punch i');
+    /* On a course page, count only the lessons of that course, so A1 and A2
+       progress do not add up against one denominator. */
+    var scoped = [];
+    for (var p = 0; p < punch.length; p++) scoped.push(punch[p].getAttribute('data-slug'));
+    var n = scoped.length ? done.filter(function (s) { return scoped.indexOf(s) > -1; }).length : done.length;
     var count = document.querySelectorAll('[data-count]');
-    for (var i = 0; i < count.length; i++) count[i].textContent = String(done.length);
+    for (var i = 0; i < count.length; i++) count[i].textContent = String(n);
 
     var rows = document.querySelectorAll('[data-lesson-slug]');
     for (var j = 0; j < rows.length; j++) {

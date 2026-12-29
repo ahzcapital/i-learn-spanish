@@ -46,10 +46,10 @@ const uniqueVocab = (() => {
 })();
 
 /* ---------------- shell ---------------- */
-function page({ title, description, body, bodyClass = '', unit, canonical, jsonld, simple = false, noindex = false }) {
+function page({ title, description, body, bodyClass = '', unit, canonical, jsonld, simple = false, noindex = false, total = TOTAL }) {
   const u = unit ? `--unit:var(${COLORS[unit.color] || '--red'});--unit-tint:${unit.tint || 'rgba(201,60,28,.13)'};` : '';
   return `<!doctype html>
-<html lang="en" data-total="${TOTAL}">
+<html lang="en" data-total="${total}">
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
@@ -87,7 +87,7 @@ function header(simple) {
       <span>I Learn <b>Spanish</b></span>
     </a>
     <nav class="nav" aria-label="Main">
-      ${simple ? '<a href="/start/">Placement</a><a href="/a1/">A1 course</a>' : `<a href="/#course">Course</a>`}
+      ${simple ? '<a href="/start/">Placement</a><a href="/a1/">A1 course</a><a href="/a2/">A2 course</a>' : `<a href="/#course">Course</a>`}
       ${simple ? '' : `<a href="/vocabulary/">Vocabulary</a>
       <a href="/grammar/" class="hide-sm">Grammar</a>
       <a href="/test/">A1 test</a>
@@ -359,7 +359,7 @@ function lessonPage(l, ctx = {}) {
 <div class="wrap">
   <div class="lesson-head">
     <nav class="crumbs" aria-label="Breadcrumb">
-      <a href="/">Course</a><span aria-hidden="true">/</span>
+      <a href="${prefix === '/a1' ? '/' : prefix + '/'}">${prefix === '/a1' ? 'Course' : 'A2 course'}</a><span aria-hidden="true">/</span>
       <a href="${prefix}/#unit-${l.unit.n}">Unit ${l.unit.n}: ${l.unit.name}</a><span aria-hidden="true">/</span>
       <span>Lesson ${l.pos}</span>
     </nav>
@@ -416,7 +416,7 @@ function lessonPage(l, ctx = {}) {
 
       <div class="pager">
         ${prev ? `<a href="${prefix}/lesson/${prev.slug}/"><span>← Lesson ${prev.pos}</span>${prev.title}</a>` : `<a href="${prefix}/"><span>← Back</span>Course home</a>`}
-        ${next ? `<a href="${prefix}/lesson/${next.slug}/" style="text-align:right"><span>Lesson ${next.pos} →</span>${next.title}</a>` : (ctx.noTest ? `<a href="${prefix}/" style="text-align:right"><span>Back</span>Course home</a>` : `<a href="${prefix}/test/" style="text-align:right"><span>Next →</span>The A1 practice test</a>`)}
+        ${next ? `<a href="${prefix}/lesson/${next.slug}/" style="text-align:right"><span>Lesson ${next.pos} →</span>${next.title}</a>` : (ctx.noTest ? `<a href="${prefix}/" style="text-align:right"><span>Back</span>Course home</a>` : `<a href="${prefix}/test/" style="text-align:right"><span>Next →</span>The ${ctx.level} practice test</a>`)}
       </div>
     </div>
 
@@ -424,9 +424,9 @@ function lessonPage(l, ctx = {}) {
       ${ctx.noindex ? '' : `<div class="side-card punch-card">
         <h3>Your progress</h3>
         <div class="punch">
-          ${lessons.map((x) => `<i data-slug="${x.slug}" class="${x.slug === l.slug ? 'now' : ''}" title="Lesson ${x.slug}"></i>`).join('')}
+          ${(ctx.list || lessons).map((x) => `<i data-slug="${x.slug}" class="${x.slug === l.slug ? 'now' : ''}" title="Lesson ${x.slug}"></i>`).join('')}
         </div>
-        <p class="small" style="margin:0 0 10px"><span data-count>0</span> of ${TOTAL} done</p>
+        <p class="small" style="margin:0 0 10px"><span data-count>0</span> of ${ctx.total || TOTAL} done</p>
         <button class="btn btn--sm btn--block done-btn" id="mark-done" data-slug="${l.slug}" aria-pressed="false">Mark this lesson done</button>
       </div>`}
       <div class="side-card">
@@ -445,12 +445,13 @@ function lessonPage(l, ctx = {}) {
 
   return page({
     title: `${l.title} — I Learn Spanish ${ctx.level || 'A1'}, lesson ${l.n}`,
-    description: `${l.es}. ${l.can[0]}. A1 Spanish lesson explained in English, with video and practice.`,
+    description: `${l.es}. ${l.can[0]}. ${ctx.level || 'A1'} Spanish lesson explained in English, with video and practice.`,
     body,
     unit: l.unit,
     canonical: `${prefix}/lesson/${l.slug}/`,
     noindex: !!ctx.noindex,
-    simple: !!ctx.simple
+    simple: !!ctx.simple,
+    total: ctx.total || TOTAL
   });
 }
 
@@ -608,10 +609,8 @@ function picker() {
   const levels = [
     { code: 'A1', name: 'Beginner', live: true, color: '--red', tint: 'rgba(201,60,28,.13)',
       blurb: 'Sounds and spelling, greetings and introductions, the present tense, the past week, food and shopping, the city and travel. The whole of CEFR A1, in ' + TOTAL + ' lessons, with a review lesson after every unit and a practice test at the end.' },
-    { code: 'A2', name: 'Elementary', live: false, color: '--gold', tint: 'rgba(240,169,59,.16)',
-      blurb: a2units.length >= A2_UNITS_PLANNED
-        ? 'The story past, the imperfect and the contrast, the imperative, comparison, the future and conditional, relatives and por and para. All ' + A2_UNITS_PLANNED + ' units written; the practice test is next, and the level opens when it is done.'
-        : 'The story past, the imperfect and the contrast between them, the full imperative, comparison, the future. Being written now: ' + a2units.length + ' of ' + A2_UNITS_PLANNED + ' units written.' },
+    { code: 'A2', name: 'Elementary', live: true, href: '/a2/', color: '--gold', tint: 'rgba(240,169,59,.16)',
+      blurb: 'The story past and the imperfect, and the contrast that takes most learners years, the imperative, comparison, the future and conditional, relatives, por and para, and how to complain politely. All ' + A2_UNITS_PLANNED + ' units, ' + A2TOTAL + ' lessons, and a practice test at the end.' },
     { code: 'B1', name: 'Intermediate', live: false, color: '--green', tint: 'rgba(42,101,83,.12)',
       blurb: 'The subjunctive, the compound tenses, reported speech, and the longer functions: arguing a point, narrating at length, explaining a problem.' },
     { code: 'B2', name: 'Upper intermediate', live: false, color: '--blue', tint: 'rgba(43,86,127,.12)',
@@ -636,7 +635,7 @@ function picker() {
     <div class="section-head">
       <div>
         <h2 style="margin:0">The four levels</h2>
-        <p>A1 is live and complete. A2 is being written now. B1 and B2 follow it.</p>
+        <p>A1 and A2 are live and complete. B1 is being written next, then B2.</p>
       </div>
     </div>
     <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(232px,1fr));gap:16px">
@@ -647,7 +646,7 @@ function picker() {
         </div>
         <div style="font-weight:600;margin-bottom:6px">${l.name}</div>
         <p style="margin:0 0 12px;font-size:.9rem;color:var(--ink-50)">${l.blurb}</p>
-        ${l.live ? `<a class="btn btn--sm" href="${P}/">Start ${l.code} →</a>` : `<span class="small" style="color:var(--ink-50)">Not open yet</span>`}
+        ${l.live ? `<a class="btn btn--sm" href="${l.href || P + '/'}">Start ${l.code} →</a>` : `<span class="small" style="color:var(--ink-50)">Not open yet</span>`}
       </div>`).join('\n      ')}
     </div>
   </div>
@@ -746,30 +745,32 @@ a2units.forEach((u) => u.lessons.forEach((l, i) => {
   a2Lessons.push(l);
 }));
 const A2TOTAL = a2Lessons.length;
-const a2ctx = { list: a2Lessons, total: A2TOTAL, prefix: '/a2', level: 'A2', noTest: true, noindex: true, simple: true };
+const a2ctx = { list: a2Lessons, total: A2TOTAL, prefix: '/a2', level: 'A2', noTest: false, noindex: false, simple: true };
 
 function a2Home() {
   const body = `<main id="main">
 <div class="wrap" style="padding:40px 22px 70px;max-width:860px">
-  <p class="kicker" style="--unit:var(--gold)">CEFR A2 · in build</p>
-  <h1 style="font-size:clamp(2rem,4.5vw,3rem);margin-bottom:10px">A2 is being written</h1>
-  <p class="lede">${a2units.length} of ${A2_UNITS_PLANNED} units written, ${A2TOTAL} lessons so far. The level opens on the picker when all ${A2_UNITS_PLANNED} units are done, not before: a course half written is worse than no course.</p>
+  <p class="kicker" style="--unit:var(--gold)">CEFR A2 · ${A2TOTAL} lessons · taught in English</p>
+  <h1 style="font-size:clamp(2rem,4.5vw,3rem);margin-bottom:10px">Spanish, further.</h1>
+  <p class="lede">A complete A2 course: the story past and the imperfect and the contrast that takes most learners years, the imperative, comparison, the future and the conditional, relatives, por and para, and how to complain politely. All ${A2_UNITS_PLANNED} units, ${A2TOTAL} lessons, twenty exercises each, every point explained in English.</p>
+  <p style="margin:20px 0 0;display:flex;gap:10px;flex-wrap:wrap"><a class="btn" href="/a2/lesson/${a2Lessons[0].slug}/">Start with lesson 1 →</a><a class="btn btn--ghost" href="/a2/test/">Take the A2 test →</a></p>
   ${a2units.map((u) => `<div style="margin:30px 0 0">
     <h2 style="font-size:1.2rem;margin-bottom:10px">Unit ${u.n} · ${u.name}</h2>
     <ul class="lessons">
-      ${u.lessons.map((l) => `<li><a href="/a2/lesson/${l.slug}/"><span class="ln">${l.slug}</span><span class="lt">${l.title}<em>${l.es}</em></span><span class="lm">${l.mins} min</span></a></li>`).join('\n      ')}
+      ${u.lessons.map((l) => `<li><a href="/a2/lesson/${l.slug}/"><span class="ln">${String(l.n).padStart(2, '0')}</span><span class="lt">${l.title}<em>${l.es}</em></span><span class="lm">${l.mins} min</span></a></li>`).join('\n      ')}
     </ul>
   </div>`).join('\n  ')}
   <p class="small" style="margin-top:30px"><a href="/">← Back to the levels</a></p>
 </div>
 </main>`;
   return page({
-    title: 'A2 — in build — I Learn Spanish',
-    description: 'The A2 Spanish course is being written. Unit 1 is live for review.',
+    title: 'Spanish A2 course — ' + A2TOTAL + ' lessons, complete',
+    description: 'The complete CEFR A2 Spanish course, taught in English: the two pasts and their contrast, the imperative, comparison, the future and conditional, relatives, por and para, and a practice test.',
     body,
+    unit: { color: 'gold', tint: 'rgba(240,169,59,.16)' },
     simple: true,
     canonical: '/a2/',
-    noindex: true
+    total: A2TOTAL
   });
 }
 
@@ -843,7 +844,8 @@ function a2TestPage() {
     body,
     unit: { color: 'green', tint: 'rgba(42,101,83,.12)' },
     canonical: '/a2/test/',
-    noindex: true,
+    noindex: false,
+    total: A2TOTAL,
     simple: true
   });
 }
