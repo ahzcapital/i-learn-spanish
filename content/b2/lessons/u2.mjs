@@ -235,7 +235,7 @@ export default {
         'Tell an action from a result',
         'Recognise where Spanish avoids the passive entirely'
       ],
-      video: { id: 'KWARA36e140', title: 'The Spanish Active Voice and Passive Voice', channel: 'LightSpeed Spanish', len: '10 min' },
+    video: { id: 'Tq8LwE8MS3k', title: "Using PAST PARTICIPLES as ADJECTIVES in Spanish", channel: "MaestroKaplan", len: '12 min' },
       sections: [
         {
           h: 'The full passive: ser plus participle plus por',
