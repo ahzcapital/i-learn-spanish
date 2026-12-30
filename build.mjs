@@ -803,6 +803,9 @@ b1units.forEach((u) => u.lessons.forEach((l, i) => {
   b1Lessons.push(l);
 }));
 const B1TOTAL = b1Lessons.length;
+
+/* The same, for B1. */
+for (const l of b1Lessons) if (l.ex) balanceAnswerPositions(l.ex, `es|b1|${l.slug}`);
 const b1ctx = { list: b1Lessons, total: B1TOTAL, prefix: '/b1', level: 'B1', noTest: true, noindex: true, simple: true };
 
 function b1Home() {
