@@ -625,7 +625,9 @@ function picker() {
     { code: 'A2', name: 'Elementary', live: true, href: '/a2/', color: '--gold', tint: 'rgba(240,169,59,.16)',
       blurb: 'The story past and the imperfect, and the contrast that takes most learners years, the imperative, comparison, the future and conditional, relatives, por and para, and how to complain politely. All ' + A2_UNITS_PLANNED + ' units, ' + A2TOTAL + ' lessons, and a practice test at the end.' },
     { code: 'B1', name: 'Intermediate', live: false, color: '--green', tint: 'rgba(42,101,83,.12)',
-      blurb: 'The subjunctive, the compound tenses, reported speech, and the longer functions: arguing a point, narrating at length, explaining a problem. Being written now: ' + b1units.length + ' of ' + B1_UNITS_PLANNED + ' units written.' },
+      blurb: (b1units.length >= B1_UNITS_PLANNED
+        ? 'The subjunctive in full, the compound tenses, reported speech, relatives and connectors, and the functions: narrating at length, advising, complaining, and the formal email. All ' + B1_UNITS_PLANNED + ' units and the practice test are written; the level opens after the final check.'
+        : 'The subjunctive, the compound tenses, reported speech, and the longer functions: arguing a point, narrating at length, explaining a problem. Being written now: ' + b1units.length + ' of ' + B1_UNITS_PLANNED + ' units written.') },
     { code: 'B2', name: 'Upper intermediate', live: false, color: '--blue', tint: 'rgba(43,86,127,.12)',
       blurb: 'Nuance and register: the whole subjunctive system, passive and impersonal constructions, and writing that sounds like a person rather than a textbook.' }
   ];
