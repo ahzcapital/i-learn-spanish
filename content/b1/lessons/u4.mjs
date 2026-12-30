@@ -260,7 +260,7 @@ export default {
         'Use si + imperfect subjunctive + conditional for an imagined one',
         'Recognise si + pluperfect subjunctive + conditional perfect'
       ],
-      video: { id: 'sGAQCNci4Sc', title: 'Spanish Second Conditional Made Easy | 80 Real-Life Examples with English Translation', channel: 'Estoy Aprendiendo', len: '18 min' },
+    video: { id: 'fupPgk33AiA', title: "Spanish Bite - Conditional -IR verbs", channel: "Señor Jordan", len: '12 min' },
       sections: [
         {
           h: 'Three sentences, three degrees of reality',
