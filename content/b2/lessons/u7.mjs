@@ -17,7 +17,7 @@ export default {
         'Move between vosotros and ustedes',
         'Switch register mid-conversation without offence'
       ],
-      video: { id: '-S7TBbADHYA', title: "The Formal and Informal You in Spanish || ¿Tú, usted or vos?", channel: "Why Not Spanish?", len: '12 min' },
+      video: { id: 'HDiXD7X_jeU', title: "Usted (Formal) Commands", channel: "Janice Rodriguez", len: '12 min' },
       sections: [
         {
           h: 'The three systems',

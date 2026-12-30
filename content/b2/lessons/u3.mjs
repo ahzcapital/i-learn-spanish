@@ -256,7 +256,7 @@ export default {
         'Keep the tense on the auxiliary, not the infinitive',
         'Choose the periphrasis that carries the right attitude'
       ],
-      video: { id: 'K0qZbsvqanI', title: 'How to Use ACABAR and ACABAR DE in Spanish', channel: 'Learn Spanish with Juan', len: '10 min' },
+      video: { id: 'Jg2rIhM1AJQ', title: "Spanish Verbal Periphrasis With Infinitive | Spanish Grammar", channel: "Learning Zone Languages", len: '12 min' },
       sections: [
         {
           h: 'Two verbs, one meaning',
