@@ -242,7 +242,7 @@ export default {
         { q: 'Complete: A las diez ya me ___ (acostar, yo).', opts: ['habré acostado', 'he acostado', 'acostaré', 'habría acostado'], a: 0, e: 'Habré acostado.' },
         { q: 'Complete: ___ cerrado el restaurante a esta hora. (ellos)', opts: ['Habrán', 'Habrían', 'Han', 'Habían'], a: 0, e: 'Habrán cerrado, a guess.' },
         { q: 'Complete: Me ___ (gustar) verte, pero no pude.', opts: ['habría gustado', 'habrá gustado', 'ha gustado', 'había gustado'], a: 0, e: 'Habría gustado.' },
-        { q: 'Which sentence is wrong?', opts: ['Habría ido si me hubieras llamado.', 'Habría ido si me habrías llamado.', 'Habría ido, pero no me llamaste.', 'Si me hubieras llamado, habría ido.'], a: 0, e: 'The si clause takes hubiera, not habría.' },
+        { q: 'Which sentence is wrong?', opts: ['Habría ido si me habrías llamado.', 'Habría ido si me hubieras llamado.', 'Habría ido, pero no me llamaste.', 'Si me hubieras llamado, habría ido.'], a: 0, e: 'The si clause takes hubiera, not habría.' },
         { q: 'Complete: En 2030 ___ (cambiar, nosotros) de casa dos veces.', opts: ['habremos cambiado', 'hemos cambiado', 'cambiaremos', 'habríamos cambiado'], a: 0, e: 'Habremos cambiado.' },
         { q: 'Complete: No ___ (decir, yo) nada si hubiera sabido la verdad.', opts: ['habría dicho', 'habré dicho', 'he dicho', 'había dicho'], a: 0, e: 'Habría dicho.' },
         { q: 'What does the future perfect add to the future?', opts: ['a deadline: done by then', 'politeness', 'a past meaning', 'a command'], a: 0, e: 'It places the action before a future moment.' }
