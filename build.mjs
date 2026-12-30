@@ -6,6 +6,7 @@ import { practice } from './content/practice/index.mjs';
 import { questions as placementQs } from './content/placement.mjs';
 import { a2units } from './content/a2/course.mjs';
 import { a2TestSections } from './content/a2/test.mjs';
+import { b1units } from './content/b1/course.mjs';
 import { reviews } from './content/review/index.mjs';
 import { balanceAnswerPositions } from './answer-order.mjs';
 
@@ -370,7 +371,7 @@ function lessonPage(l, ctx = {}) {
 <div class="wrap">
   <div class="lesson-head">
     <nav class="crumbs" aria-label="Breadcrumb">
-      <a href="${prefix === '/a1' ? '/' : prefix + '/'}">${prefix === '/a1' ? 'Course' : 'A2 course'}</a><span aria-hidden="true">/</span>
+      <a href="${prefix === '/a1' ? '/' : prefix + '/'}">${prefix === '/a1' ? 'Course' : (ctx.level || 'A2') + ' course'}</a><span aria-hidden="true">/</span>
       <a href="${prefix}/#unit-${l.unit.n}">Unit ${l.unit.n}: ${l.unit.name}</a><span aria-hidden="true">/</span>
       <span>Lesson ${l.pos}</span>
     </nav>
@@ -623,7 +624,7 @@ function picker() {
     { code: 'A2', name: 'Elementary', live: true, href: '/a2/', color: '--gold', tint: 'rgba(240,169,59,.16)',
       blurb: 'The story past and the imperfect, and the contrast that takes most learners years, the imperative, comparison, the future and conditional, relatives, por and para, and how to complain politely. All ' + A2_UNITS_PLANNED + ' units, ' + A2TOTAL + ' lessons, and a practice test at the end.' },
     { code: 'B1', name: 'Intermediate', live: false, color: '--green', tint: 'rgba(42,101,83,.12)',
-      blurb: 'The subjunctive, the compound tenses, reported speech, and the longer functions: arguing a point, narrating at length, explaining a problem.' },
+      blurb: 'The subjunctive, the compound tenses, reported speech, and the longer functions: arguing a point, narrating at length, explaining a problem. Being written now: ' + b1units.length + ' of ' + B1_UNITS_PLANNED + ' units written.' },
     { code: 'B2', name: 'Upper intermediate', live: false, color: '--blue', tint: 'rgba(43,86,127,.12)',
       blurb: 'Nuance and register: the whole subjunctive system, passive and impersonal constructions, and writing that sounds like a person rather than a textbook.' }
   ];
@@ -790,6 +791,45 @@ function a2Home() {
 }
 
 
+
+/* ---------------- B1 (in build) ---------------- */
+const B1_UNITS_PLANNED = 7;
+const b1Lessons = [];
+b1units.forEach((u) => u.lessons.forEach((l, i) => {
+  l.unit = u;
+  l.indexInUnit = i + 1;
+  l.n = b1Lessons.length + 1;
+  l.pos = l.n;
+  b1Lessons.push(l);
+}));
+const B1TOTAL = b1Lessons.length;
+const b1ctx = { list: b1Lessons, total: B1TOTAL, prefix: '/b1', level: 'B1', noTest: true, noindex: true, simple: true };
+
+function b1Home() {
+  const body = `<main id="main">
+<div class="wrap" style="padding:40px 22px 70px;max-width:860px">
+  <p class="kicker" style="--unit:var(--green)">CEFR B1 · in build</p>
+  <h1 style="font-size:clamp(2rem,4.5vw,3rem);margin-bottom:10px">B1 is being written</h1>
+  <p class="lede">${b1units.length} of ${B1_UNITS_PLANNED} units written, ${B1TOTAL} lessons so far. The level opens on the picker when all ${B1_UNITS_PLANNED} units and the test are done, not before.</p>
+  ${b1units.map((u) => `<div style="margin:30px 0 0">
+    <h2 style="font-size:1.2rem;margin-bottom:10px">Unit ${u.n} · ${u.name}</h2>
+    <ul class="lessons">
+      ${u.lessons.map((l) => `<li><a href="/b1/lesson/${l.slug}/"><span class="ln">${String(l.n).padStart(2, '0')}</span><span class="lt">${l.title}<em>${l.es}</em></span><span class="lm">${l.mins} min</span></a></li>`).join('\n      ')}
+    </ul>
+  </div>`).join('\n  ')}
+  <p class="small" style="margin-top:30px"><a href="/">← Back to the levels</a></p>
+</div>
+</main>`;
+  return page({
+    title: 'B1 — in build — I Learn Spanish',
+    description: 'The B1 Spanish course is being written.',
+    body,
+    simple: true,
+    canonical: '/b1/',
+    noindex: true
+  });
+}
+
 /* ---------------- A2 test (in build) ---------------- */
 function a2TestPage() {
   const totalQ = a2TestSections.reduce((a, s) => a + (s.questions || []).length, 0);
@@ -911,6 +951,11 @@ for (const l of lessons) {
 write('a2/index.html', a2Home());
 write('a2/test/index.html', a2TestPage());
 for (const l of a2Lessons) write(`a2/lesson/${l.slug}/index.html`, lessonPage(l, a2ctx));
+
+/* B1 is in build too: pages exist for review, every page noindex, nothing
+   links here from the picker until the level is whole. */
+write('b1/index.html', b1Home());
+for (const l of b1Lessons) write(`b1/lesson/${l.slug}/index.html`, lessonPage(l, b1ctx));
 
 write('404.html', page({
   title: 'Page not found — I Learn Spanish',
