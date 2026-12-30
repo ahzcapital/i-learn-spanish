@@ -81,6 +81,7 @@ export default {
     { q: 'Complete: Me ___ que no lo hiciera. (rogar)', opts: ['rogó', 'rogó a', 'pidió a', 'dijo a'], a: 0, e: 'Rogar que.' },
     { q: 'Complete: Dijo que ___ que irse. (tener)', opts: ['tenía', 'tiene', 'tuviera', 'tendría'], a: 0, e: 'Imperfect.' },
     { q: 'Complete: Le agradecería que me lo ___ . (confirmar)', opts: ['confirmara', 'confirma', 'confirmará', 'confirmaría'], a: 0, e: 'Subjunctive.' },
-    { q: 'Which report keeps the original tense on purpose?', opts: ['Según ella, viene mañana.', 'Dijo que vendría mañana.', 'Dijo que venía mañana.', 'Dijo que había venido.'], a: 0, e: 'Según keeps the claim as made.' }
+    { q: 'Which report keeps the original tense on purpose?', opts: ['Según ella, viene mañana.', 'Dijo que vendría mañana.', 'Dijo que venía mañana.', 'Dijo que había venido.'], a: 0, e: 'Según keeps the claim as made.' },
+    { q: 'Complete: Me preguntó si ___ ir con él. (querer, yo)', opts: ['quería', 'quiera', 'querría', 'quiero'], a: 0, e: 'Imperfect in the reported question.' }
   ]
 };
