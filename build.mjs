@@ -7,6 +7,7 @@ import { questions as placementQs } from './content/placement.mjs';
 import { a2units } from './content/a2/course.mjs';
 import { a2TestSections } from './content/a2/test.mjs';
 import { b1units } from './content/b1/course.mjs';
+import { b1TestSections } from './content/b1/test.mjs';
 import { reviews } from './content/review/index.mjs';
 import { balanceAnswerPositions } from './answer-order.mjs';
 
@@ -806,6 +807,7 @@ const B1TOTAL = b1Lessons.length;
 
 /* The same, for B1. */
 for (const l of b1Lessons) if (l.ex) balanceAnswerPositions(l.ex, `es|b1|${l.slug}`);
+for (const s of b1TestSections) if (s.questions) balanceAnswerPositions(s.questions, `es|b1|test|${s.title}`);
 const b1ctx = { list: b1Lessons, total: B1TOTAL, prefix: '/b1', level: 'B1', noTest: true, noindex: true, simple: true };
 
 function b1Home() {
@@ -908,6 +910,80 @@ function a2TestPage() {
   });
 }
 
+function b1TestPage() {
+  const totalQ = b1TestSections.reduce((a, s) => a + (s.questions || []).length, 0);
+  const body = `<main id="main">
+<div class="wrap" style="padding:40px 22px 70px;max-width:860px">
+  <p class="kicker" style="--unit:var(--green)">B1 practice test</p>
+  <h1 style="font-size:clamp(2rem,4.5vw,3rem);margin-bottom:10px">Could you pass B1?</h1>
+  <p class="lede">${totalQ} questions in five parts, in the shape of a real B1 exam: vocabulary, grammar, reading, translation and a short writing task. Answer them without looking anything up, then check the score at the top.</p>
+
+  <div class="test-score" id="test-score">
+    <b><span data-score-n>0</span>/<span data-score-total>${totalQ}</span></b>
+    <span class="bar"><i></i></span>
+    <span class="small" style="color:rgba(251,243,228,.75)">Score updates as you answer</span>
+  </div>
+
+  ${b1TestSections.map((s, si) => `<div class="test-section">
+    <h2>Part ${si + 1} · ${s.title}</h2>
+    <p class="small" style="margin-bottom:16px">${s.intro || ''}</p>
+    ${s.passage ? `<div class="dialogue" style="margin-bottom:18px">${s.passage.map((pp) => `<p style="margin:0 0 8px">${pp}</p>`).join('')}</div>` : ''}
+    ${(s.questions || []).map((q, i) => {
+      const n = `<span class="qn">${si + 1}.${i + 1}</span>`;
+      if (q.opts) {
+        return `<div class="ex" data-type="choice">
+      <p class="ex-q">${n}<span>${q.q}</span></p>
+      <div class="opts">${q.opts.map((o, j) => `<button class="opt" data-correct="${j === q.a ? '1' : '0'}"><span class="mark-letter">${'ABCD'[j]}</span><span>${o}</span></button>`).join('')}</div>
+      <div class="ex-fb" data-why="${esc(q.e || '')}"></div>
+    </div>`;
+      }
+      const answers = Array.isArray(q.a) ? q.a : [q.a];
+      return `<div class="ex" data-type="type" data-answers="${esc(answers.join('|'))}">
+      <p class="ex-q">${n}<span>${q.q}</span></p>
+      <input class="type-in" type="text" autocomplete="off" autocapitalize="off" spellcheck="false" aria-label="Your answer">
+      <div class="ex-actions"><button class="btn btn--sm ex-check">Check</button><button class="toggle ex-reveal" type="button">Show answer</button></div>
+      <div class="ex-fb" data-why="${esc(q.e || '')}"></div>
+    </div>`;
+    }).join('\n    ')}
+  </div>`).join('\n  ')}
+
+  <div class="speak" style="margin-top:40px">
+    <b>The speaking part</b>
+    <p style="margin:0 0 8px">No app can mark this, so mark it yourself. Record yourself and listen back. You are at A2 if you can do all six without reading:</p>
+    <ol style="margin:0;padding-left:20px">
+      <li>Tell the story of a trip: where you went, how long for, what happened, and how it was.</li>
+      <li>Describe someone you know well, and compare them with someone else.</li>
+      <li>Explain what you are doing now, what you were doing at eight last night, and what you will do tomorrow.</li>
+      <li>Give someone directions to your home, and tell them what not to do on the way.</li>
+      <li>Complain politely about a problem in a hotel, and ask for it to be fixed.</li>
+      <li>Say what you would do with a free month, and what you would like to change about your week.</li>
+    </ol>
+  </div>
+
+  <div class="speak" style="margin-top:20px;border-color:var(--blue);background:rgba(43,86,127,.06)">
+    <b style="color:var(--blue)">The writing part</b>
+    <p style="margin:0 0 8px">${b1TestSections[4].task}</p>
+    <details>
+      <summary>Show a model answer</summary>
+      <p style="margin:10px 0 0">${b1TestSections[4].model}</p>
+    </details>
+  </div>
+
+  <p class="small" style="margin-top:26px;max-width:70ch">A rough guide: ${Math.round(totalQ * 0.8)}+ correct is comfortable A2, ${Math.round(totalQ * 0.6)}+ is close, and below that work through the units you missed again. The test is a self-check, not a certificate.</p>
+</div>
+</main>`;
+  return page({
+    title: 'Spanish B1 practice test',
+    description: `${totalQ} questions in five parts: vocabulary, grammar, reading, translation and writing. Marked as you answer.`,
+    body,
+    unit: { color: 'green', tint: 'rgba(42,101,83,.12)' },
+    canonical: '/b1/test/',
+    noindex: true,
+    total: A2TOTAL,
+    simple: true
+  });
+}
+
 /* ---------------- write ---------------- */
 fs.rmSync(OUT, { recursive: true, force: true });
 fs.mkdirSync(path.join(OUT, 'assets', 'fonts'), { recursive: true });
@@ -958,6 +1034,7 @@ for (const l of a2Lessons) write(`a2/lesson/${l.slug}/index.html`, lessonPage(l,
 /* B1 is in build too: pages exist for review, every page noindex, nothing
    links here from the picker until the level is whole. */
 write('b1/index.html', b1Home());
+write('b1/test/index.html', b1TestPage());
 for (const l of b1Lessons) write(`b1/lesson/${l.slug}/index.html`, lessonPage(l, b1ctx));
 
 write('404.html', page({
