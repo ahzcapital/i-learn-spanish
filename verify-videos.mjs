@@ -1,12 +1,12 @@
 import fs from 'node:fs';
 const UA = 'Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/120.0 Safari/537.36';
-const dirs = ['content/lessons', 'content/review', 'content/a2/lessons', 'content/a2/review', 'content/b1/lessons', 'content/b1/review'];
+const dirs = ['content/lessons', 'content/review', 'content/a2/lessons', 'content/a2/review', 'content/b1/lessons', 'content/b1/review', 'content/b2/lessons', 'content/b2/review'];
 const found = [];
 for (const dir of dirs) for (const f of fs.readdirSync(dir).sort()) {
   const src = fs.readFileSync(dir + '/' + f, 'utf8');
   const lessonBlocks = dir.includes('review') ? [src] : src.split(/slug: '/).slice(1);
   for (const b of lessonBlocks) {
-    const slug = dir.includes('review') ? f.replace('.mjs', '') : (dir.includes('a2') ? 'a2-' + b.slice(0, 2) : dir.includes('b1') ? 'b1-' + b.slice(0, 2) : b.slice(0, 2));
+    const slug = dir.includes('review') ? f.replace('.mjs', '') : (dir.includes('a2') ? 'a2-' + b.slice(0, 2) : dir.includes('b1') ? 'b1-' + b.slice(0, 2) : dir.includes('b2') ? 'b2-' + b.slice(0, 2) : b.slice(0, 2));
     const re = /video2?: \{ id: '([^']+)', title: '([^']*)', channel: '([^']*)'/g;
     let m;
     while ((m = re.exec(b))) found.push({ slug, id: m[1], title: m[2], channel: m[3] });
