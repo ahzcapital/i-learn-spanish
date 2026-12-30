@@ -8,6 +8,7 @@ import { a2units } from './content/a2/course.mjs';
 import { a2TestSections } from './content/a2/test.mjs';
 import { b1units } from './content/b1/course.mjs';
 import { b1TestSections } from './content/b1/test.mjs';
+import { b2TestSections } from './content/b2/test.mjs';
 import { b2units } from './content/b2/course.mjs';
 import { reviews } from './content/review/index.mjs';
 import { balanceAnswerPositions } from './answer-order.mjs';
@@ -851,6 +852,7 @@ b2units.forEach((u) => u.lessons.forEach((l, i) => {
 }));
 const B2TOTAL = b2Lessons.length;
 for (const l of b2Lessons) if (l.ex) balanceAnswerPositions(l.ex, `es|b2|${l.slug}`);
+for (const s of b2TestSections) if (s.questions) balanceAnswerPositions(s.questions, `es|b2|test|${s.title}`);
 const b2ctx = { list: b2Lessons, total: B2TOTAL, prefix: '/b2', level: 'B2', noTest: true, noindex: true, simple: true };
 
 function b2Home() {
@@ -1028,6 +1030,80 @@ function b1TestPage() {
   });
 }
 
+function b2TestPage() {
+  const totalQ = b2TestSections.reduce((a, s) => a + (s.questions || []).length, 0);
+  const body = `<main id="main">
+<div class="wrap" style="padding:40px 22px 70px;max-width:860px">
+  <p class="kicker" style="--unit:var(--green)">B2 practice test</p>
+  <h1 style="font-size:clamp(2rem,4.5vw,3rem);margin-bottom:10px">Could you pass B2?</h1>
+  <p class="lede">${totalQ} questions in five parts, in the shape of a real B2 exam: vocabulary, grammar, reading, translation and a short writing task. Answer them without looking anything up, then check the score at the top.</p>
+
+  <div class="test-score" id="test-score">
+    <b><span data-score-n>0</span>/<span data-score-total>${totalQ}</span></b>
+    <span class="bar"><i></i></span>
+    <span class="small" style="color:rgba(251,243,228,.75)">Score updates as you answer</span>
+  </div>
+
+  ${b2TestSections.map((s, si) => `<div class="test-section">
+    <h2>Part ${si + 1} · ${s.title}</h2>
+    <p class="small" style="margin-bottom:16px">${s.intro || ''}</p>
+    ${s.passage ? `<div class="dialogue" style="margin-bottom:18px">${s.passage.map((pp) => `<p style="margin:0 0 8px">${pp}</p>`).join('')}</div>` : ''}
+    ${(s.questions || []).map((q, i) => {
+      const n = `<span class="qn">${si + 1}.${i + 1}</span>`;
+      if (q.opts) {
+        return `<div class="ex" data-type="choice">
+      <p class="ex-q">${n}<span>${q.q}</span></p>
+      <div class="opts">${q.opts.map((o, j) => `<button class="opt" data-correct="${j === q.a ? '1' : '0'}"><span class="mark-letter">${'ABCD'[j]}</span><span>${o}</span></button>`).join('')}</div>
+      <div class="ex-fb" data-why="${esc(q.e || '')}"></div>
+    </div>`;
+      }
+      const answers = Array.isArray(q.a) ? q.a : [q.a];
+      return `<div class="ex" data-type="type" data-answers="${esc(answers.join('|'))}">
+      <p class="ex-q">${n}<span>${q.q}</span></p>
+      <input class="type-in" type="text" autocomplete="off" autocapitalize="off" spellcheck="false" aria-label="Your answer">
+      <div class="ex-actions"><button class="btn btn--sm ex-check">Check</button><button class="toggle ex-reveal" type="button">Show answer</button></div>
+      <div class="ex-fb" data-why="${esc(q.e || '')}"></div>
+    </div>`;
+    }).join('\n    ')}
+  </div>`).join('\n  ')}
+
+  <div class="speak" style="margin-top:40px">
+    <b>The speaking part</b>
+    <p style="margin:0 0 8px">No app can mark this, so mark it yourself. Record yourself and listen back. You are at A2 if you can do all six without reading:</p>
+    <ol style="margin:0;padding-left:20px">
+      <li>Argue a position for a minute: say what you think about remote work, concede the strongest objection, then answer it.</li>
+      <li>Report a conversation you had last week, moving the tenses back and shifting the time words.</li>
+      <li>Describe how you would have handled a past problem differently, with the third conditional.</li>
+      <li>Explain a decision to someone who disagrees, using two connectors of cause and one of consequence.</li>
+      <li>Talk about a change in yourself over the last ten years: what you were like, what happened, what you have become.</li>
+      <li>Give a formal request out loud: ask a company to fix an error, with the conditional and the subjunctive.</li>
+    </ol>
+  </div>
+
+  <div class="speak" style="margin-top:20px;border-color:var(--blue);background:rgba(43,86,127,.06)">
+    <b style="color:var(--blue)">The writing part</b>
+    <p style="margin:0 0 8px">${b2TestSections[4].task}</p>
+    <details>
+      <summary>Show a model answer</summary>
+      <p style="margin:10px 0 0">${b2TestSections[4].model}</p>
+    </details>
+  </div>
+
+  <p class="small" style="margin-top:26px;max-width:70ch">A rough guide: ${Math.round(totalQ * 0.8)}+ correct is comfortable B2, ${Math.round(totalQ * 0.6)}+ is close, and below that work through the units you missed again. The test is a self-check, not a certificate.</p>
+</div>
+</main>`;
+  return page({
+    title: 'Spanish B2 practice test',
+    description: `${totalQ} questions in five parts: vocabulary, grammar, reading, translation and writing. Marked as you answer.`,
+    body,
+    unit: { color: 'red', tint: 'rgba(150,52,52,.10)' },
+    canonical: '/b1/test/',
+    noindex: false,
+    total: B2TOTAL,
+    simple: true
+  });
+}
+
 /* ---------------- write ---------------- */
 fs.rmSync(OUT, { recursive: true, force: true });
 fs.mkdirSync(path.join(OUT, 'assets', 'fonts'), { recursive: true });
@@ -1079,6 +1155,7 @@ for (const l of a2Lessons) write(`a2/lesson/${l.slug}/index.html`, lessonPage(l,
    links here from the picker until the level is whole. */
 write('b1/index.html', b1Home());
 write('b1/test/index.html', b1TestPage());
+write('b2/test/index.html', b2TestPage());
 
 /* B2 is in build: pages exist for review, noindex, not linked from the picker. */
 write('b2/index.html', b2Home());
