@@ -24,7 +24,7 @@ export default {
           h: 'One recipe, again',
           p: [
             'Take the third person plural of the preterite, drop -ron, and add the endings: -ra, -ras, -ra, -ramos, -rais, -ran. That is the whole tense.',
-            '<em>Hablaron</em> gives <em>hablara</em>. <em>Comieron</em> gives <em>comiera</em>. <em>Vivieron</em> gives <em>viviera</em>. The stress is always on the syllable before the ending, and every form carries a written accent except the nosotros form.'
+            '<em>Hablaron</em> gives <em>hablara</em>. <em>Comieron</em> gives <em>comiera</em>. <em>Vivieron</em> gives <em>viviera</em>. The stress is always on the syllable before the ending, and only the nosotros form carries a written accent: <em>habláramos</em>, <em>comiéramos</em>, <em>viviéramos</em>.'
           ],
           table: {
             head: ['', 'hablar (hablaron)', 'comer (comieron)', 'vivir (vivieron)'],
