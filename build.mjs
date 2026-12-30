@@ -102,7 +102,7 @@ function header(simple) {
       <span>I Learn <b>Spanish</b></span>
     </a>
     <nav class="nav" aria-label="Main">
-      ${simple ? '<a href="/start/">Placement</a><a href="/a1/">A1 course</a><a href="/a2/">A2 course</a><a href="/b1/">B1 course</a>' : `<a href="/#course">Course</a>`}
+      ${simple ? '<a href="/start/">Placement</a><a href="/a1/">A1 course</a><a href="/a2/">A2 course</a><a href="/b1/">B1 course</a><a href="/b2/">B2 course</a>' : `<a href="/#course">Course</a>`}
       ${simple ? '' : `<a href="/vocabulary/">Vocabulary</a>
       <a href="/grammar/" class="hide-sm">Grammar</a>
       <a href="/test/">A1 test</a>
@@ -628,8 +628,8 @@ function picker() {
       blurb: 'The story past and the imperfect, and the contrast that takes most learners years, the imperative, comparison, the future and conditional, relatives, por and para, and how to complain politely. All ' + A2_UNITS_PLANNED + ' units, ' + A2TOTAL + ' lessons, and a practice test at the end.' },
     { code: 'B1', name: 'Intermediate', live: true, href: '/b1/', color: '--green', tint: 'rgba(42,101,83,.12)',
       blurb: 'The subjunctive in full, the compound tenses, the conditional and the hypothetical, reported speech, relatives and connectors, and the functions: narrating at length, advising, complaining, and the formal email. All ' + B1_UNITS_PLANNED + ' units, ' + B1TOTAL + ' lessons and a practice test.' },
-    { code: 'B2', name: 'Upper intermediate', live: false, color: '--blue', tint: 'rgba(43,86,127,.12)',
-      blurb: 'Nuance and register: the whole subjunctive system, passive and impersonal constructions, and writing that sounds like a person rather than a textbook. Being written now: ' + b2units.length + ' of ' + B2_UNITS_PLANNED + ' units written.' }
+    { code: 'B2', name: 'Upper intermediate', live: true, href: '/b2/', color: '--blue', tint: 'rgba(43,86,127,.12)',
+      blurb: 'The whole subjunctive system finished, passives and impersonals, conditionals and regret, reported speech, register and the written argument, and how people actually talk. All ' + B2_UNITS_PLANNED + ' units, ' + B2TOTAL + ' lessons and a practice test.' }
   ];
 
   const body = `<main id="main">
@@ -650,7 +650,7 @@ function picker() {
     <div class="section-head">
       <div>
         <h2 style="margin:0">The four levels</h2>
-        <p>A1, A2 and B1 are live and complete. B2 is next.</p>
+        <p>All four levels are live and complete, A1 to B2.</p>
       </div>
     </div>
     <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(232px,1fr));gap:16px">
@@ -728,8 +728,8 @@ function placementPage() {
     else { level = 'A2'; why = 'A1 is behind you and A2 is the right place to start: the story past, the imperfect, the imperative and comparison.'; }
     var box = document.getElementById('pl-result');
     var link = level === 'A1' ? '<a class="btn btn--sm" href="/a1/" style="margin-top:10px">Start A1 →</a>'
-      : level === 'A2' ? '<p class="small" style="margin:10px 0 0">A2 is being written now and is not open yet. Until it is, the A1 review lessons and the A1 practice test are the closest thing; the day A2 opens it will be at /a2/.</p>'
-      : '<p class="small" style="margin:10px 0 0">B1 is not open yet either: A2 is being written first, then B1. Nothing here can place you at B2, so the honest answer is to wait for B1, or use the A1 test as a warm-up in the meantime.</p>';
+      : level === 'A2' ? '<a class="btn btn--sm" href="/a2/" style="margin-top:10px">Start A2 →</a>'
+      : '<a class="btn btn--sm" href="/b1/" style="margin-top:10px">Start B1 →</a><p class="small" style="margin:10px 0 0">B1 is the honest starting point, not B2: a written test cannot tell B1 from B2 reliably. If the first three B1 units feel easy, move up to B2.</p>';
     box.innerHTML = '<b>Start at ' + level + '.</b><p style="margin:6px 0 0">' + why + '</p>' + link;
     box.hidden = false;
     box.scrollIntoView({ behavior: 'smooth', block: 'center' });
@@ -853,14 +853,15 @@ b2units.forEach((u) => u.lessons.forEach((l, i) => {
 const B2TOTAL = b2Lessons.length;
 for (const l of b2Lessons) if (l.ex) balanceAnswerPositions(l.ex, `es|b2|${l.slug}`);
 for (const s of b2TestSections) if (s.questions) balanceAnswerPositions(s.questions, `es|b2|test|${s.title}`);
-const b2ctx = { list: b2Lessons, total: B2TOTAL, prefix: '/b2', level: 'B2', noTest: true, noindex: true, simple: true };
+const b2ctx = { list: b2Lessons, total: B2TOTAL, prefix: '/b2', level: 'B2', noTest: false, noindex: false, simple: true };
 
 function b2Home() {
   const body = `<main id="main">
 <div class="wrap" style="padding:40px 22px 70px;max-width:860px">
-  <p class="kicker" style="--unit:var(--blue)">CEFR B2 · in build</p>
-  <h1 style="font-size:clamp(2rem,4.5vw,3rem);margin-bottom:10px">B2 is being written</h1>
-  <p class="lede">${b2units.length} of ${B2_UNITS_PLANNED} units written, ${B2TOTAL} lessons so far. The level opens on the picker when all ${B2_UNITS_PLANNED} units and the test are done, not before.</p>
+  <p class="kicker" style="--unit:var(--blue)">CEFR B2 · ${B2TOTAL} lessons · taught in English</p>
+  <h1 style="font-size:clamp(2rem,4.5vw,3rem);margin-bottom:10px">Spanish, with the edges on.</h1>
+  <p class="lede">A complete B2 course: the whole subjunctive system finished, the passives and impersonal constructions, conditionals and regret, reported speech, register and the written argument, and the Spanish people actually speak. All ${B2_UNITS_PLANNED} units, ${B2TOTAL} lessons, twenty exercises each.</p>
+  <p style="margin:20px 0 0;display:flex;gap:10px;flex-wrap:wrap"><a class="btn" href="/b2/lesson/${b2Lessons[0].slug}/">Start with lesson 1 →</a><a class="btn btn--ghost" href="/b2/test/">Take the B2 test →</a></p>
   ${b2units.map((u) => `<div style="margin:30px 0 0">
     <h2 style="font-size:1.2rem;margin-bottom:10px">Unit ${u.n} · ${u.name}</h2>
     <ul class="lessons">
@@ -871,12 +872,12 @@ function b2Home() {
 </div>
 </main>`;
   return page({
-    title: 'B2 — in build — I Learn Spanish',
-    description: 'The B2 Spanish course is being written.',
+    title: 'Spanish B2 course — ' + B2TOTAL + ' lessons, complete',
+    description: 'The complete CEFR B2 Spanish course, taught in English: the full subjunctive system, impersonal and passive constructions, conditionals and regret, reported speech, register, connectors and the written argument, plus a practice test.',
     body,
+    unit: { color: 'blue', tint: 'rgba(43,86,127,.12)' },
     simple: true,
     canonical: '/b2/',
-    noindex: true,
     total: B2TOTAL
   });
 }
