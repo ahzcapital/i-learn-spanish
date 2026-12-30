@@ -217,7 +217,7 @@ export default {
       'Choose the imperfect or pluperfect after como si',
       'Describe someone putting on an act'
     ],
-    video: { id: 'ULHK8bs6Y7U', title: '"Ni que" + subjuntivo - One Minute Spanish Workout', channel: 'AIL Español- Spanish Language School', len: '4 min' },
+    video: { id: '8j21pBVoj1o', title: "Spanish Lesson: The Imperfect Subjunctive", channel: "Señor Belles", len: '12 min' },
     sections: [
       {
         h: 'como si takes the past subjunctive',

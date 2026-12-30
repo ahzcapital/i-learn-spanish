@@ -10,7 +10,7 @@ export default {
     'Report a question or an order',
     'Attribute a claim without endorsing it'
   ],
-  video: { id: '7FKlMUuKVAQ', title: 'Understanding the Spanish Subjunctive in Reported Speech | 70 Examples with English Translations', channel: 'Estoy Aprendiendo', len: '14 min' },
+    video: { id: 'BVCaMtRaSWo', title: "Spanish Indirect Speech - Estilo Indirecto | Spanish Grammar", channel: "Learning Zone Languages", len: '12 min' },
   sections: [
     {
       h: 'Unit 5 on one page',

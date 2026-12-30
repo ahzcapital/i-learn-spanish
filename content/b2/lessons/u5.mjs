@@ -17,7 +17,7 @@ export default {
         'Shift time words and places along with the tense',
         'Keep the original meaning when the shift would distort it'
       ],
-      video: { id: '7FKlMUuKVAQ', title: 'Understanding the Spanish Subjunctive in Reported Speech | 70 Examples with English Translations', channel: 'Estoy Aprendiendo', len: '14 min' },
+    video: { id: 'BVCaMtRaSWo', title: "Spanish Indirect Speech - Estilo Indirecto | Spanish Grammar", channel: "Learning Zone Languages", len: '12 min' },
       sections: [
         {
           h: 'One step back',
