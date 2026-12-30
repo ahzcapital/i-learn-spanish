@@ -198,7 +198,7 @@ export default {
         {
           h: 'In use',
           examples: [
-            ['Se puso muy contento cuando se lo conté.', 'He got very happy when I told him.'],
+            ['Se puso muy contento cuando se lo conté.', 'He was delighted when I told him.'],
             ['Desde que se jubiló, se ha vuelto más tranquilo.', 'Since he retired, he has become calmer.'],
             ['Mi hermana se hizo vegetariana hace dos años.', 'My sister became a vegetarian two years ago.'],
             ['Se quedó sorprendido con la noticia.', 'He was left surprised by the news.'],
@@ -429,7 +429,7 @@ export default {
           examples: [
             ['<strong>Lo estoy leyendo</strong>. / <strong>Estoy leyéndolo</strong>.', 'I am reading it.'],
             ['<strong>Me estoy duchando</strong>. / <strong>Estoy duchándome</strong>.', 'I am having a shower.'],
-            ['<strong>Se lo estoy diciendo</strong>. / <strong>Estoy diciéndoselo</strong>.', 'I am telling him.'],
+            ['<strong>Se lo estoy diciendo</strong>. / <strong>Estoy diciéndoselo</strong>.', 'I am telling him it.'],
             ['<strong>Lo sigo haciendo</strong>. / <strong>Sigo haciéndolo</strong>.', 'I keep doing it.']
           ]
         },

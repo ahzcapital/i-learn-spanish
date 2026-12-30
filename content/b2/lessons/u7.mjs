@@ -164,9 +164,9 @@ export default {
             'The rule: use the ones you have heard from the people you actually talk to, and understand the rest passively.'
           ],
           examples: [
-            ['**Estar hasta las narices** is safe everywhere.', 'Fed up, everywhere.'],
-            ['**Ser la leche** is very Spanish.', 'To be amazing (Spain).'],
-            ['**Padre** as an adjective is Mexican.', 'Cool (Mexico).']
+            ['**Estoy hasta las narices** de esperar.', 'I am fed up with waiting.'],
+            ['Esa película **es la leche**. (Spain)', 'That film is amazing.'],
+            ['La fiesta estuvo **padre**. (Mexico)', 'The party was cool.']
           ]
         },
         {
@@ -177,8 +177,8 @@ export default {
           ],
           examples: [
             ['**Toma** el libro, no lo **cojas**.', 'Take the book (Latin America uses tomar).'],
-            ['**Echar una mano** is safe everywhere.', 'Lend a hand.'],
-            ['**Quedarse de piedra** is safe everywhere.', 'Be stunned.']
+            ['**Échame una mano** con esto.', 'Lend me a hand with this.'],
+            ['Me **quedé de piedra** cuando me lo dijo.', 'I was stunned when he told me.']
           ]
         }
       ],
@@ -359,9 +359,9 @@ export default {
             'You do not need to reproduce any of this. You need to recognise it, and to keep your own pronunciation consistent instead of mixing three accents in one sentence.'
           ],
           examples: [
-            ['**Gracias** — with or without the lisp, both fine.', 'Thank you.'],
-            ['**¿Y vos?** — Río de la Plata.', 'And you?'],
-            ['**¿Y tú?** — most of the Spanish-speaking world.', 'And you?']
+            ['**Gracias** por todo.', 'Thanks for everything.'],
+            ['**¿Y vos?** (Río de la Plata)', 'And you?'],
+            ['**¿Y tú?** (most of the Spanish-speaking world)', 'And you?']
           ]
         },
         {

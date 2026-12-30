@@ -182,7 +182,7 @@ export default {
             ['Me **contó** que había dejado el trabajo.', 'She told me she had quit her job.'],
             ['**Comentó** que el piso era caro.', 'He mentioned the flat was expensive.'],
             ['**Señaló** que faltaban datos.', 'He pointed out that data were missing.'],
-            ['Se **quejó de que** nadie le avisó.', 'He complained that nobody had told him.']
+            ['Se **quejó de que** nadie le avisó.', 'He complained that nobody told him.']
           ]
         }
       ],
