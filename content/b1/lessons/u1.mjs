@@ -160,7 +160,7 @@ export default {
       video: { id: 'KaMPpLtOqj8', title: 'PRESENT SUBJUNCTIVE: How to form (conjugate) verbs in Spanish', channel: 'MaestroKaplan', len: '10 min' },
       sections: [
         {
-          h: 'One recipe, no exceptions',
+          h: 'One recipe, then the exceptions',
           p: [
             'The present subjunctive is built from a form you already know: the <em>yo</em> form of the present indicative. Take it, drop the -o, and add the opposite vowel. Verbs in -ar take e; verbs in -er and -ir take a.',
             'That is the whole rule, and it is why the subjunctive is easier than it looks. You are not learning a new tense; you are swapping one vowel.'
