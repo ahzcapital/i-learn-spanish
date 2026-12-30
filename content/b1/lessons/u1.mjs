@@ -287,7 +287,7 @@ export default {
       ex: [
         { q: 'What is the subjunctive of <em>hablar</em> in the yo form?', opts: ['hable', 'hablo', 'habla', 'hablaré'], a: 0, e: 'Habl- plus e: hable.' },
         { q: 'What is the subjunctive of <em>comer</em> in the tú form?', opts: ['comas', 'comes', 'coma', 'comerás'], a: 0, e: '-er verbs take a: comas.' },
-        { q: 'What is the subjunctive of <em>vivir</em> in the nosotros form?', opts: ['vivamos', 'vivimos', 'vivamos con acento', 'viveremos'], a: 0, e: 'Vivamos, with no accent.' },
+        { q: 'What is the subjunctive of <em>vivir</em> in the nosotros form?', opts: ['vivamos', 'vivimos', 'viviéramos', 'viviremos'], a: 0, e: 'Vivamos, with no accent.' },
         { q: 'Which is the subjunctive of <em>ser</em>?', opts: ['sea', 'será', 'soy', 'fuera'], a: 0, e: 'Sea, seas, sea, seamos, seáis, sean.' },
         { q: 'Which is the subjunctive of <em>ir</em>?', opts: ['vaya', 'voy', 'va', 'iré'], a: 0, e: 'Vaya, from an irregular stem.' },
         { q: 'Which is the subjunctive of <em>haber</em> (there is / there are)?', opts: ['haya', 'hay', 'habrá', 'había'], a: 0, e: 'Haya: es posible que haya un problema.' },
