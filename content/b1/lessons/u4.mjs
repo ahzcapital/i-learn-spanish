@@ -23,7 +23,7 @@ export default {
         {
           h: 'The forms, in one line each',
           p: [
-            'The future is the infinitive plus -é, -ás, -á, -emos, -éis, -án. The conditional is the same stem plus -ía, -ías, -ía, -íamos, -íais, -ían. The twelve irregular stems are shared by both: tendr-, har-, podr-, dir-, saldr-, vendr-, querr-, sabr-, pondr-, habr-.',
+            'The future is the infinitive plus -é, -ás, -á, -emos, -éis, -án. The conditional is the same stem plus -ía, -ías, -ía, -íamos, -íais, -ían. The twelve irregular stems are shared by both: tendr-, har-, podr-, dir-, saldr-, vendr-, querr-, sabr-, pondr-, habr-, cabr-, valdr-.',
             'You met both at A2. What B1 adds is the second job each one does.'
           ],
           table: {

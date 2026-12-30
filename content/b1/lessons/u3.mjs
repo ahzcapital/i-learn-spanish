@@ -171,7 +171,7 @@ export default {
               ['freír', 'frito (or freído)', 'He <strong>frito</strong> dos huevos.']
             ]
           },
-          note: { kind: 'warn', title: 'Accents do not survive', body: 'Verbs whose -er or -ir form would carry an accent lose it in the participle: <em>oír → oído</em> keeps it because the accent marks the hiatus, but <em>traer → traído</em>, <em>leer → leído</em>, <em>creer → creído</em> are the only regular ones that do. <em>Caer → caído</em>, <em>reír → reído</em>. Everything else with two vowels is plain -ido: <em>comido</em>, <em>vivido</em>, <em>salido</em>.' }
+          note: { kind: 'warn', title: 'The accent marks a gap', body: 'When the stem ends in a vowel, the -ido carries a written accent, because the two vowels are pronounced in separate syllables: <em>leer → leído</em>, <em>traer → traído</em>, <em>creer → creído</em>, <em>caer → caído</em>, <em>oír → oído</em>, <em>reír → reído</em>. When the stem ends in a consonant there is no accent: <em>comido</em>, <em>vivido</em>, <em>salido</em>, <em>bebido</em>.' }
         },
         {
           h: 'The participle never agrees with the subject',
