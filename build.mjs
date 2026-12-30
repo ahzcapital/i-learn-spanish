@@ -8,6 +8,7 @@ import { a2units } from './content/a2/course.mjs';
 import { a2TestSections } from './content/a2/test.mjs';
 import { b1units } from './content/b1/course.mjs';
 import { b1TestSections } from './content/b1/test.mjs';
+import { b2units } from './content/b2/course.mjs';
 import { reviews } from './content/review/index.mjs';
 import { balanceAnswerPositions } from './answer-order.mjs';
 
@@ -627,7 +628,7 @@ function picker() {
     { code: 'B1', name: 'Intermediate', live: true, href: '/b1/', color: '--green', tint: 'rgba(42,101,83,.12)',
       blurb: 'The subjunctive in full, the compound tenses, the conditional and the hypothetical, reported speech, relatives and connectors, and the functions: narrating at length, advising, complaining, and the formal email. All ' + B1_UNITS_PLANNED + ' units, ' + B1TOTAL + ' lessons and a practice test.' },
     { code: 'B2', name: 'Upper intermediate', live: false, color: '--blue', tint: 'rgba(43,86,127,.12)',
-      blurb: 'Nuance and register: the whole subjunctive system, passive and impersonal constructions, and writing that sounds like a person rather than a textbook.' }
+      blurb: 'Nuance and register: the whole subjunctive system, passive and impersonal constructions, and writing that sounds like a person rather than a textbook. Being written now: ' + b2units.length + ' of ' + B2_UNITS_PLANNED + ' units written.' }
   ];
 
   const body = `<main id="main">
@@ -837,6 +838,47 @@ function b1Home() {
   });
 }
 
+
+/* ---------------- B2 (in build) ---------------- */
+const B2_UNITS_PLANNED = 7;
+const b2Lessons = [];
+b2units.forEach((u) => u.lessons.forEach((l, i) => {
+  l.unit = u;
+  l.indexInUnit = i + 1;
+  l.n = b2Lessons.length + 1;
+  l.pos = l.n;
+  b2Lessons.push(l);
+}));
+const B2TOTAL = b2Lessons.length;
+for (const l of b2Lessons) if (l.ex) balanceAnswerPositions(l.ex, `es|b2|${l.slug}`);
+const b2ctx = { list: b2Lessons, total: B2TOTAL, prefix: '/b2', level: 'B2', noTest: true, noindex: true, simple: true };
+
+function b2Home() {
+  const body = `<main id="main">
+<div class="wrap" style="padding:40px 22px 70px;max-width:860px">
+  <p class="kicker" style="--unit:var(--blue)">CEFR B2 · in build</p>
+  <h1 style="font-size:clamp(2rem,4.5vw,3rem);margin-bottom:10px">B2 is being written</h1>
+  <p class="lede">${b2units.length} of ${B2_UNITS_PLANNED} units written, ${B2TOTAL} lessons so far. The level opens on the picker when all ${B2_UNITS_PLANNED} units and the test are done, not before.</p>
+  ${b2units.map((u) => `<div style="margin:30px 0 0">
+    <h2 style="font-size:1.2rem;margin-bottom:10px">Unit ${u.n} · ${u.name}</h2>
+    <ul class="lessons">
+      ${u.lessons.map((l) => `<li><a href="/b2/lesson/${l.slug}/"><span class="ln">${String(l.n).padStart(2, '0')}</span><span class="lt">${l.title}<em>${l.es}</em></span><span class="lm">${l.mins} min</span></a></li>`).join('\n      ')}
+    </ul>
+  </div>`).join('\n  ')}
+  <p class="small" style="margin-top:30px"><a href="/">← Back to the levels</a></p>
+</div>
+</main>`;
+  return page({
+    title: 'B2 — in build — I Learn Spanish',
+    description: 'The B2 Spanish course is being written.',
+    body,
+    simple: true,
+    canonical: '/b2/',
+    noindex: true,
+    total: B2TOTAL
+  });
+}
+
 /* ---------------- A2 test (in build) ---------------- */
 function a2TestPage() {
   const totalQ = a2TestSections.reduce((a, s) => a + (s.questions || []).length, 0);
@@ -1037,6 +1079,10 @@ for (const l of a2Lessons) write(`a2/lesson/${l.slug}/index.html`, lessonPage(l,
    links here from the picker until the level is whole. */
 write('b1/index.html', b1Home());
 write('b1/test/index.html', b1TestPage());
+
+/* B2 is in build: pages exist for review, noindex, not linked from the picker. */
+write('b2/index.html', b2Home());
+for (const l of b2Lessons) write(`b2/lesson/${l.slug}/index.html`, lessonPage(l, b2ctx));
 for (const l of b1Lessons) write(`b1/lesson/${l.slug}/index.html`, lessonPage(l, b1ctx));
 
 write('404.html', page({
