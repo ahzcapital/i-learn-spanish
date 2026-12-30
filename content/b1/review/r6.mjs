@@ -4,6 +4,7 @@ export default {
   title: 'Review 6: joining it up',
   es: 'Repaso 6',
   mins: 24,
+  listen: true,
   can: [
     'Choose the relative pronoun by what it replaces',
     'Decide the mood in a relative clause by whether the thing exists',

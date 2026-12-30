@@ -4,6 +4,7 @@ export default {
   title: 'Review 3: how things are, and how they become',
   es: 'Repaso 3',
   mins: 24,
+  listen: true,
   can: [
     'Choose ser or estar by what the sentence is doing',
     'Pick the right verb of becoming for what changed',

@@ -404,6 +404,7 @@ function lessonPage(l, ctx = {}) {
         <div class="video-meta">
           <span class="vt">${l.video.title}</span>
           <span class="vc">${l.video.channel} · ${l.video.len}</span>
+          ${l.listen ? '<span class="vl" style="display:block;margin-top:6px;font-size:.86rem;color:var(--ink-50)">Listening practice. The audio is in Spanish on purpose: listen once without subtitles, then again with them.</span>' : ''}
           <a href="https://www.youtube.com/watch?v=${l.video.id}" target="_blank" rel="noopener">Watch on YouTube ↗</a>
         </div>
       </div>
@@ -449,8 +450,8 @@ function lessonPage(l, ctx = {}) {
         <ol>${toc}</ol>
       </div>
       <div class="side-card">
-        <h3>Video</h3>
-        <p class="small" style="margin:0 0 8px">${l.video.channel}<br>${l.video.len}</p>
+        <h3>${l.listen ? 'Listening' : 'Video'}</h3>
+        <p class="small" style="margin:0 0 8px">${l.video.channel}<br>${l.video.len}${l.listen ? '<br>Spanish audio, on purpose' : ''}</p>
         <a class="small" href="https://www.youtube.com/watch?v=${l.video.id}" target="_blank" rel="noopener">Open on YouTube ↗</a>
       </div>
     </aside>

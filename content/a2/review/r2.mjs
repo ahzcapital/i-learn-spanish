@@ -4,6 +4,7 @@ export default {
   title: 'Review 2: event or scene',
   es: 'Repaso 2',
   mins: 24,
+  listen: true,
   can: [
     'Tell a finished event from a scene without stopping to think',
     'Use the meaning-shifting verbs: sabía, supe, conocía, conocí, quería, quise',
