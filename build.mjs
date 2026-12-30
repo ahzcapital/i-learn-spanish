@@ -100,7 +100,7 @@ function header(simple) {
       <span>I Learn <b>Spanish</b></span>
     </a>
     <nav class="nav" aria-label="Main">
-      ${simple ? '<a href="/start/">Placement</a><a href="/a1/">A1 course</a><a href="/a2/">A2 course</a>' : `<a href="/#course">Course</a>`}
+      ${simple ? '<a href="/start/">Placement</a><a href="/a1/">A1 course</a><a href="/a2/">A2 course</a><a href="/b1/">B1 course</a>' : `<a href="/#course">Course</a>`}
       ${simple ? '' : `<a href="/vocabulary/">Vocabulary</a>
       <a href="/grammar/" class="hide-sm">Grammar</a>
       <a href="/test/">A1 test</a>
@@ -624,10 +624,8 @@ function picker() {
       blurb: 'Sounds and spelling, greetings and introductions, the present tense, the past week, food and shopping, the city and travel. The whole of CEFR A1, in ' + TOTAL + ' lessons, with a review lesson after every unit and a practice test at the end.' },
     { code: 'A2', name: 'Elementary', live: true, href: '/a2/', color: '--gold', tint: 'rgba(240,169,59,.16)',
       blurb: 'The story past and the imperfect, and the contrast that takes most learners years, the imperative, comparison, the future and conditional, relatives, por and para, and how to complain politely. All ' + A2_UNITS_PLANNED + ' units, ' + A2TOTAL + ' lessons, and a practice test at the end.' },
-    { code: 'B1', name: 'Intermediate', live: false, color: '--green', tint: 'rgba(42,101,83,.12)',
-      blurb: (b1units.length >= B1_UNITS_PLANNED
-        ? 'The subjunctive in full, the compound tenses, reported speech, relatives and connectors, and the functions: narrating at length, advising, complaining, and the formal email. All ' + B1_UNITS_PLANNED + ' units and the practice test are written; the level opens after the final check.'
-        : 'The subjunctive, the compound tenses, reported speech, and the longer functions: arguing a point, narrating at length, explaining a problem. Being written now: ' + b1units.length + ' of ' + B1_UNITS_PLANNED + ' units written.') },
+    { code: 'B1', name: 'Intermediate', live: true, href: '/b1/', color: '--green', tint: 'rgba(42,101,83,.12)',
+      blurb: 'The subjunctive in full, the compound tenses, the conditional and the hypothetical, reported speech, relatives and connectors, and the functions: narrating at length, advising, complaining, and the formal email. All ' + B1_UNITS_PLANNED + ' units, ' + B1TOTAL + ' lessons and a practice test.' },
     { code: 'B2', name: 'Upper intermediate', live: false, color: '--blue', tint: 'rgba(43,86,127,.12)',
       blurb: 'Nuance and register: the whole subjunctive system, passive and impersonal constructions, and writing that sounds like a person rather than a textbook.' }
   ];
@@ -650,7 +648,7 @@ function picker() {
     <div class="section-head">
       <div>
         <h2 style="margin:0">The four levels</h2>
-        <p>A1 and A2 are live and complete. B1 is being written next, then B2.</p>
+        <p>A1, A2 and B1 are live and complete. B2 is next.</p>
       </div>
     </div>
     <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(232px,1fr));gap:16px">
@@ -810,14 +808,15 @@ const B1TOTAL = b1Lessons.length;
 /* The same, for B1. */
 for (const l of b1Lessons) if (l.ex) balanceAnswerPositions(l.ex, `es|b1|${l.slug}`);
 for (const s of b1TestSections) if (s.questions) balanceAnswerPositions(s.questions, `es|b1|test|${s.title}`);
-const b1ctx = { list: b1Lessons, total: B1TOTAL, prefix: '/b1', level: 'B1', noTest: true, noindex: true, simple: true };
+const b1ctx = { list: b1Lessons, total: B1TOTAL, prefix: '/b1', level: 'B1', noTest: false, noindex: false, simple: true };
 
 function b1Home() {
   const body = `<main id="main">
 <div class="wrap" style="padding:40px 22px 70px;max-width:860px">
-  <p class="kicker" style="--unit:var(--green)">CEFR B1 · in build</p>
-  <h1 style="font-size:clamp(2rem,4.5vw,3rem);margin-bottom:10px">B1 is being written</h1>
-  <p class="lede">${b1units.length} of ${B1_UNITS_PLANNED} units written, ${B1TOTAL} lessons so far. The level opens on the picker when all ${B1_UNITS_PLANNED} units and the test are done, not before.</p>
+  <p class="kicker" style="--unit:var(--green)">CEFR B1 · ${B1TOTAL} lessons · taught in English</p>
+  <h1 style="font-size:clamp(2rem,4.5vw,3rem);margin-bottom:10px">Spanish, properly.</h1>
+  <p class="lede">A complete B1 course: the subjunctive in full, the compound pasts, the hypothetical conditional, reported speech, relatives and connectors, and the functions that make you sound like an adult in the language. All ${B1_UNITS_PLANNED} units, ${B1TOTAL} lessons, twenty exercises each.</p>
+  <p style="margin:20px 0 0;display:flex;gap:10px;flex-wrap:wrap"><a class="btn" href="/b1/lesson/${b1Lessons[0].slug}/">Start with lesson 1 →</a><a class="btn btn--ghost" href="/b1/test/">Take the B1 test →</a></p>
   ${b1units.map((u) => `<div style="margin:30px 0 0">
     <h2 style="font-size:1.2rem;margin-bottom:10px">Unit ${u.n} · ${u.name}</h2>
     <ul class="lessons">
@@ -828,12 +827,13 @@ function b1Home() {
 </div>
 </main>`;
   return page({
-    title: 'B1 — in build — I Learn Spanish',
-    description: 'The B1 Spanish course is being written.',
+    title: 'Spanish B1 course — ' + B1TOTAL + ' lessons, complete',
+    description: 'The complete CEFR B1 Spanish course, taught in English: the subjunctive, the perfect tenses, the conditional and the hypothetical, reported speech, relatives, connectors, and a practice test.',
     body,
+    unit: { color: 'green', tint: 'rgba(42,101,83,.12)' },
     simple: true,
     canonical: '/b1/',
-    noindex: true
+    total: B1TOTAL
   });
 }
 
@@ -980,7 +980,7 @@ function b1TestPage() {
     body,
     unit: { color: 'green', tint: 'rgba(42,101,83,.12)' },
     canonical: '/b1/test/',
-    noindex: true,
+    noindex: false,
     total: A2TOTAL,
     simple: true
   });
