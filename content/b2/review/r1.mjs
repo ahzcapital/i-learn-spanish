@@ -4,6 +4,7 @@ export default {
   title: 'Review 1: the mood, whole',
   es: 'Repaso 1',
   mins: 24,
+  listen: true,
   can: [
     'Produce all four subjunctive forms and pick by timing',
     'Run the sequence of tenses without stopping to think',

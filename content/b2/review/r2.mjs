@@ -4,6 +4,7 @@ export default {
   title: 'Review 2: nobody in particular',
   es: 'Repaso 2',
   mins: 24,
+  listen: true,
   can: [
     'Choose between se impersonal, se passive and the ser passive',
     'Keep the agreement right in every passive',
