@@ -373,7 +373,7 @@ export default {
         'Say that something continues or gradually happens',
         'Keep the gerund invariable and the pronouns in the right place'
       ],
-      video: { id: 'ieS1qMuIbpQ', title: 'Spanish Verb Combinations That Change Everything (Perífrasis Verbales)', channel: 'Spring Spanish - Learn Spanish with Chunks', len: '12 min' },
+      video: { id: '-z4MbkkJQb8', title: "When to Use Gerunds in Spanish (Present vs Progressive)", channel: "Real Fast Spanish", len: '12 min' },
       sections: [
         {
           h: 'The gerund carries the ongoing action',
