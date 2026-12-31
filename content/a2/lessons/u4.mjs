@@ -18,7 +18,7 @@ export default {
         'Form the vosotros command',
         'Give directions, a recipe and advice politely'
       ],
-      video: { id: 'C2UnO5khpi4', title: 'How to Make Commands in Spanish', channel: 'The Language Tutor - Spanish', len: '17 min' },
+    video: { id: 'ybrCor4YYNE', title: "Spanish Lesson: Affirmative tu commands / Familiar Commands", channel: "Señor Belles", len: '12 min' },
       sections: [
         {
           h: 'The tú command is the verb without the ending you expect',
