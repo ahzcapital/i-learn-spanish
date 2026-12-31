@@ -12,6 +12,11 @@ for (const dir of dirs) for (const f of fs.readdirSync(dir).sort()) {
     while ((m = re.exec(b))) found.push({ slug, id: m[1], title: m[2] || m[3], channel: m[4] || m[5] });
   }
 }
+const dirty = found.filter((v) => /#|\uFFFD|[\u{1F300}-\u{1FAFF}]/u.test(v.title || ''));
+if (dirty.length) {
+  console.log('title hygiene: ' + dirty.length + ' titles carry hashtags or emoji, which render badly on the page:');
+  for (const d of dirty) console.log('  ' + d.slug + ' ' + d.id + ' :: ' + d.title);
+}
 const rows = [];
 for (const v of found) {
   let status = 'ERR', title = '', author = '';
