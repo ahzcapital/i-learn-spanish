@@ -9,8 +9,8 @@ Rule: an explanation must be spoken in English. Review lessons may carry Spanish
 ## Totals
 
 - judged English (channel is English-delivery): 52
-- judged Spanish - to replace: 41
-- proven English: 33
+- judged Spanish - to replace: 40
+- proven English: 34
 - listening (Spanish audio on purpose, labelled): 6
 - judged English (channel cleared the two-sample test): 2
 
@@ -113,7 +113,7 @@ Rule: an explanation must be spoken in English. Review lessons may carry Spanish
 | b1-r7 | DObhX2RCjQQ | Easy Language Practice | judged Spanish - to replace |
 | b2-01 | 19v27-zzX7I | Professor Jason Spanish and Portuguese | proven English |
 | b2-02 | wYR1aJnDk6k | TheLanguageBro | judged English (channel is English-delivery) |
-| b2-03 | fjuglzp5FuI | Real Spanish | judged Spanish - to replace |
+| b2-03 | dHhQoxOrk2o | Lingo Mastery Spanish | proven English |
 | b2-04 | B-JfFeDJ8aY | Coffee Break Spanish | proven English |
 | b2-05 | bWU_lvuUXrU | Señor Jordan | judged English (channel is English-delivery) |
 | b2-06 | HysTSo4-3KE | Spanglish con Ana | proven English |
