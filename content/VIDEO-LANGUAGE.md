@@ -1,17 +1,18 @@
 # Video language status
 
-Every lesson video on the site, and whether its explanation is spoken in English.
+Every lesson video on the site, and whether its explanation is spoken in English. Regenerate with `node tools/video-status.mjs`.
 
-Method: `tools web_fetch` on the watch page returns the auto-transcript for some videos and only the description for others. A transcript is evidence; a description is not. Channels with no transcripts are judged on their own titles, descriptions and delivery.
+Method: `tools web_fetch` on the watch page returns the auto-transcript for some videos and only the description for others. A transcript is evidence of the spoken language; a description is not. Channels with no transcripts are judged on their own titles, descriptions and delivery, and a channel that clears the two-sample test covers its videos.
 
 Rule: an explanation must be spoken in English. Review lessons may carry Spanish listening practice, labelled on the page.
 
 ## Totals
 
-- judged English (channel is English-delivery): 54
+- judged English (channel is English-delivery): 52
 - judged Spanish - to replace: 41
 - proven English: 33
 - listening (Spanish audio on purpose, labelled): 6
+- judged English (channel cleared the two-sample test): 2
 
 ## By lesson
 
@@ -86,7 +87,7 @@ Rule: an explanation must be spoken in English. Review lessons may carry Spanish
 | b1-09 | y_yeb6qkMbs | MaestroKaplan | judged English (channel is English-delivery) |
 | b1-10 | ArYs73-RxKs | LightSpeed Spanish | proven English |
 | b1-11 | zI-mmieFjDg | Spanish From Scratch | proven English |
-| b1-12 | juEzRtG-bpQ | BaseLang | judged English (channel is English-delivery) |
+| b1-12 | juEzRtG-bpQ | BaseLang | judged English (channel cleared the two-sample test) |
 | b1-13 | TDVBXuyUlZs | My Daily Spanish | judged Spanish - to replace |
 | b1-14 | 459J8Cy-9DU | MaestroKaplan | judged English (channel is English-delivery) |
 | b1-15 | fupPgk33AiA | Señor Jordan | judged English (channel is English-delivery) |
@@ -122,7 +123,7 @@ Rule: an explanation must be spoken in English. Review lessons may carry Spanish
 | b2-10 | VGzYayGfF-8 | Spanish With Qroo Paul | proven English |
 | b2-11 | Jg2rIhM1AJQ | Learning Zone Languages | proven English |
 | b2-12 | -z4MbkkJQb8 | Real Fast Spanish | proven English |
-| b2-13 | thvW8qVsqkE | BaseLang | judged English (channel is English-delivery) |
+| b2-13 | thvW8qVsqkE | BaseLang | judged English (channel cleared the two-sample test) |
 | b2-14 | 5al4JmixEzU | Michael Harper Spanish | judged English (channel is English-delivery) |
 | b2-15 | 8j21pBVoj1o | Señor Belles | proven English |
 | b2-16 | gn4PdMMn4zI | Spanish Whiteboard | judged Spanish - to replace |
@@ -154,7 +155,7 @@ Rule: an explanation must be spoken in English. Review lessons may carry Spanish
 
 ## Points with no English-spoken video found
 
-Filled in as the replacements go: a point lands here when searches produce no English-spoken lesson that actually teaches it.
+A point lands here when searches produce no English-spoken lesson that actually teaches it. Those get our own written explanation on the page, or an empty slot.
 
-- como si and ni que: no English-spoken lesson found; B2 lesson 15 currently uses an English lesson on the imperfect subjunctive, which is the tense it needs.
-- hearsay and attribution (se dice que, al parecer, presuntamente): no dedicated English-spoken lesson found; B2 lesson 20 uses an English lesson on the uses of se.
+- como si and ni que (B2 lesson 15): no English-spoken lesson found. The slot holds an English lesson on the imperfect subjunctive, which is the tense the construction needs.
+- hearsay and attribution: se dice que, al parecer, presuntamente (B2 lesson 20): no dedicated English-spoken lesson found. The slot holds an English lesson on the uses of se.
