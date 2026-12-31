@@ -238,7 +238,7 @@ export default {
         'Recognise the optative que and así + subjunctive',
         'Use ni que and acaso in the registers where they belong'
       ],
-      video: { id: 'fjuglzp5FuI', title: '¡Ojalá! Using the subjunctive to express wishes, hopes and desires', channel: 'Real Spanish', len: '10 min' },
+      video: { id: 'dHhQoxOrk2o', title: "How to say I hope in Spanish (ojalá)", channel: "Lingo Mastery Spanish", len: '10 min' },
       sections: [
         {
           h: 'The mood without a trigger',
