@@ -1038,7 +1038,7 @@ function b2TestPage() {
 <div class="wrap" style="padding:40px 22px 70px;max-width:860px">
   <p class="kicker" style="--unit:var(--green)">B2 practice test</p>
   <h1 style="font-size:clamp(2rem,4.5vw,3rem);margin-bottom:10px">Could you pass B2?</h1>
-  <p class="lede">${totalQ} questions in five parts, in the shape of a real B2 exam: vocabulary, grammar, reading, translation and a short writing task. Answer them without looking anything up, then check the score at the top.</p>
+  <p class="lede">${totalQ} questions in five parts, in the shape of a real B2 exam: vocabulary, grammar, usage, reading and a short writing task. Answer them without looking anything up, then check the score at the top.</p>
 
   <div class="test-score" id="test-score">
     <b><span data-score-n>0</span>/<span data-score-total>${totalQ}</span></b>
@@ -1096,7 +1096,7 @@ function b2TestPage() {
 </main>`;
   return page({
     title: 'Spanish B2 practice test',
-    description: `${totalQ} questions in five parts: vocabulary, grammar, reading, translation and writing. Marked as you answer.`,
+    description: `${totalQ} questions in five parts: vocabulary, grammar, vocabulary, grammar, usage, reading and writing. Marked as you answer.`,
     body,
     unit: { color: 'red', tint: 'rgba(150,52,52,.10)' },
     canonical: '/b1/test/',
