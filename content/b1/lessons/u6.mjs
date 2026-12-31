@@ -18,7 +18,7 @@ export default {
         'Choose between que, quien and el cual by register and position',
         'Use el que and lo que when the noun is not repeated'
       ],
-      video: { id: 'rdMvwTNGRHU', title: 'Spanish Grammar: How to Use Relative Pronouns', channel: 'Learn Spanish with SpanishPod101.com', len: '9 min' },
+      video: { id: 'dct8hDp3GK0', title: "Explaining the RELATIVE PRONOUNS: que, lo que, quien, quienes in Spanish", channel: "MaestroKaplan", len: '9 min' },
       sections: [
         {
           h: 'que does most of the work',
@@ -132,7 +132,7 @@ export default {
         'Keep the indicative when the thing is known to exist',
         'Recognise the same contrast after no hay nadie que'
       ],
-      video: { id: '68L7C2pxCx4', title: 'How to Speak More Advanced Spanish with EL QUE, LO QUE, EL CUAL, LO CUAL', channel: 'Hola Spanish', len: '13 min' },
+      video: { id: '8j21pBVoj1o', title: "Spanish Lesson: The Imperfect Subjunctive", channel: "Señor Belles", len: '13 min' },
       sections: [
         {
           h: 'Defining and non-defining',

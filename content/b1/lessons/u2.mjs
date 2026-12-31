@@ -258,7 +258,7 @@ export default {
         'Use aunque with both moods and say what the difference is',
         'Recognise sin que and a menos que'
       ],
-      video: { id: 'YLlaVlpQ2JU', title: 'Spanish Subjunctive Made Easy: Stop Guessing When to Use it', channel: 'Spanishland School', len: '14 min' },
+      video: { id: 'dVNeakxKjHk', title: "SPANISH SUBJUNCTIVE | How to express emotions and feelings", channel: "Speak Spanish With Paula", len: '14 min' },
       sections: [
         {
           h: 'Purpose: para que',

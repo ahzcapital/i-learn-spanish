@@ -248,7 +248,7 @@ export default {
         'State the problem, the evidence and what you want',
         'Escalate without losing your temper'
       ],
-      video: { id: '5inl0T3nZxw', title: 'At the hotel: reservar, check-in and check-out', channel: 'English with Kino', len: '14 min' },
+      video: { id: '-ONQEg75RUA', title: "HOW TO WRITE A LETTER IN SPANISH - Communicating in Spanish - Lesson 1", channel: "King's Tutoring", len: '14 min' },
       sections: [
         {
           h: 'The shape of a complaint',

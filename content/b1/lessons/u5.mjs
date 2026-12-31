@@ -236,7 +236,7 @@ export default {
         'Report an instruction with decir que plus the subjunctive',
         'Change the time words when the moment moves'
       ],
-      video: { id: '7FKlMUuKVAQ', title: 'Understanding the Spanish Subjunctive in Reported Speech | 70 Examples with English Translation', channel: 'Estoy Aprendiendo', len: '15 min' },
+      video: { id: 'BVCaMtRaSWo', title: "Spanish Indirect Speech - Estilo Indirecto | Spanish Grammar", channel: "LEARNING ZONE LANGUAGES", len: '15 min' },
       sections: [
         {
           h: 'Statements: the tense steps back',
