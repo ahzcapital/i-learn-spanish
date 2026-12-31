@@ -4,6 +4,7 @@ export default {
   title: 'Review 6: the whole course, in use',
   es: 'Repaso 6',
   mins: 25,
+  listen: true,
   can: [
     'Get around a city, buy a ticket and hold your end of a hotel desk',
     'Say what you are going to do, and what you have done',
