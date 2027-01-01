@@ -8,10 +8,10 @@ Rule: an explanation must be spoken in English. Review lessons may carry Spanish
 
 ## Totals
 
-- judged English (channel is English-delivery): 67
+- judged English (channel is English-delivery): 68
 - proven English: 34
 - listening (Spanish audio on purpose, labelled): 16
-- judged Spanish - to replace: 13
+- judged Spanish - to replace: 12
 - judged English (channel cleared the two-sample test): 4
 
 ## By lesson
@@ -55,7 +55,7 @@ Rule: an explanation must be spoken in English. Review lessons may carry Spanish
 | a2-07 | 3nVHhqblh88 | The Spanish Dude | judged English (channel is English-delivery) |
 | a2-08 | LvhO2-azzig | BaseLang | judged English (channel cleared the two-sample test) |
 | a2-09 | czYf7CbrVzw | SACAPUNTAS SPANISH GCSE | judged Spanish - to replace |
-| a2-10 | ed_InWdT9OE | Anytime Español | judged Spanish - to replace |
+| a2-10 | NQHqwsAo5ko | Spanglish con Ana | judged English (channel is English-delivery) |
 | a2-11 | gHdYVMB7fLs | Estoy Aprendiendo | judged Spanish - to replace |
 | a2-12 | ybrCor4YYNE | Señor Belles | judged English (channel is English-delivery) |
 | a2-13 | cM7leFhWnqw | Iowa Spanish OER | judged English (channel is English-delivery) |

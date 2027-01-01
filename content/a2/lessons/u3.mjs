@@ -138,7 +138,7 @@ export default {
         'Use llevar + time + gerundio to say how long something had been going on',
         'Keep the tense right on both halves of the sentence'
       ],
-      video: { id: 'ed_InWdT9OE', title: 'ESTABA or ESTUVO | HOW to use ESTAR in the PAST tense', channel: 'Anytime Español', len: '14 min' },
+      video: { id: 'NQHqwsAo5ko', title: 'Fue, era, estuvo or estaba: when to use each', channel: 'Spanglish con Ana', len: '14 min' },
       sections: [
         {
           h: 'The sentence shape to learn by heart',
