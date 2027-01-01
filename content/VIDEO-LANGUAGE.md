@@ -157,5 +157,10 @@ Rule: an explanation must be spoken in English. Review lessons may carry Spanish
 
 A point lands here when searches produce no English-spoken lesson that actually teaches it. Those get our own written explanation on the page, or an empty slot.
 
-- como si and ni que (B2 lesson 15): no English-spoken lesson found. The slot holds an English lesson on the imperfect subjunctive, which is the tense the construction needs.
-- hearsay and attribution: se dice que, al parecer, presuntamente (B2 lesson 20): no dedicated English-spoken lesson found. The slot holds an English lesson on the uses of se.
+- como si and ni que (B2 lesson 15): no English-spoken lesson found. The slot holds an English lesson on the imperfect subjunctive, the tense the construction needs.
+- hearsay and attribution: se dice que, al parecer, presuntamente (B2 lesson 8, B2 lesson 20): searched repeatedly, only Spanish-delivery channels. B2 lesson 20 holds an English lesson on the uses of se.
+- mixed conditionals and hedging (B2 lesson 16): no English-spoken lesson found; the slot holds an English subjunctive explainer.
+- fillers, queismo and dequeismo (B2 lesson 27, B2 review 7): only Spanish-delivery channels found.
+- storytelling and narrating a past event (A2 lessons 9 and 11, B1 lesson 25): the material that teaches this well is Spanish listening practice, not an English explanation.
+- shopping and market vocabulary (A1 lesson 21, A2 lesson 20): candidates found so far are Spanish-delivery or do not embed.
+- introducing yourself (A1 lesson 3): candidates found so far are Spanish-delivery.
