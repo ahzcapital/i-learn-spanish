@@ -12,13 +12,14 @@ export default {
       title: 'Doubt and denial: no creo que, dudo que',
       es: 'Creo que y no creo que',
       mins: 24,
+      esVideo: true,
       can: [
         'Switch between creo que and no creo que without stopping to think',
         'Use dudo que, no estoy seguro de que, es posible que and puede que',
         'Recognise that the no, not the verb, is what flips the mood',
         'Keep the indicative in a question like ¿crees que viene?'
       ],
-      video: { id: 'CRvXpo45oHw', title: 'The subjunctive in Spanish: doubt, denial and disbelief', channel: 'The Language Tutor - Spanish', len: '8 min' },
+      video: { id: '_yde5uHyM0A', title: 'Spanish Subjunctive with Creer and No Creer', channel: 'Spanish Playground', len: '8 min' },
       sections: [
         {
           h: 'The no does the work',

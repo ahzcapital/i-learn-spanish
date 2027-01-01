@@ -8,10 +8,10 @@ Rule: an explanation must be spoken in English. Review lessons may carry Spanish
 
 ## Totals
 
-- judged English (channel is English-delivery): 70
+- judged English (channel is English-delivery): 69
 - proven English: 34
 - listening (Spanish audio on purpose, labelled): 17
-- Spanish-language explanation, labelled on the page: 8
+- Spanish-language explanation, labelled on the page: 9
 - judged English (channel cleared the two-sample test): 4
 - judged Spanish - to replace: 1
 
@@ -81,7 +81,7 @@ Rule: an explanation must be spoken in English. Review lessons may carry Spanish
 | b1-02 | KaMPpLtOqj8 | MaestroKaplan | proven English |
 | b1-03 | zD-sM6sPFbQ | Profesor Pablo Spanish Learning Systems | judged English (channel is English-delivery) |
 | b1-04 | dVNeakxKjHk | Speak Spanish With Paula | proven English |
-| b1-05 | CRvXpo45oHw | The Language Tutor - Spanish | judged English (channel is English-delivery) |
+| b1-05 | _yde5uHyM0A | Spanish Playground | Spanish-language explanation, labelled on the page |
 | b1-06 | TzHqOZszKZY | Profesor Pablo Spanish Learning Systems | judged English (channel is English-delivery) |
 | b1-07 | dVNeakxKjHk | Speak Spanish With Paula | proven English |
 | b1-08 | B-JfFeDJ8aY | Coffee Break Spanish | proven English |
