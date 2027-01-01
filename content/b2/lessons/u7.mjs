@@ -220,6 +220,7 @@ export default {
       title: 'the grammar of speech: fillers, queísmo and the small words',
       es: 'La gramática de la calle',
       mins: 25,
+      esVideo: true,
       can: [
         'Use es que, o sea and pues the way a speaker does',
         'Avoid dequeísmo and recognise queísmo',

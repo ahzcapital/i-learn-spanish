@@ -8,11 +8,12 @@ Rule: an explanation must be spoken in English. Review lessons may carry Spanish
 
 ## Totals
 
-- judged English (channel is English-delivery): 68
+- judged English (channel is English-delivery): 70
 - proven English: 34
-- listening (Spanish audio on purpose, labelled): 16
-- judged Spanish - to replace: 12
+- listening (Spanish audio on purpose, labelled): 17
+- Spanish-language explanation, labelled on the page: 8
 - judged English (channel cleared the two-sample test): 4
+- judged Spanish - to replace: 1
 
 ## By lesson
 
@@ -20,7 +21,7 @@ Rule: an explanation must be spoken in English. Review lessons may carry Spanish
 | --- | --- | --- | --- |
 | 01 | CkPMSWJbF1M | Sr. Clark Spanish | judged English (channel is English-delivery) |
 | 02 | AqfQQZVmTUw | The Language Tutor - Spanish | proven English |
-| 03 | Yo9KwQxh4T0 | Butterfly Spanish | judged Spanish - to replace |
+| 03 | Yo9KwQxh4T0 | Butterfly Spanish | Spanish-language explanation, labelled on the page |
 | 04 | qJ93x5PMMko | Señor Jordan | judged English (channel is English-delivery) |
 | 05 | YeTIwDcKwZ4 | The Language Tutor - Spanish | judged English (channel is English-delivery) |
 | 06 | bmpPhSNt1J4 | The Language Tutor - Spanish | judged English (channel is English-delivery) |
@@ -38,7 +39,7 @@ Rule: an explanation must be spoken in English. Review lessons may carry Spanish
 | 18 | 1fihLMegrNw | AIB | proven English |
 | 19 | Z50X8ZS7GXE | Why Not Spanish? | proven English |
 | 20 | Ext7J9LVB2I | Speak Spanish Faster | judged English (channel is English-delivery) |
-| 21 | QYOITXdi99M | Spanish and Go | judged Spanish - to replace |
+| 21 | QYOITXdi99M | Spanish and Go | listening (Spanish audio on purpose, labelled) |
 | 22 | F1vCxk4jCz4 | The Language Tutor - Spanish | judged English (channel is English-delivery) |
 | 23 | NI963NCIZJM | The Language Tutor - Spanish | proven English |
 | 24 | IDrhUh-mq7E | AIB | judged English (channel is English-delivery) |
@@ -54,9 +55,9 @@ Rule: an explanation must be spoken in English. Review lessons may carry Spanish
 | a2-06 | AmnTX30VliE | The Language Tutor - Spanish | proven English |
 | a2-07 | 3nVHhqblh88 | The Spanish Dude | judged English (channel is English-delivery) |
 | a2-08 | LvhO2-azzig | BaseLang | judged English (channel cleared the two-sample test) |
-| a2-09 | czYf7CbrVzw | SACAPUNTAS SPANISH GCSE | judged Spanish - to replace |
+| a2-09 | czYf7CbrVzw | SACAPUNTAS SPANISH GCSE | Spanish-language explanation, labelled on the page |
 | a2-10 | NQHqwsAo5ko | Spanglish con Ana | judged English (channel is English-delivery) |
-| a2-11 | gHdYVMB7fLs | Estoy Aprendiendo | judged Spanish - to replace |
+| a2-11 | gHdYVMB7fLs | Estoy Aprendiendo | Spanish-language explanation, labelled on the page |
 | a2-12 | ybrCor4YYNE | Señor Belles | judged English (channel is English-delivery) |
 | a2-13 | cM7leFhWnqw | Iowa Spanish OER | judged English (channel is English-delivery) |
 | a2-14 | cMCSpgfc9Bk | Spanish With Qroo Paul | judged English (channel is English-delivery) |
@@ -65,7 +66,7 @@ Rule: an explanation must be spoken in English. Review lessons may carry Spanish
 | a2-17 | utI9I-p09cg | Professor Jason Spanish and Portuguese | judged English (channel is English-delivery) |
 | a2-18 | U42loE1zhdw | The Language Tutor - Spanish | judged English (channel is English-delivery) |
 | a2-19 | nRaMf1Y1TCM | The Language Tutor - Spanish | proven English |
-| a2-20 | TDVBXuyUlZs | My Daily Spanish | judged Spanish - to replace |
+| a2-20 | b2FiQBf1EBs | MaestroKaplan | judged English (channel is English-delivery) |
 | a2-21 | dct8hDp3GK0 | MaestroKaplan | judged English (channel is English-delivery) |
 | a2-22 | 02Am4LlPGjU | The Language Tutor - Spanish | judged English (channel is English-delivery) |
 | a2-23 | HU5nH8i7Tbg | StoryLearning Spanish | judged English (channel is English-delivery) |
@@ -80,7 +81,7 @@ Rule: an explanation must be spoken in English. Review lessons may carry Spanish
 | b1-02 | KaMPpLtOqj8 | MaestroKaplan | proven English |
 | b1-03 | zD-sM6sPFbQ | Profesor Pablo Spanish Learning Systems | judged English (channel is English-delivery) |
 | b1-04 | dVNeakxKjHk | Speak Spanish With Paula | proven English |
-| b1-05 | _yde5uHyM0A | Spanish Playground | judged Spanish - to replace |
+| b1-05 | CRvXpo45oHw | The Language Tutor - Spanish | judged English (channel is English-delivery) |
 | b1-06 | TzHqOZszKZY | Profesor Pablo Spanish Learning Systems | judged English (channel is English-delivery) |
 | b1-07 | dVNeakxKjHk | Speak Spanish With Paula | proven English |
 | b1-08 | B-JfFeDJ8aY | Coffee Break Spanish | proven English |
@@ -100,7 +101,7 @@ Rule: an explanation must be spoken in English. Review lessons may carry Spanish
 | b1-22 | 8j21pBVoj1o | Señor Belles | proven English |
 | b1-23 | -Mrv_5hd8d4 | Spanish by Gala | judged English (channel is English-delivery) |
 | b1-24 | rNRwhsufeY8 | Talk Habit | judged English (channel is English-delivery) |
-| b1-25 | rkt8GRZIJjE | Easy Español | judged Spanish - to replace |
+| b1-25 | rkt8GRZIJjE | Easy Español | Spanish-language explanation, labelled on the page |
 | b1-26 | uMZfLOiGrG0 | MaestroKaplan | judged English (channel is English-delivery) |
 | b1-27 | -ONQEg75RUA | King's Tutoring | judged English (channel is English-delivery) |
 | b1-28 | -ONQEg75RUA | King's Tutoring | judged English (channel is English-delivery) |
@@ -118,7 +119,7 @@ Rule: an explanation must be spoken in English. Review lessons may carry Spanish
 | b2-05 | bWU_lvuUXrU | Señor Jordan | judged English (channel is English-delivery) |
 | b2-06 | HysTSo4-3KE | Spanglish con Ana | proven English |
 | b2-07 | Tq8LwE8MS3k | MaestroKaplan | judged English (channel is English-delivery) |
-| b2-08 | ezApuz27e_M | María Ortega García | judged Spanish - to replace |
+| b2-08 | ezApuz27e_M | María Ortega García | Spanish-language explanation, labelled on the page |
 | b2-09 | i3rBUxcJQu8 | Señor Jordan | judged English (channel is English-delivery) |
 | b2-10 | VGzYayGfF-8 | Spanish With Qroo Paul | proven English |
 | b2-11 | Jg2rIhM1AJQ | Learning Zone Languages | proven English |
@@ -137,15 +138,15 @@ Rule: an explanation must be spoken in English. Review lessons may carry Spanish
 | b2-24 | -Mrv_5hd8d4 | Spanish by Gala | judged English (channel is English-delivery) |
 | b2-25 | HDiXD7X_jeU | Janice Rodriguez | proven English |
 | b2-26 | OB80APCsFgk | Sarah Vigil | judged English (channel is English-delivery) |
-| b2-27 | pC4Na4VjNCs | Spring Spanish - Learn Spanish with Chunks | judged Spanish - to replace |
+| b2-27 | pC4Na4VjNCs | Spring Spanish - Learn Spanish with Chunks | Spanish-language explanation, labelled on the page |
 | b2-28 | 8DDrRjBqt-U | Babbel USA | judged English (channel is English-delivery) |
 | b2-r1 | DHjlVn3gLkQ | Spanish Talks Café | listening (Spanish audio on purpose, labelled) |
 | b2-r2 | 1cL1Ql5j1ow | My Daily Spanish | listening (Spanish audio on purpose, labelled) |
 | b2-r3 | jS20xxk8F4A | My Daily Spanish | listening (Spanish audio on purpose, labelled) |
-| b2-r4 | ZDEwvFUuugM | Easy Spanish | judged Spanish - to replace |
+| b2-r4 | ZDEwvFUuugM | Easy Spanish | Spanish-language explanation, labelled on the page |
 | b2-r5 | BVCaMtRaSWo | Learning Zone Languages | proven English |
 | b2-r6 | rNRwhsufeY8 | Talk Habit | judged English (channel is English-delivery) |
-| b2-r7 | pC4Na4VjNCs | Spring Spanish - Learn Spanish with Chunks | judged Spanish - to replace |
+| b2-r7 | pC4Na4VjNCs | Spring Spanish - Learn Spanish with Chunks | Spanish-language explanation, labelled on the page |
 | r1 | Dji9oiC8c3k | Spanish Playground | listening (Spanish audio on purpose, labelled) |
 | r2 | KZzc4xQY884 | Learn Spanish With Babbel | judged English (channel is English-delivery) |
 | r3 | 8HWXJjxvOTE | Learn Spanish with Spanish55 | judged English (channel is English-delivery) |

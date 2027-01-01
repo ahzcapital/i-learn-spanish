@@ -437,6 +437,7 @@ export default {
       title: 'Shopping, prices and clothes',
       es: 'Las compras y la ropa',
       mins: 25,
+      listen: true,
       can: [
         'Ask how much something costs, singular and plural',
         'Count above a hundred and understand prices out loud',

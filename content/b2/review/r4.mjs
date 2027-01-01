@@ -4,6 +4,7 @@ export default {
   title: 'Review 4: what if, and what might have been',
   es: 'Repaso 4',
   mins: 24,
+  esVideo: true,
   can: [
     'Pick the right conditional shape from the meaning',
     'Express regret with the conditional compound',

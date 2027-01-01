@@ -12,6 +12,7 @@ export default {
       title: 'In order: the words that carry a story',
       es: 'Conectores y marcadores temporales',
       mins: 22,
+      esVideo: true,
       can: [
         'Order events with primero, luego, después, al final',
         'Use antes de, después de and al with an infinitive',
@@ -256,6 +257,7 @@ export default {
       title: 'Writing it: a hundred words that sound like a person',
       es: 'Escribir una anécdota',
       mins: 26,
+      esVideo: true,
       can: [
         'Structure a short piece of writing in the past: scene, events, reason, ending',
         'Use the phrases that make writing sound natural rather than translated',

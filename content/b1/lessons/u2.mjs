@@ -18,7 +18,7 @@ export default {
         'Recognise that the no, not the verb, is what flips the mood',
         'Keep the indicative in a question like ¿crees que viene?'
       ],
-      video: { id: '_yde5uHyM0A', title: 'Spanish Subjunctive with Creer and No Creer | Doubt vs Certainty', channel: 'Spanish Playground', len: '8 min' },
+      video: { id: 'CRvXpo45oHw', title: 'The subjunctive in Spanish: doubt, denial and disbelief', channel: 'The Language Tutor - Spanish', len: '8 min' },
       sections: [
         {
           h: 'The no does the work',

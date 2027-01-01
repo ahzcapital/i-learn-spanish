@@ -42,12 +42,14 @@ const walk = (d) => {
         const slug = part.slice(0, part.indexOf("'"));
         const head = part.split('sections:')[0];
         const listen = /listen: true/.test(head);
+        const esVideo = /esVideo: true/.test(head);
         const m = part.match(/video: \{ id: '([A-Za-z0-9_-]{11})'[^}]*?channel: (?:'([^']*)'|"([^"]*)")/);
         if (!m) continue;
         const ch = (m[2] || m[3] || '').trim();
         const v = verdict.get(m[1]);
         let status;
         if (listen) status = 'listening (Spanish audio on purpose, labelled)';
+        else if (esVideo) status = 'Spanish-language explanation, labelled on the page';
         else if (v === 'EN') status = 'proven English';
         else if (v === 'ES') status = 'FAILED - Spanish audio, to replace';
         else if (ENGLISH_CHANNELS.has(ch.toLowerCase())) status = 'judged English (channel cleared the two-sample test)';

@@ -12,6 +12,7 @@ export default {
       title: 'Telling it at length',
       es: 'Narrar con detalle',
       mins: 26,
+      esVideo: true,
       can: [
         'Tell a story of two hundred words with the four pasts in their places',
         'Use the connectors that carry a narrative',

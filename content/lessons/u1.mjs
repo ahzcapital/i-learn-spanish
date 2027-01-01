@@ -293,6 +293,7 @@ export default {
       title: 'Saying who you are',
       es: 'Me llamo…, soy…, soy de…',
       mins: 26,
+      esVideo: true,
       can: [
         'Give your name with me llamo, and ask for someone else\'s',
         'Say where you are from, where you live, and what you do',

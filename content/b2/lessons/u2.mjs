@@ -351,6 +351,7 @@ export default {
       title: 'It is said that: keeping the source vague',
       es: 'Se dice que, al parecer, según',
       mins: 22,
+      esVideo: true,
       can: [
         'Report a claim without naming who made it',
         'Use se dice que, dicen que, al parecer and según with the right mood',

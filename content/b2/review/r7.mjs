@@ -4,6 +4,7 @@ export default {
   title: 'Review 7: sounding like a person',
   es: 'Repaso 7',
   mins: 24,
+  esVideo: true,
   can: [
     'Choose the form of address that fits',
     'Use idioms without overreaching',
