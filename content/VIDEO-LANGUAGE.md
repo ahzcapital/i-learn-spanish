@@ -8,9 +8,9 @@ Rule: an explanation must be spoken in English. Review lessons may carry Spanish
 
 ## Totals
 
-- judged English (channel is English-delivery): 52
+- judged English (channel is English-delivery): 57
 - proven English: 34
-- judged Spanish - to replace: 30
+- judged Spanish - to replace: 25
 - listening (Spanish audio on purpose, labelled): 16
 - judged English (channel cleared the two-sample test): 2
 
@@ -18,19 +18,19 @@ Rule: an explanation must be spoken in English. Review lessons may carry Spanish
 
 | lesson | video | channel | status |
 | --- | --- | --- | --- |
-| 01 | hsLYD1Jyf3A | Butterfly Spanish | judged Spanish - to replace |
+| 01 | CkPMSWJbF1M | Sr. Clark Spanish | judged English (channel is English-delivery) |
 | 02 | AqfQQZVmTUw | The Language Tutor - Spanish | proven English |
 | 03 | Yo9KwQxh4T0 | Butterfly Spanish | judged Spanish - to replace |
-| 04 | iVyUMBmfDiY | Butterfly Spanish | judged Spanish - to replace |
+| 04 | qJ93x5PMMko | Señor Jordan | judged English (channel is English-delivery) |
 | 05 | YeTIwDcKwZ4 | The Language Tutor - Spanish | judged English (channel is English-delivery) |
 | 06 | bmpPhSNt1J4 | The Language Tutor - Spanish | judged English (channel is English-delivery) |
 | 07 | 5-QwV1YpgGc | Tell Me In Spanish | judged Spanish - to replace |
-| 08 | dN1519IBJtk | Teacher Catalina | judged Spanish - to replace |
+| 08 | atrsqOsDxYM | Learn Spanish with SpanishPod101.com | judged English (channel is English-delivery) |
 | 09 | TF71Ca3def8 | The Language Tutor - Spanish | judged English (channel is English-delivery) |
 | 10 | P1i5BrPAELU | The Language Tutor - Spanish | judged English (channel is English-delivery) |
-| 11 | A2ctNF_4DtA | Teacher Catalina | judged Spanish - to replace |
+| 11 | YJCk6y3fO9g | Señor Jordan | judged English (channel is English-delivery) |
 | 12 | l0rOmomHSxg | The Language Tutor - Spanish | judged English (channel is English-delivery) |
-| 13 | BQOPSJ67fbQ | Butterfly Spanish | judged Spanish - to replace |
+| 13 | LcBI7O-y6kI | Professor Jason Spanish and Portuguese | judged English (channel is English-delivery) |
 | 14 | 6rWMHHFBRAc | Coffee Break Spanish | judged English (channel is English-delivery) |
 | 15 | Y887wmI0O_o | The Language Tutor - Spanish | judged English (channel is English-delivery) |
 | 16 | _FRiRJz_r4g | The Language Tutor - Spanish | judged English (channel is English-delivery) |

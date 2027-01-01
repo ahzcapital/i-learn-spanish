@@ -18,7 +18,7 @@ export default {
         'Read almost any Spanish word aloud on sight',
         'Know which letters behave differently from English: h, j, g, ll, ñ, rr, b/v, c/z'
       ],
-      video: { id: 'hsLYD1Jyf3A', title: 'Learn how to say the letters and sounds in Spanish', channel: 'Butterfly Spanish', len: '12 min' },
+      video: { id: 'CkPMSWJbF1M', title: 'Spanish Alphabet and Pronunciation Lesson', channel: 'Sr. Clark Spanish', len: '12 min' },
       sections: [
         {
           h: 'Spanish is spelled the way it sounds',
@@ -448,7 +448,7 @@ export default {
         'Ask how a word is spelled and spell your own name',
         'Use uno, una, un and veintiún correctly before a noun'
       ],
-      video: { id: 'iVyUMBmfDiY', title: 'Learn how to say numbers in Spanish', channel: 'Butterfly Spanish', len: '8 min' },
+      video: { id: 'qJ93x5PMMko', title: 'Learn Spanish - Count from 0 to 100', channel: 'Señor Jordan', len: '8 min' },
       sections: [
         {
           h: 'Zero to fifteen: one word each',

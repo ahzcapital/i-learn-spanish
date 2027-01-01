@@ -294,7 +294,7 @@ export default {
         'Use the tener idioms: hungry, thirsty, cold, hot, sleepy, scared, right',
         'Say what you have to do with tener que + infinitive'
       ],
-      video: { id: 'A2ctNF_4DtA', title: 'Tener, how to conjugate the verb tener and tener expressions', channel: 'Teacher Catalina', len: '17 min' },
+      video: { id: 'YJCk6y3fO9g', title: 'Present Tense - Tener', channel: 'Señor Jordan', len: '17 min' },
       sections: [
         {
           h: 'The forms',
@@ -574,7 +574,7 @@ export default {
         'Use encantar for things you love, and mucho, poco, nada to grade it',
         'Agree and disagree with también and tampoco'
       ],
-      video: { id: 'BQOPSJ67fbQ', title: 'Me gusta — "to like" in Spanish', channel: 'Butterfly Spanish', len: '23 min' },
+      video: { id: 'LcBI7O-y6kI', title: 'Using Gustar to Express Likes and Dislikes', channel: 'Professor Jason Spanish and Portuguese', len: '23 min' },
       sections: [
         {
           h: 'It works backwards',

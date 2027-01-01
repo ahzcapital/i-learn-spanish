@@ -448,7 +448,7 @@ export default {
         'Use the colours and the twenty adjectives that describe people',
         'Tell muy from mucho'
       ],
-      video: { id: 'dN1519IBJtk', title: 'Adjectives in Spanish, Learn Spanish now with Teacher Catalina', channel: 'Teacher Catalina', len: '14 min' },
+      video: { id: 'atrsqOsDxYM', title: 'The Top 25 Must-Know Spanish Adjectives', channel: 'Learn Spanish with SpanishPod101.com', len: '14 min' },
       sections: [
         {
           h: 'Four forms, not one',
