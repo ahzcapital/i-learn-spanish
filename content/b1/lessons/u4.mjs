@@ -18,7 +18,7 @@ export default {
         'Soften a request or a refusal with the conditional',
         'Keep ir a, the future and the present apart in a plan'
       ],
-      video: { id: 'TDVBXuyUlZs', title: '25 phrases to learn the Spanish conditional tense easily', channel: 'My Daily Spanish', len: '12 min' },
+      video: { id: 'b2FiQBf1EBs', title: 'The conditional tense: how to form it', channel: 'MaestroKaplan', len: '12 min' },
       sections: [
         {
           h: 'The forms, in one line each',
@@ -369,7 +369,7 @@ export default {
         'Say what was probably true in the past',
         'Keep probability apart from obligation'
       ],
-      video: { id: 'mj4asd0OVYY', title: 'How to Say "It\'s Two O\'Clock" in Spanish | Tell Time in All Tenses', channel: "It's time 4 Spanish", len: '10 min' },
+      video: { id: 'aFvFC0KGMeA', title: 'Telling time in Spanish: ¿Qué hora es?', channel: 'MaestroKaplan', len: '10 min' },
       sections: [
         {
           h: 'Three ways to say it must be',

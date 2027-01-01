@@ -354,7 +354,7 @@ export default {
         'Concede a point and then answer it',
         'Write a paragraph that sounds like a person, not a list'
       ],
-      video: { id: 'g_s59VWd-6E', title: 'Want to Speak Fluent Spanish? Learn These 12 Connectors', channel: 'Spring Spanish - Learn Spanish with Chunks', len: '12 min' },
+      video: { id: 'rNRwhsufeY8', title: 'Advanced Spanish connectors: no obstante, dado que, de ahí que', channel: 'Talk Habit', len: '12 min' },
       sections: [
         {
           h: 'The shape of an opinion',
