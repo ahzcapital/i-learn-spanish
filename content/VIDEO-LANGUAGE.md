@@ -8,11 +8,11 @@ Rule: an explanation must be spoken in English. Review lessons may carry Spanish
 
 ## Totals
 
-- judged English (channel is English-delivery): 57
+- judged English (channel is English-delivery): 59
 - proven English: 34
-- judged Spanish - to replace: 25
+- judged Spanish - to replace: 21
 - listening (Spanish audio on purpose, labelled): 16
-- judged English (channel cleared the two-sample test): 2
+- judged English (channel cleared the two-sample test): 4
 
 ## By lesson
 
@@ -53,16 +53,16 @@ Rule: an explanation must be spoken in English. Review lessons may carry Spanish
 | a2-05 | R1pibUf1uiY | MaestroKaplan | judged English (channel is English-delivery) |
 | a2-06 | AmnTX30VliE | The Language Tutor - Spanish | proven English |
 | a2-07 | 3nVHhqblh88 | The Spanish Dude | judged English (channel is English-delivery) |
-| a2-08 | DfrpSIAuUjg | Tell Me In Spanish | judged Spanish - to replace |
+| a2-08 | LvhO2-azzig | BaseLang | judged English (channel cleared the two-sample test) |
 | a2-09 | czYf7CbrVzw | SACAPUNTAS SPANISH GCSE | judged Spanish - to replace |
 | a2-10 | ed_InWdT9OE | Anytime Español | judged Spanish - to replace |
 | a2-11 | gHdYVMB7fLs | Estoy Aprendiendo | judged Spanish - to replace |
 | a2-12 | ybrCor4YYNE | Señor Belles | judged English (channel is English-delivery) |
-| a2-13 | q2SSapMMkwM | Everyday Español | judged Spanish - to replace |
+| a2-13 | cM7leFhWnqw | Iowa Spanish OER | judged English (channel is English-delivery) |
 | a2-14 | cMCSpgfc9Bk | Spanish With Qroo Paul | judged English (channel is English-delivery) |
 | a2-15 | ntY7ziEsxpI | The Language Tutor - Spanish | judged English (channel is English-delivery) |
 | a2-16 | U74ClJsbfb0 | The Language Tutor - Spanish | judged English (channel is English-delivery) |
-| a2-17 | vzRpdW2sDjw | Tell Me In Spanish | judged Spanish - to replace |
+| a2-17 | utI9I-p09cg | Professor Jason Spanish and Portuguese | judged English (channel is English-delivery) |
 | a2-18 | U42loE1zhdw | The Language Tutor - Spanish | judged English (channel is English-delivery) |
 | a2-19 | nRaMf1Y1TCM | The Language Tutor - Spanish | proven English |
 | a2-20 | TDVBXuyUlZs | My Daily Spanish | judged Spanish - to replace |
@@ -74,7 +74,7 @@ Rule: an explanation must be spoken in English. Review lessons may carry Spanish
 | a2-r3 | P8Jt9mz-qvI | StoryLearning Spanish | judged English (channel is English-delivery) |
 | a2-r4 | SQfVyJSOaRo | Spanglish con Ana | judged English (channel is English-delivery) |
 | a2-r5 | -z4MbkkJQb8 | Real Fast Spanish | proven English |
-| a2-r6 | zofX5Qcab0U | It's time 4 Spanish | judged Spanish - to replace |
+| a2-r6 | 2nxynOxr_h4 | BaseLang | judged English (channel cleared the two-sample test) |
 | a2-r7 | Wyd7stmL2pM | Easy Spanish | listening (Spanish audio on purpose, labelled) |
 | b1-01 | CRvXpo45oHw | The Language Tutor - Spanish | judged English (channel is English-delivery) |
 | b1-02 | KaMPpLtOqj8 | MaestroKaplan | proven English |

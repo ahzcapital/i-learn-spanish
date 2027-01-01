@@ -385,7 +385,7 @@ export default {
         'Keep the story in order without repeating the subject every sentence',
         'Write a hundred words about something that happened to you'
       ],
-      video: { id: 'DfrpSIAuUjg', title: 'Spanish Past Tenses 101: Preterite vs Imperfect', channel: 'Tell Me In Spanish', len: '22 min' },
+      video: { id: 'LvhO2-azzig', title: 'Spanish Past Tense: When to Use the Preterite vs Imperfect', channel: 'BaseLang', len: '22 min' },
       sections: [
         {
           h: 'The shape of every story',

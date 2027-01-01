@@ -152,7 +152,7 @@ export default {
         'Read the commands on signs and in shops',
         'Use the polite command with a stranger without sounding stiff'
       ],
-      video: { id: 'q2SSapMMkwM', title: 'How To Give Commands In Spanish - Affirmative & Negative', channel: 'Everyday Español', len: '11 min' },
+      video: { id: 'cM7leFhWnqw', title: 'Formal Commands and Object Pronouns', channel: 'Iowa Spanish OER', len: '11 min' },
       sections: [
         {
           h: 'Negative commands change vowel',

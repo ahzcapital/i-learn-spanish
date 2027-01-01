@@ -10,7 +10,7 @@ export default {
     'Keep the future and conditional stems apart from the past ones',
     'Still handle the past tenses, commands, comparison and quantities'
   ],
-  video: { id: 'zofX5Qcab0U', title: 'Master Spanish Future Tense in 5 Minutes', channel: "It's time 4 Spanish", len: '5 min' },
+  video: { id: '2nxynOxr_h4', title: 'Future Tense in Spanish: 3 Ways to Talk About the Future', channel: 'BaseLang', len: '5 min' },
   sections: [
     {
       h: 'Units 1 to 6, on one page',
