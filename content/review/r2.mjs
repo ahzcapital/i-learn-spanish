@@ -10,7 +10,7 @@ export default {
     'Describe a person or a thing so that the adjective agrees',
     'Still handle greetings, introductions and numbers from unit 1'
   ],
-  video: { id: 'BFmmvdANZl0', title: 'Ser or estar? [Speaking Spanish]', channel: 'Butterfly Spanish', len: '10 min' },
+  video: { id: 'KZzc4xQY884', title: 'Ser vs Estar Made Easy', channel: 'Learn Spanish With Babbel', len: '10 min' },
   sections: [
     {
       h: 'Units 1 and 2, on one page',

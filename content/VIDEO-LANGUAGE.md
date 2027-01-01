@@ -8,9 +8,9 @@ Rule: an explanation must be spoken in English. Review lessons may carry Spanish
 
 ## Totals
 
-- judged English (channel is English-delivery): 59
+- judged English (channel is English-delivery): 63
 - proven English: 34
-- judged Spanish - to replace: 21
+- judged Spanish - to replace: 17
 - listening (Spanish audio on purpose, labelled): 16
 - judged English (channel cleared the two-sample test): 4
 
@@ -24,7 +24,7 @@ Rule: an explanation must be spoken in English. Review lessons may carry Spanish
 | 04 | qJ93x5PMMko | Señor Jordan | judged English (channel is English-delivery) |
 | 05 | YeTIwDcKwZ4 | The Language Tutor - Spanish | judged English (channel is English-delivery) |
 | 06 | bmpPhSNt1J4 | The Language Tutor - Spanish | judged English (channel is English-delivery) |
-| 07 | 5-QwV1YpgGc | Tell Me In Spanish | judged Spanish - to replace |
+| 07 | 53QX7beK80s | Señor Jordan | judged English (channel is English-delivery) |
 | 08 | atrsqOsDxYM | Learn Spanish with SpanishPod101.com | judged English (channel is English-delivery) |
 | 09 | TF71Ca3def8 | The Language Tutor - Spanish | judged English (channel is English-delivery) |
 | 10 | P1i5BrPAELU | The Language Tutor - Spanish | judged English (channel is English-delivery) |
@@ -37,12 +37,12 @@ Rule: an explanation must be spoken in English. Review lessons may carry Spanish
 | 17 | fVNMU4xj9Nk | The Language Tutor - Spanish | judged English (channel is English-delivery) |
 | 18 | 1fihLMegrNw | AIB | proven English |
 | 19 | Z50X8ZS7GXE | Why Not Spanish? | proven English |
-| 20 | nE21D5kR21s | Spanish and Go | judged Spanish - to replace |
+| 20 | Ext7J9LVB2I | Speak Spanish Faster | judged English (channel is English-delivery) |
 | 21 | QYOITXdi99M | Spanish and Go | judged Spanish - to replace |
 | 22 | F1vCxk4jCz4 | The Language Tutor - Spanish | judged English (channel is English-delivery) |
 | 23 | NI963NCIZJM | The Language Tutor - Spanish | proven English |
 | 24 | IDrhUh-mq7E | AIB | judged English (channel is English-delivery) |
-| 25 | 7UTtV6NPmzc | Teacher Catalina | judged Spanish - to replace |
+| 25 | O-NBenoQ8wY | Ryan Norton | judged English (channel is English-delivery) |
 | 26 | -uHwV5Lu310 | The Language Tutor - Spanish | proven English |
 | 27 | hVXSusr9nTg | Señor Jordan | judged English (channel is English-delivery) |
 | 28 | b8l7ThHka2Q | The Language Tutor - Spanish | proven English |
@@ -147,7 +147,7 @@ Rule: an explanation must be spoken in English. Review lessons may carry Spanish
 | b2-r6 | rNRwhsufeY8 | Talk Habit | judged English (channel is English-delivery) |
 | b2-r7 | pC4Na4VjNCs | Spring Spanish - Learn Spanish with Chunks | judged Spanish - to replace |
 | r1 | Dji9oiC8c3k | Spanish Playground | listening (Spanish audio on purpose, labelled) |
-| r2 | BFmmvdANZl0 | Butterfly Spanish | judged Spanish - to replace |
+| r2 | KZzc4xQY884 | Learn Spanish With Babbel | judged English (channel is English-delivery) |
 | r3 | 8HWXJjxvOTE | Learn Spanish with Spanish55 | judged English (channel is English-delivery) |
 | r4 | _FRiRJz_r4g | The Language Tutor - Spanish | judged English (channel is English-delivery) |
 | r5 | vrLIm2T2V_U | Why Not Spanish? | listening (Spanish audio on purpose, labelled) |

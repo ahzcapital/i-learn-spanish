@@ -303,7 +303,7 @@ export default {
         'Ask for the bill and pay',
         'Understand a menu: primero, segundo, postre, la cuenta'
       ],
-      video: { id: 'nE21D5kR21s', title: 'How to Order Food in Spanish (ordering a meal at a restaurant)', channel: 'Spanish and Go', len: '8 min' },
+      video: { id: 'Ext7J9LVB2I', title: 'Order food in Spanish: 74 restaurant phrases', channel: 'Speak Spanish Faster', len: '8 min' },
       sections: [
         {
           h: 'The three meals',

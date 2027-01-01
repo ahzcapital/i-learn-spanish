@@ -287,7 +287,7 @@ export default {
         'Choose correctly between hay and está in a sentence',
         'Say where something is with the prepositions of place'
       ],
-      video: { id: '5-QwV1YpgGc', title: 'Hay, Es & Está: Which to Use & When?', channel: 'Tell Me In Spanish', len: '7 min' },
+      video: { id: '53QX7beK80s', title: 'Learn Spanish - hay (there is, there are)', channel: 'Señor Jordan', len: '7 min' },
       sections: [
         {
           h: 'The six forms of estar',

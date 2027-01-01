@@ -315,7 +315,7 @@ export default {
         'Make plans and invite someone',
         'Choose between the present and the near future'
       ],
-      video: { id: '7UTtV6NPmzc', title: 'Using "ir + a + infinitive" to talk about the near future', channel: 'Teacher Catalina', len: '11 min' },
+      video: { id: 'O-NBenoQ8wY', title: 'Ir + a + Infinitive: the basic future in Spanish', channel: 'Ryan Norton', len: '11 min' },
       sections: [
         {
           h: 'The easiest future in any language',
