@@ -384,7 +384,7 @@ function lessonPage(l, ctx = {}) {
       <span class="tag tag--unit">Unit ${l.unit.n}</span>
       <span class="tag">Lesson ${l.n} of ${total}</span>
       <span class="tag">${l.mins} min</span>
-      <span class="tag">Video ${l.video.len}</span>
+      ${l.video ? `<span class="tag">Video ${l.video.len}</span>` : ''}
     </div>
   </div>
 
@@ -394,6 +394,7 @@ function lessonPage(l, ctx = {}) {
         ${l.can.map((c) => `<li>${c}</li>`).join('\n        ')}
       </ul>
 
+      ${l.video ? `
       <div class="video-card">
         <div class="video-frame">
           <iframe src="https://www.youtube-nocookie.com/embed/${l.video.id}?rel=0&amp;modestbranding=1"
@@ -408,6 +409,7 @@ function lessonPage(l, ctx = {}) {
           <a href="https://www.youtube.com/watch?v=${l.video.id}" target="_blank" rel="noopener">Watch on YouTube ↗</a>
         </div>
       </div>
+      ` : ''}
       ${l.video2 ? `<div class="video-card">
         <div class="video-frame">
           <iframe src="https://www.youtube-nocookie.com/embed/${l.video2.id}?rel=0&amp;modestbranding=1"
@@ -421,7 +423,7 @@ function lessonPage(l, ctx = {}) {
           <a href="https://www.youtube.com/watch?v=${l.video2.id}" target="_blank" rel="noopener">Watch on YouTube ↗</a>
         </div>
       </div>` : ''}
-      <p class="small" style="margin:6px 0 0">Video by ${l.video.channel}. If it will not play here, the link opens it on YouTube.</p>
+      ${l.video ? `<p class="small" style="margin:6px 0 0">Video by ${l.video.channel}. If it will not play here, the link opens it on YouTube.</p>` : ''}
 
       <div class="prose">
         ${sections}
@@ -449,11 +451,12 @@ function lessonPage(l, ctx = {}) {
         <h3>In this lesson</h3>
         <ol>${toc}</ol>
       </div>
+      ${l.video ? `
       <div class="side-card">
         <h3>${l.listen ? 'Listening' : 'Video'}</h3>
         <p class="small" style="margin:0 0 8px">${l.video.channel}<br>${l.video.len}${l.listen ? '<br>Spanish audio, on purpose' : ''}${l.esVideo ? '<br>Explained in Spanish' : ''}</p>
         <a class="small" href="https://www.youtube.com/watch?v=${l.video.id}" target="_blank" rel="noopener">Open on YouTube ↗</a>
-      </div>
+      </div>      ` : ''}
     </aside>
   </div>
 </div>

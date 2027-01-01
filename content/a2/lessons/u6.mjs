@@ -286,7 +286,6 @@ export default {
         'Use the time markers of the future: mañana, la semana que viene, dentro de dos años',
         'Put the future and the conditional to work in one conversation'
       ],
-      video: { id: 'b2FiQBf1EBs', title: 'The conditional tense: how to form it', channel: 'MaestroKaplan', len: '11 min' },
       sections: [
         {
           h: 'The markers of the future',

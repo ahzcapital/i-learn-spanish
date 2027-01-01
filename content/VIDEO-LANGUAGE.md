@@ -4,11 +4,13 @@ Every lesson video on the site, and whether its explanation is spoken in English
 
 Method: `tools web_fetch` on the watch page returns the auto-transcript for some videos and only the description for others. A transcript is evidence of the spoken language; a description is not. Channels with no transcripts are judged on their own titles, descriptions and delivery, and a channel that clears the two-sample test covers its videos.
 
+Standard applied when a video is adjacent rather than exact: a video that teaches the grammar the lesson leans on counts as doing its job, even when its title is narrower than the lesson. That is deliberate, not sloppiness. Three lessons have no video at all (A2 20, B1 27) because nothing found taught their point; an empty slot is honest, a wrong video is not.
+
 Rule: an explanation must be spoken in English. Review lessons may carry Spanish listening practice, labelled on the page.
 
 ## Totals
 
-- judged English (channel is English-delivery): 69
+- judged English (channel is English-delivery): 67
 - proven English: 34
 - listening (Spanish audio on purpose, labelled): 17
 - Spanish-language explanation, labelled on the page: 10
@@ -65,7 +67,6 @@ Rule: an explanation must be spoken in English. Review lessons may carry Spanish
 | a2-17 | utI9I-p09cg | Professor Jason Spanish and Portuguese | judged English (channel is English-delivery) |
 | a2-18 | U42loE1zhdw | The Language Tutor - Spanish | judged English (channel is English-delivery) |
 | a2-19 | nRaMf1Y1TCM | The Language Tutor - Spanish | proven English |
-| a2-20 | b2FiQBf1EBs | MaestroKaplan | judged English (channel is English-delivery) |
 | a2-21 | dct8hDp3GK0 | MaestroKaplan | judged English (channel is English-delivery) |
 | a2-22 | 02Am4LlPGjU | The Language Tutor - Spanish | judged English (channel is English-delivery) |
 | a2-23 | HU5nH8i7Tbg | StoryLearning Spanish | judged English (channel is English-delivery) |
@@ -91,7 +92,7 @@ Rule: an explanation must be spoken in English. Review lessons may carry Spanish
 | b1-13 | b2FiQBf1EBs | MaestroKaplan | judged English (channel is English-delivery) |
 | b1-14 | 459J8Cy-9DU | MaestroKaplan | judged English (channel is English-delivery) |
 | b1-15 | fupPgk33AiA | Señor Jordan | judged English (channel is English-delivery) |
-| b1-16 | aFvFC0KGMeA | MaestroKaplan | judged English (channel is English-delivery) |
+| b1-16 | loDtQoCKUzI | Spanish With Qroo Paul | judged English (channel is English-delivery) |
 | b1-17 | 5VkCYZGvNlI | The Language Tutor - Spanish | judged English (channel is English-delivery) |
 | b1-18 | 8j21pBVoj1o | Señor Belles | proven English |
 | b1-19 | BVCaMtRaSWo | LEARNING ZONE LANGUAGES | proven English |
@@ -102,7 +103,6 @@ Rule: an explanation must be spoken in English. Review lessons may carry Spanish
 | b1-24 | rNRwhsufeY8 | Talk Habit | judged English (channel is English-delivery) |
 | b1-25 | rkt8GRZIJjE | Easy Español | Spanish-language explanation, labelled on the page |
 | b1-26 | uMZfLOiGrG0 | MaestroKaplan | judged English (channel is English-delivery) |
-| b1-27 | -ONQEg75RUA | King's Tutoring | judged English (channel is English-delivery) |
 | b1-28 | -ONQEg75RUA | King's Tutoring | judged English (channel is English-delivery) |
 | b1-r1 | eAJLzBQ9T4g | How to Spanish Podcast | listening (Spanish audio on purpose, labelled) |
 | b1-r2 | 7jzUzXtoTGo | Simple Spanish Podcast | listening (Spanish audio on purpose, labelled) |

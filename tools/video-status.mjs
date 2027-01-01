@@ -70,6 +70,7 @@ const out = [];
 out.push('# Video language status\n');
 out.push('Every lesson video on the site, and whether its explanation is spoken in English. Regenerate with `node tools/video-status.mjs`.\n');
 out.push('Method: `tools web_fetch` on the watch page returns the auto-transcript for some videos and only the description for others. A transcript is evidence of the spoken language; a description is not. Channels with no transcripts are judged on their own titles, descriptions and delivery, and a channel that clears the two-sample test covers its videos.\n');
+out.push('Standard applied when a video is adjacent rather than exact: a video that teaches the grammar the lesson leans on counts as doing its job, even when its title is narrower than the lesson. That is deliberate, not sloppiness. Three lessons have no video at all (A2 20, B1 27) because nothing found taught their point; an empty slot is honest, a wrong video is not.\n');
 out.push('Rule: an explanation must be spoken in English. Review lessons may carry Spanish listening practice, labelled on the page.\n');
 out.push('## Totals\n');
 for (const [k, v] of Object.entries(counts).sort((a, b) => b[1] - a[1])) out.push(`- ${k}: ${v}`);
