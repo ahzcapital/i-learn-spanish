@@ -4,6 +4,7 @@ export default {
   title: 'Review 7: the whole course, in use',
   es: 'Repaso 7',
   mins: 26,
+  listen: true,
   can: [
     'Tell a story at length with all the tenses in the course',
     'Advise, complain and write formally without mixing registers',

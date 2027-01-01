@@ -4,6 +4,7 @@ export default {
   title: 'Review 1: the past that finished',
   es: 'Repaso 1',
   mins: 22,
+  listen: true,
   can: [
     'Tell a finished story with regular and irregular preterites',
     'Use fui, di and vi without stopping to work out which verb is which',

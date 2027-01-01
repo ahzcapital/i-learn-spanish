@@ -9,9 +9,9 @@ Rule: an explanation must be spoken in English. Review lessons may carry Spanish
 ## Totals
 
 - judged English (channel is English-delivery): 52
-- judged Spanish - to replace: 40
 - proven English: 34
-- listening (Spanish audio on purpose, labelled): 6
+- judged Spanish - to replace: 30
+- listening (Spanish audio on purpose, labelled): 16
 - judged English (channel cleared the two-sample test): 2
 
 ## By lesson
@@ -69,13 +69,13 @@ Rule: an explanation must be spoken in English. Review lessons may carry Spanish
 | a2-21 | dct8hDp3GK0 | MaestroKaplan | judged English (channel is English-delivery) |
 | a2-22 | 02Am4LlPGjU | The Language Tutor - Spanish | judged English (channel is English-delivery) |
 | a2-23 | HU5nH8i7Tbg | StoryLearning Spanish | judged English (channel is English-delivery) |
-| a2-r1 | tEgkJIazDqg | Easy Spanish | judged Spanish - to replace |
+| a2-r1 | tEgkJIazDqg | Easy Spanish | listening (Spanish audio on purpose, labelled) |
 | a2-r2 | Z8V0uD4WtNQ | Why Not Spanish? | listening (Spanish audio on purpose, labelled) |
 | a2-r3 | P8Jt9mz-qvI | StoryLearning Spanish | judged English (channel is English-delivery) |
 | a2-r4 | SQfVyJSOaRo | Spanglish con Ana | judged English (channel is English-delivery) |
 | a2-r5 | -z4MbkkJQb8 | Real Fast Spanish | proven English |
 | a2-r6 | zofX5Qcab0U | It's time 4 Spanish | judged Spanish - to replace |
-| a2-r7 | Wyd7stmL2pM | Easy Spanish | judged Spanish - to replace |
+| a2-r7 | Wyd7stmL2pM | Easy Spanish | listening (Spanish audio on purpose, labelled) |
 | b1-01 | CRvXpo45oHw | The Language Tutor - Spanish | judged English (channel is English-delivery) |
 | b1-02 | KaMPpLtOqj8 | MaestroKaplan | proven English |
 | b1-03 | WVSOpxfuCds | Butterfly Spanish | judged Spanish - to replace |
@@ -104,13 +104,13 @@ Rule: an explanation must be spoken in English. Review lessons may carry Spanish
 | b1-26 | uMZfLOiGrG0 | MaestroKaplan | judged English (channel is English-delivery) |
 | b1-27 | -ONQEg75RUA | King's Tutoring | judged English (channel is English-delivery) |
 | b1-28 | -ONQEg75RUA | King's Tutoring | judged English (channel is English-delivery) |
-| b1-r1 | eAJLzBQ9T4g | How to Spanish Podcast | judged Spanish - to replace |
-| b1-r2 | 7jzUzXtoTGo | Simple Spanish Podcast | judged Spanish - to replace |
-| b1-r3 | 7QpGWiC4Z8o | Study Spanish Anywhere | judged Spanish - to replace |
-| b1-r4 | 0Dbw3eXhgOU | My Daily Spanish | judged Spanish - to replace |
-| b1-r5 | eTtpy4XotIg | Easy Español | judged Spanish - to replace |
+| b1-r1 | eAJLzBQ9T4g | How to Spanish Podcast | listening (Spanish audio on purpose, labelled) |
+| b1-r2 | 7jzUzXtoTGo | Simple Spanish Podcast | listening (Spanish audio on purpose, labelled) |
+| b1-r3 | 7QpGWiC4Z8o | Study Spanish Anywhere | listening (Spanish audio on purpose, labelled) |
+| b1-r4 | 0Dbw3eXhgOU | My Daily Spanish | listening (Spanish audio on purpose, labelled) |
+| b1-r5 | eTtpy4XotIg | Easy Español | listening (Spanish audio on purpose, labelled) |
 | b1-r6 | Siy9xdydB8Y | Spanish With Qroo Paul | listening (Spanish audio on purpose, labelled) |
-| b1-r7 | DObhX2RCjQQ | Easy Language Practice | judged Spanish - to replace |
+| b1-r7 | DObhX2RCjQQ | Easy Language Practice | listening (Spanish audio on purpose, labelled) |
 | b2-01 | 19v27-zzX7I | Professor Jason Spanish and Portuguese | proven English |
 | b2-02 | wYR1aJnDk6k | TheLanguageBro | judged English (channel is English-delivery) |
 | b2-03 | dHhQoxOrk2o | Lingo Mastery Spanish | proven English |
@@ -146,11 +146,11 @@ Rule: an explanation must be spoken in English. Review lessons may carry Spanish
 | b2-r5 | BVCaMtRaSWo | Learning Zone Languages | proven English |
 | b2-r6 | rNRwhsufeY8 | Talk Habit | judged English (channel is English-delivery) |
 | b2-r7 | pC4Na4VjNCs | Spring Spanish - Learn Spanish with Chunks | judged Spanish - to replace |
-| r1 | Dji9oiC8c3k | Spanish Playground | judged Spanish - to replace |
+| r1 | Dji9oiC8c3k | Spanish Playground | listening (Spanish audio on purpose, labelled) |
 | r2 | BFmmvdANZl0 | Butterfly Spanish | judged Spanish - to replace |
 | r3 | 8HWXJjxvOTE | Learn Spanish with Spanish55 | judged English (channel is English-delivery) |
 | r4 | _FRiRJz_r4g | The Language Tutor - Spanish | judged English (channel is English-delivery) |
-| r5 | vrLIm2T2V_U | Why Not Spanish? | judged Spanish - to replace |
+| r5 | vrLIm2T2V_U | Why Not Spanish? | listening (Spanish audio on purpose, labelled) |
 | r6 | 6DmT_RrTxzI | ListenES | listening (Spanish audio on purpose, labelled) |
 
 ## Points with no English-spoken video found

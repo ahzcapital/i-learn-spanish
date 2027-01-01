@@ -4,6 +4,7 @@ export default {
   title: 'Review 4: what will, would and must be',
   es: 'Repaso 4',
   mins: 24,
+  listen: true,
   can: [
     'Guess about the present with the future and about the past with the future perfect',
     'Keep the halves of a conditional sentence matched',

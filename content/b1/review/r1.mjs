@@ -4,6 +4,7 @@ export default {
   title: 'Review 1: the mood, in one page',
   es: 'Repaso 1',
   mins: 24,
+  listen: true,
   can: [
     'Produce the present subjunctive of any verb you know',
     'Say why a sentence needs the subjunctive, not just that it does',

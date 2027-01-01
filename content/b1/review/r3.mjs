@@ -4,6 +4,7 @@ export default {
   title: 'Review 3: the past, all of it',
   es: 'Repaso 3',
   mins: 24,
+  listen: true,
   can: [
     'Pick one of the four pasts by naming the job the verb is doing',
     'Produce the irregular participles without hesitating',

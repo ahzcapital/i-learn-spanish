@@ -4,6 +4,7 @@ export default {
   title: 'Review 5: what they wanted and what they said',
   es: 'Repaso 5',
   mins: 24,
+  listen: true,
   can: [
     'Form the imperfect subjunctive from the preterite',
     'Move a sentence into reported speech without losing the meaning',

@@ -4,6 +4,7 @@ export default {
   title: 'Review 7: the whole course, in one conversation',
   es: 'Repaso 7',
   mins: 26,
+  listen: true,
   can: [
     'Hold a conversation that moves between past, present, future and conditional',
     'Join sentences with relatives, por and para, and the connectors',

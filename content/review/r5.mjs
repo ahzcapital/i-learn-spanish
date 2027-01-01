@@ -4,6 +4,7 @@ export default {
   title: 'Review 5: people, days, food and weather',
   es: 'Repaso 5',
   mins: 24,
+  listen: true,
   can: [
     'Talk about your family and whose things are whose',
     'Describe a whole day, in order, with the right reflexive pronoun',

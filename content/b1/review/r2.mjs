@@ -4,6 +4,7 @@ export default {
   title: 'Review 2: the switch, in one page',
   es: 'Repaso 2',
   mins: 24,
+  listen: true,
   can: [
     'Flip a sentence between the indicative and the subjunctive with one word',
     'Pick the right word for maybe, and the mood that goes with it',

@@ -6,6 +6,7 @@ export default {
   title: 'Review 1: sounds, greetings, who you are, numbers',
   es: 'Repaso 1',
   mins: 20,
+  listen: true,
   can: [
     'Read a Spanish word aloud and know where the stress falls',
     'Open and close a short exchange without freezing, formal or informal',
