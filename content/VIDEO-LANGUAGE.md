@@ -11,9 +11,8 @@ Rule: an explanation must be spoken in English. Review lessons may carry Spanish
 - judged English (channel is English-delivery): 69
 - proven English: 34
 - listening (Spanish audio on purpose, labelled): 17
-- Spanish-language explanation, labelled on the page: 9
+- Spanish-language explanation, labelled on the page: 10
 - judged English (channel cleared the two-sample test): 4
-- judged Spanish - to replace: 1
 
 ## By lesson
 
@@ -127,7 +126,7 @@ Rule: an explanation must be spoken in English. Review lessons may carry Spanish
 | b2-13 | thvW8qVsqkE | BaseLang | judged English (channel cleared the two-sample test) |
 | b2-14 | 5al4JmixEzU | Michael Harper Spanish | judged English (channel is English-delivery) |
 | b2-15 | 8j21pBVoj1o | Señor Belles | proven English |
-| b2-16 | gn4PdMMn4zI | Spanish Whiteboard | judged Spanish - to replace |
+| b2-16 | gn4PdMMn4zI | Spanish Whiteboard | Spanish-language explanation, labelled on the page |
 | b2-17 | BVCaMtRaSWo | Learning Zone Languages | proven English |
 | b2-18 | uMZfLOiGrG0 | MaestroKaplan | judged English (channel is English-delivery) |
 | b2-19 | BVCaMtRaSWo | Learning Zone Languages | proven English |

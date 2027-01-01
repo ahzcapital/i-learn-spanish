@@ -296,6 +296,7 @@ export default {
     title: 'mixed time frames and the conditional at work',
     es: 'Condicionales mixtas',
     mins: 25,
+    esVideo: true,
     can: [
       'Mix a past condition with a present result',
       'Use de + infinitive instead of si',
